@@ -33,7 +33,23 @@
   // Slow connection (2026-12-10, load optimization): data saver, a 2G/3G connection reported by the browser, under 1 Mbps,
   // or (Safari has no such API) a page that took more than 4.5 s to load. The videos that start on their own
   // (the walls and the step 04 reel) then show only their poster; the reel gets a Play button.
-  window.__slow = function () {
+  // Responsive pictures: <picture><source type="image/webp"><img data-src data-srcset data-webp sizes>. The loaders call __setPic when the image is near.
+window.__setPic = function (img) {
+  if (img.getAttribute('src')) return;
+  var pic = img.parentNode, s = pic && pic.tagName === 'PICTURE' ? pic.querySelector('source') : null;
+  if (s && img.dataset.webp) s.srcset = img.dataset.webp;
+  if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+  img.src = img.dataset.src;
+};
+window.__pic = function (base, widths, sizes, attrs) {
+  var pic = document.createElement('picture'), s = document.createElement('source'), im = document.createElement('img');
+  var list = function (ext) { return widths.map(function (w) { return base + '-w' + w + '.' + ext + ' ' + w + 'w'; }).join(', '); };
+  s.type = 'image/webp'; s.setAttribute('sizes', sizes); im.setAttribute('sizes', sizes);
+  im.setAttribute('data-src', base + '-w' + widths[widths.length - 1] + '.jpg'); im.setAttribute('data-srcset', list('jpg')); im.setAttribute('data-webp', list('webp'));
+  Object.keys(attrs || {}).forEach(function (k) { im.setAttribute(k, attrs[k]); });
+  pic.appendChild(s); pic.appendChild(im); return pic;
+};
+window.__slow = function () {
     var c = navigator.connection;
     if (c) {
       if (c.saveData) return true;
@@ -101,12 +117,9 @@
   })();
 </script>
 <!-- When the promo goes back in: <link rel="preload" as="image" href="media/brandcut_se_cayo_el_sistema.jpg" fetchpriority="high"> -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Fonts load without blocking the first paint. -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<!-- Fonts are hosted on this site (no call to another domain); the two used above the fold are preloaded. -->
+<link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/geist-latin.woff2" crossorigin>
 <style>
   /* Martin Make base (near-black, warm text) with a single light accent: the site's terracotta.
      Every section has its own background from the same family; each one starts with the color
@@ -120,6 +133,12 @@
   }
   /* Fallback faces sized to the web fonts' width (measured against Arial), so the text barely
      moves when Archivo and Geist arrive (no layout shift). */
+  @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 500 900; font-display: swap; src: url(fonts/archivo-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 500 900; font-display: swap; src: url(fonts/archivo-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 400 500; font-display: swap; src: url(fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 400 500; font-display: swap; src: url(fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/jetbrainsmono-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/jetbrainsmono-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   @font-face { font-family: 'Archivo fb'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 800 900; size-adjust: 108.5%; }
   @font-face { font-family: 'Archivo fb'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 500 700; size-adjust: 97.1%; }
   @font-face { font-family: 'Geist fb'; src: local('Arial'), local('ArialMT'); font-weight: 400; size-adjust: 102.2%; }
@@ -127,6 +146,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; }
   body { position: relative; background: var(--bg); color: var(--fg); font-family: 'Geist', 'Geist fb', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-x: clip; text-align: center; line-height: 1.5; }
+  picture { display: contents; }
   img, video { display: block; max-width: 100%; -webkit-user-drag: none; user-select: none; }
   a { color: inherit; }
   button { font: inherit; color: inherit; }
@@ -527,7 +547,7 @@
     <div class="bgvid" aria-hidden="true" hidden data-after-load data-poster-only-phone>
       <video muted loop playsinline preload="none" disablepictureinpicture
         data-src-wide="media/muro_1280x720.mp4" data-poster-wide="media/muro_1280x720_poster.jpg"
-        data-src-tall="media/muro_720x1280.mp4" data-poster-tall="media/muro_540x960_poster_liviano.jpg"></video>
+        data-src-tall="media/muro_540x960.mp4" data-poster-tall="media/muro_540x960_poster_liviano.jpg"></video>
     </div>
     <!-- Show the hero wall's poster at first paint (not after the page script). Same rules: not with data saver. -->
     <script>
@@ -590,7 +610,7 @@
           </div>
           <span class="exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
           <button class="open" type="button" aria-haspopup="dialog" data-t-aria="open_step1"></button>
-          <div class="pair"><div class="desk"><img loading="lazy" data-src="media/paso1_marca_1280.png" width="1280" height="900" decoding="async" data-t-alt="shot1_desk_alt" alt=""></div><div class="phone"><img loading="lazy" data-src="media/paso1_marca_390.png" width="390" height="844" decoding="async" data-t-alt="shot1_phone_alt" alt=""></div></div>
+          <div class="pair"><div class="desk"><picture><source type="image/webp" sizes="(max-width: 699px) 270px, 480px"><img loading="lazy" data-src="media/paso1_marca_1280-w960.jpg" data-srcset="media/paso1_marca_1280-w480.jpg 480w, media/paso1_marca_1280-w960.jpg 960w" data-webp="media/paso1_marca_1280-w480.webp 480w, media/paso1_marca_1280-w960.webp 960w" sizes="(max-width: 699px) 270px, 480px" data-big="media/paso1_marca_1280-w1280" width="1280" height="900" decoding="async" data-t-alt="shot1_desk_alt" alt=""></picture></div><div class="phone"><picture><source type="image/webp" sizes="(max-width: 699px) 60px, 115px"><img loading="lazy" data-src="media/paso1_marca_390-w240.jpg" data-srcset="media/paso1_marca_390-w120.jpg 120w, media/paso1_marca_390-w240.jpg 240w" data-webp="media/paso1_marca_390-w120.webp 120w, media/paso1_marca_390-w240.webp 240w" sizes="(max-width: 699px) 60px, 115px" data-big="media/paso1_marca_390-w390" width="390" height="844" decoding="async" data-t-alt="shot1_phone_alt" alt=""></picture></div></div>
         </article>
         <article class="card rv" data-step="2" data-clip="">
           <div class="card-head">
@@ -599,7 +619,7 @@
           </div>
           <span class="exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
           <button class="open" type="button" aria-haspopup="dialog" data-t-aria="open_step2"></button>
-          <div class="pair"><div class="desk"><img loading="lazy" data-src="media/paso2_cierre_blanco_1280.png" width="1280" height="900" decoding="async" data-t-alt="shot2_desk_alt" alt=""></div><div class="phone"><img loading="lazy" data-src="media/paso2_cierre_blanco_390.png" width="390" height="844" decoding="async" data-t-alt="shot2_phone_alt" alt=""></div></div>
+          <div class="pair"><div class="desk"><picture><source type="image/webp" sizes="(max-width: 699px) 270px, 330px"><img loading="lazy" data-src="media/paso2_cierre_blanco_1280-w960.jpg" data-srcset="media/paso2_cierre_blanco_1280-w480.jpg 480w, media/paso2_cierre_blanco_1280-w960.jpg 960w" data-webp="media/paso2_cierre_blanco_1280-w480.webp 480w, media/paso2_cierre_blanco_1280-w960.webp 960w" sizes="(max-width: 699px) 270px, 330px" data-big="media/paso2_cierre_blanco_1280-w1280" width="1280" height="900" decoding="async" data-t-alt="shot2_desk_alt" alt=""></picture></div><div class="phone"><picture><source type="image/webp" sizes="(max-width: 699px) 60px, 78px"><img loading="lazy" data-src="media/paso2_cierre_blanco_390-w240.jpg" data-srcset="media/paso2_cierre_blanco_390-w120.jpg 120w, media/paso2_cierre_blanco_390-w240.jpg 240w" data-webp="media/paso2_cierre_blanco_390-w120.webp 120w, media/paso2_cierre_blanco_390-w240.webp 240w" sizes="(max-width: 699px) 60px, 78px" data-big="media/paso2_cierre_blanco_390-w390" width="390" height="844" decoding="async" data-t-alt="shot2_phone_alt" alt=""></picture></div></div>
         </article>
         <article class="card rv" data-step="3" data-clip="">
           <div class="card-head">
@@ -608,7 +628,7 @@
           </div>
           <span class="exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
           <button class="open" type="button" aria-haspopup="dialog" data-t-aria="open_step3"></button>
-          <div class="pair"><div class="desk"><img loading="lazy" data-src="media/paso3_lista_con_fotos_1280.png" width="1280" height="900" decoding="async" data-t-alt="shot3_desk_alt" alt=""></div><div class="phone"><img loading="lazy" data-src="media/paso3_lista_con_fotos_390.png" width="390" height="844" decoding="async" data-t-alt="shot3_phone_alt" alt=""></div></div>
+          <div class="pair"><div class="desk"><picture><source type="image/webp" sizes="(max-width: 699px) 270px, 330px"><img loading="lazy" data-src="media/paso3_lista_con_fotos_1280-w960.jpg" data-srcset="media/paso3_lista_con_fotos_1280-w480.jpg 480w, media/paso3_lista_con_fotos_1280-w960.jpg 960w" data-webp="media/paso3_lista_con_fotos_1280-w480.webp 480w, media/paso3_lista_con_fotos_1280-w960.webp 960w" sizes="(max-width: 699px) 270px, 330px" data-big="media/paso3_lista_con_fotos_1280-w1280" width="1280" height="900" decoding="async" data-t-alt="shot3_desk_alt" alt=""></picture></div><div class="phone"><picture><source type="image/webp" sizes="(max-width: 699px) 60px, 78px"><img loading="lazy" data-src="media/paso3_lista_con_fotos_390-w240.jpg" data-srcset="media/paso3_lista_con_fotos_390-w120.jpg 120w, media/paso3_lista_con_fotos_390-w240.jpg 240w" data-webp="media/paso3_lista_con_fotos_390-w120.webp 120w, media/paso3_lista_con_fotos_390-w240.webp 240w" sizes="(max-width: 699px) 60px, 78px" data-big="media/paso3_lista_con_fotos_390-w390" width="390" height="844" decoding="async" data-t-alt="shot3_phone_alt" alt=""></picture></div></div>
         </article>
         <article class="card rv" data-step="4" data-clip="">
           <div class="card-head">
@@ -619,12 +639,12 @@
           <button class="open" type="button" aria-haspopup="dialog" data-t-aria="open_step4"></button>
           <!-- Step 04: desktop capture, phone capture, and the example reel playing in the larger phone frame
                (EventClick «Lista con fotos», approved 2026-12-07; kept as committed). -->
-          <div class="pair four"><div class="desk"><img loading="lazy" data-src="media/paso4_listo_1280.png" width="1280" height="900" decoding="async" data-t-alt="shot4_desk_alt" alt=""></div><div class="phone"><img loading="lazy" data-src="media/paso4_listo_390.png" width="390" height="844" decoding="async" data-t-alt="shot4_phone_alt" alt=""></div><div class="phone reel"><video class="sr-video" muted loop playsinline preload="none" disablepictureinpicture width="720" height="1280" data-t-aria="step4_reel_label" data-poster="media/eventclick_lista_con_fotos.jpg" data-src="media/eventclick_lista_con_fotos.mp4"></video></div></div>
+          <div class="pair four"><div class="desk"><picture><source type="image/webp" sizes="(max-width: 699px) 270px, 480px"><img loading="lazy" data-src="media/paso4_listo_1280-w960.jpg" data-srcset="media/paso4_listo_1280-w480.jpg 480w, media/paso4_listo_1280-w960.jpg 960w" data-webp="media/paso4_listo_1280-w480.webp 480w, media/paso4_listo_1280-w960.webp 960w" sizes="(max-width: 699px) 270px, 480px" data-big="media/paso4_listo_1280-w1280" width="1280" height="900" decoding="async" data-t-alt="shot4_desk_alt" alt=""></picture></div><div class="phone"><picture><source type="image/webp" sizes="(max-width: 699px) 60px, 115px"><img loading="lazy" data-src="media/paso4_listo_390-w240.jpg" data-srcset="media/paso4_listo_390-w120.jpg 120w, media/paso4_listo_390-w240.jpg 240w" data-webp="media/paso4_listo_390-w120.webp 120w, media/paso4_listo_390-w240.webp 240w" sizes="(max-width: 699px) 60px, 115px" data-big="media/paso4_listo_390-w390" width="390" height="844" decoding="async" data-t-alt="shot4_phone_alt" alt=""></picture></div><div class="phone reel"><video class="sr-video" muted loop playsinline preload="none" disablepictureinpicture width="720" height="1280" data-t-aria="step4_reel_label" data-poster="media/eventclick_lista_con_fotos.jpg" data-src="media/eventclick_lista_con_fotos.mp4"></video></div></div>
         </article>
       </div>
       <!-- «Watch the full process»: one continuous clip of 20–30 s (not in v9: comes in v9b). Shown only once data-clip is set
            (data-poster: the still shown before it plays and with reduced motion). -->
-      <div class="full rv" hidden data-clip="" data-poster="media/paso1_marca_1280.png">
+      <div class="full rv" hidden data-clip="" data-poster="media/paso1_marca_1280-w1280.jpg">
         <button class="cta ghost" type="button" aria-haspopup="dialog" data-open-full><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span data-t="full_button"></span></button>
       </div>
     </div>
@@ -637,7 +657,7 @@
       <h3 id="viewer-title"></h3>
       <p class="viewer-text"></p>
       <div class="viewer-media">
-        <img alt="" hidden>
+        <picture><source type="image/webp"><img alt="" hidden></picture>
         <video muted playsinline loop preload="none" disablepictureinpicture controlslist="nodownload noplaybackrate" hidden></video>
       </div>
     </div>
@@ -657,7 +677,7 @@
     <div class="bgvid" aria-hidden="true" hidden data-poster-only-phone>
       <video muted loop playsinline preload="none" disablepictureinpicture
         data-src-wide="media/muro_1280x720.mp4" data-poster-wide="media/muro_1280x720_poster.jpg"
-        data-src-tall="media/muro_720x1280.mp4" data-poster-tall="media/muro_540x960_poster_liviano.jpg"></video>
+        data-src-tall="media/muro_540x960.mp4" data-poster-tall="media/muro_540x960_poster_liviano.jpg"></video>
     </div>
     <div class="wrap">
       <h2 class="rv" data-t="promo_title"></h2>
@@ -938,7 +958,7 @@
     <div class="bgvid" aria-hidden="true" hidden>
       <video muted loop playsinline preload="none" disablepictureinpicture
         data-src-wide="media/muro_1280x720.mp4" data-poster-wide="media/muro_1280x720_poster.jpg"
-        data-src-tall="media/muro_720x1280.mp4" data-poster-tall="media/muro_720x1280_poster.jpg"></video>
+        data-src-tall="media/muro_540x960.mp4" data-poster-tall="media/muro_720x1280_poster.jpg"></video>
     </div>
     <div class="wrap">
       <h2 class="rv" data-t="try_title"></h2>
@@ -1022,7 +1042,7 @@
   // with the fonts and the first paint) and then load as they come near the screen.
   (function () {
     const items = [...document.querySelectorAll('.pair img[data-src], .pair video[data-poster]')];
-    const show = (el) => { if (el.tagName === 'IMG') { if (!el.getAttribute('src')) el.src = el.dataset.src; } else if (!el.poster) el.poster = el.dataset.poster; };
+    const show = (el) => { if (el.tagName === 'IMG') window.__setPic(el); else if (!el.poster) el.poster = el.dataset.poster; };
     const start = () => {
       if (!('IntersectionObserver' in window)) { items.forEach(show); return; }
       const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '400px 0px' });
@@ -1038,11 +1058,11 @@
     const dlg = document.querySelector('.viewer');
     if (!dlg || typeof dlg.showModal !== 'function') return;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const img = dlg.querySelector('img'), vid = dlg.querySelector('video');
+    const img = dlg.querySelector('img'), imgSrc = dlg.querySelector('picture source'), vid = dlg.querySelector('video');
     const title = dlg.querySelector('h3'), text = dlg.querySelector('.viewer-text');
     vid.muted = true; vid.defaultMuted = true;
     let opener = null;
-    const show = ({ num, head, body, shot, alt, clip, tall }) => {
+    const show = ({ num, head, body, shot, shotWebp, alt, clip, tall }) => {
       dlg.classList.toggle('tall', !!tall);
       title.innerHTML = ''; if (num) { const i = document.createElement('i'); i.textContent = num; title.appendChild(i); }
       title.appendChild(document.createTextNode(head)); text.textContent = body;
@@ -1050,7 +1070,7 @@
         img.hidden = true; vid.hidden = false; vid.poster = shot; vid.src = clip; vid.setAttribute('aria-label', alt);
         vid.controls = true; const p = vid.play(); if (p) p.catch(() => {});
       } else {
-        vid.hidden = true; img.hidden = false; img.src = shot; img.alt = alt;
+        vid.hidden = true; img.hidden = false; if (shotWebp) imgSrc.srcset = shotWebp; else imgSrc.removeAttribute('srcset'); img.src = shot; img.alt = alt;
       }
       opener = document.activeElement;
       document.documentElement.classList.add('viewing');
@@ -1072,7 +1092,7 @@
         const phone = !clip && matchMedia('(max-width: 699px)').matches && card.querySelector('.phone:not(.reel) img');
         show({
           num: '0' + n, head: t('step' + n + '_title'), body: t('step' + n + '_text'), clip,
-          shot: (phone || card.querySelector('.desk img')).dataset.src, alt: t('shot' + n + (phone ? '_phone_alt' : '_desk_alt')),
+          shot: (phone || card.querySelector('.desk img')).dataset.big + '.jpg', shotWebp: (phone || card.querySelector('.desk img')).dataset.big + '.webp', alt: t('shot' + n + (phone ? '_phone_alt' : '_desk_alt')),
         });
       });
     });
@@ -1102,7 +1122,7 @@
     { w: 3, day: 'fri', d: 22, type: 'post', k: 'cal_p9', thumb: { post: '19' } },
     // Monday 25: a «Post» (Martin, 2026-12-10: the «starter pack» reel was cut). Image 21 «Todo lo que tu evento necesita,
     // en una lista» (LISTA v14: «publicar», sha256 4d0fa3de…a0f5ae of the web copy).
-    { w: 4, day: 'mon', d: 25, type: 'post', k: 'cal_p10', thumb: { img: 'media/posts/21_eventclick_lista_4x5_web.jpg', alt: 'cal_p10_alt' } },
+    { w: 4, day: 'mon', d: 25, type: 'post', k: 'cal_p10', thumb: { img: 'media/posts/21_eventclick_lista_4x5_web', alt: 'cal_p10_alt' } },
     { w: 4, day: 'wed', d: 27, type: 'post', k: 'cal_p11', thumb: { post: '06' } },
     { w: 4, day: 'fri', d: 29, type: 'post', k: 'cal_p12', thumb: { post: '20' } },
   ];
@@ -1121,7 +1141,7 @@
   ];
   const REVIEW = ['localhost', '127.0.0.1'].includes(location.hostname);
   const postOk = (n) => REVIEW || POSTS_OK.includes(n);
-  const postSrc = (n) => 'media/posts/' + n + '_' + POSTS.find(p => p[0] === n)[1] + '_4x5_web.jpg';
+  const postBase = (n) => 'media/posts/' + n + '_' + POSTS.find(p => p[0] === n)[1] + '_4x5_web'; // derived sizes: -w320 / -w640 / -w1080, each .webp and .jpg
   (function () {
     const sec = document.getElementById('posts'), row = sec && sec.querySelector('.posts-row');
     if (!row) return;
@@ -1132,22 +1152,20 @@
       const fig = document.createElement('figure'); fig.className = 'pcard rv';
       const btn = document.createElement('button'); btn.type = 'button'; btn.setAttribute('aria-haspopup', 'dialog');
       btn.setAttribute('data-t-aria', 'post' + n + '_open');
-      const img = document.createElement('img');
-      img.setAttribute('data-src', postSrc(n)); img.setAttribute('data-t-alt', 'post' + n + '_alt');
-      img.width = 1080; img.height = 1350; img.decoding = 'async'; img.loading = 'lazy'; img.alt = '';
-      btn.appendChild(img);
+      const pic = window.__pic(postBase(n), [320, 640], '(max-width: 699px) 255px, 320px', { 'data-t-alt': 'post' + n + '_alt', width: '1080', height: '1350', decoding: 'async', loading: 'lazy', alt: '' });
+      btn.appendChild(pic);
       const cap = document.createElement('figcaption');
       const b = document.createElement('span'); b.className = 'brand'; b.textContent = brand; cap.appendChild(b);
       fig.append(btn, cap); row.appendChild(fig);
       btn.addEventListener('click', () => window.__viewer && window.__viewer({
-        head: brand, body: '', shot: postSrc(n), alt: t('post' + n + '_alt'), tall: true,
+        head: brand, body: '', shot: postBase(n) + '-w1080.jpg', shotWebp: postBase(n) + '-w1080.webp', alt: t('post' + n + '_alt'), tall: true,
       }));
     });
     sec.hidden = false;
     sec.querySelector('[data-review]').hidden = !REVIEW;
     fillTexts(sec);
     const imgs = [...row.querySelectorAll('img')];
-    const load = () => imgs.forEach(i => { if (!i.getAttribute('src')) i.src = i.dataset.src; });
+    const load = () => imgs.forEach(i => window.__setPic(i));
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { load(); io.disconnect(); } }, { rootMargin: '800px 0px' });
       io.observe(row);
@@ -1170,14 +1188,14 @@
       const days = el('div', 'cal-days');
       ['mon', 'wed', 'fri'].forEach((day) => {
         let p = posts.find(x => x.day === day);
-        if (p && p.thumb && p.thumb.post) p = postOk(p.thumb.post) ? { ...p, thumb: { img: postSrc(p.thumb.post), alt: 'post' + p.thumb.post + '_alt' } } : { ...p, thumb: null };
+        if (p && p.thumb && p.thumb.post) p = postOk(p.thumb.post) ? { ...p, thumb: { img: postBase(p.thumb.post), alt: 'post' + p.thumb.post + '_alt' } } : { ...p, thumb: null };
         const card = el('article', 'post ' + p.type + ' ' + (p.thumb ? 'has-thumb' : 'text')); // not «thumb»: the gallery uses that class
         const vis = el('div', 'vis');
         if (p.thumb && p.thumb.video) {
           const v = el('video', '', { muted: '', loop: '', playsinline: '', preload: 'none', disablepictureinpicture: '', 'aria-hidden': 'true', 'data-poster': p.thumb.poster, 'data-src': p.thumb.video });
           v.muted = true; vis.appendChild(v);
         } else if (p.thumb && p.thumb.img) {
-          vis.appendChild(el('img', '', { 'data-src': p.thumb.img, alt: '', 'data-t-alt': p.thumb.alt, width: '1080', height: '1350', loading: 'lazy', decoding: 'async' }));
+          vis.appendChild(window.__pic(p.thumb.img, [320, 640], '(max-width: 699px) 80px, 215px', { alt: '', 'data-t-alt': p.thumb.alt, width: '1080', height: '1350', loading: 'lazy', decoding: 'async' }));
         } else {
           const big = el('span', 'big', { 'data-t': p.k }); vis.appendChild(big);
         }
@@ -1196,7 +1214,7 @@
     fillTexts(grid);
     // Thumbnails load as the calendar comes near; the reel plays muted while hovered, focused or tapped.
     const vids = [...grid.querySelectorAll('video')], imgs = [...grid.querySelectorAll('img[data-src]')];
-    const near = () => { vids.forEach(v => { if (!v.poster) v.poster = v.dataset.poster; }); imgs.forEach(i => { if (!i.getAttribute('src')) i.src = i.dataset.src; }); };
+    const near = () => { vids.forEach(v => { if (!v.poster) v.poster = v.dataset.poster; }); imgs.forEach(i => window.__setPic(i)); };
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { near(); io.disconnect(); } }, { rootMargin: '600px 0px' });
       io.observe(grid);
