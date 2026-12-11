@@ -30,6 +30,19 @@
     var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
     document.documentElement.lang = (saved === 'es' || saved === 'en') ? saved : (nav.indexOf('es') === 0 ? 'es' : 'en');
   })();
+  // Slow connection (2026-12-10, load optimization): data saver, a 2G/3G connection reported by the browser, under 1 Mbps,
+  // or (Safari has no such API) a page that took more than 4.5 s to load. The videos that start on their own
+  // (the walls and the step 04 reel) then show only their poster; the reel gets a Play button.
+  window.__slow = function () {
+    var c = navigator.connection;
+    if (c) {
+      if (c.saveData) return true;
+      if (/^(slow-2g|2g|3g)$/.test(c.effectiveType || '')) return true;
+      if (c.downlink && c.downlink < 1) return true;
+    }
+    var t = performance.timing, end = t ? (t.loadEventEnd || t.loadEventStart) : 0;
+    return !!(end && end - t.navigationStart > 4500);
+  };
   // Fill texts from texts.js: nothing visible is written in this HTML. It runs right after the
   // hero text (before the video exists) and again at the end of the page.
   function fillTexts(root) {
@@ -232,6 +245,7 @@
   /* Step 04: the finished reel plays in a larger phone, in front of the desktop frame. */
   .four .reel { right: 25%; width: 27%; aspect-ratio: 9 / 16; z-index: 2; padding: 4px; border-color: rgba(207,110,70,0.55); box-shadow: -10px -6px 30px rgba(0,0,0,0.7), 0 0 30px -6px var(--acc-glow); }
   .four .reel .vbtn { padding: 8px 12px; font-size: 9px; }
+  .four .reel.has-play { z-index: 4; } /* a reel with a Play button (slow connection or reduced motion) sits above the card's «open larger» overlay (z-index 3), so Play can be tapped */
   /* Screenshots get their src only after the page has loaded and when they come near (see script). */
   .pair img:not([src]) { visibility: hidden; }
 
@@ -576,7 +590,7 @@
           </div>
           <span class="exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
           <button class="open" type="button" aria-haspopup="dialog" data-t-aria="open_step1"></button>
-          <div class="pair"><div class="desk"><img data-src="media/paso1_marca_1280.png" width="1280" height="900" decoding="async" data-t-alt="shot1_desk_alt" alt=""></div><div class="phone"><img data-src="media/paso1_marca_390.png" width="390" height="844" decoding="async" data-t-alt="shot1_phone_alt" alt=""></div></div>
+          <div class="pair"><div class="desk"><img loading="lazy" data-src="media/paso1_marca_1280.png" width="1280" height="900" decoding="async" data-t-alt="shot1_desk_alt" alt=""></div><div class="phone"><img loading="lazy" data-src="media/paso1_marca_390.png" width="390" height="844" decoding="async" data-t-alt="shot1_phone_alt" alt=""></div></div>
         </article>
         <article class="card rv" data-step="2" data-clip="">
           <div class="card-head">
@@ -585,7 +599,7 @@
           </div>
           <span class="exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
           <button class="open" type="button" aria-haspopup="dialog" data-t-aria="open_step2"></button>
-          <div class="pair"><div class="desk"><img data-src="media/paso2_cierre_blanco_1280.png" width="1280" height="900" decoding="async" data-t-alt="shot2_desk_alt" alt=""></div><div class="phone"><img data-src="media/paso2_cierre_blanco_390.png" width="390" height="844" decoding="async" data-t-alt="shot2_phone_alt" alt=""></div></div>
+          <div class="pair"><div class="desk"><img loading="lazy" data-src="media/paso2_cierre_blanco_1280.png" width="1280" height="900" decoding="async" data-t-alt="shot2_desk_alt" alt=""></div><div class="phone"><img loading="lazy" data-src="media/paso2_cierre_blanco_390.png" width="390" height="844" decoding="async" data-t-alt="shot2_phone_alt" alt=""></div></div>
         </article>
         <article class="card rv" data-step="3" data-clip="">
           <div class="card-head">
@@ -594,7 +608,7 @@
           </div>
           <span class="exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
           <button class="open" type="button" aria-haspopup="dialog" data-t-aria="open_step3"></button>
-          <div class="pair"><div class="desk"><img data-src="media/paso3_lista_con_fotos_1280.png" width="1280" height="900" decoding="async" data-t-alt="shot3_desk_alt" alt=""></div><div class="phone"><img data-src="media/paso3_lista_con_fotos_390.png" width="390" height="844" decoding="async" data-t-alt="shot3_phone_alt" alt=""></div></div>
+          <div class="pair"><div class="desk"><img loading="lazy" data-src="media/paso3_lista_con_fotos_1280.png" width="1280" height="900" decoding="async" data-t-alt="shot3_desk_alt" alt=""></div><div class="phone"><img loading="lazy" data-src="media/paso3_lista_con_fotos_390.png" width="390" height="844" decoding="async" data-t-alt="shot3_phone_alt" alt=""></div></div>
         </article>
         <article class="card rv" data-step="4" data-clip="">
           <div class="card-head">
@@ -605,7 +619,7 @@
           <button class="open" type="button" aria-haspopup="dialog" data-t-aria="open_step4"></button>
           <!-- Step 04: desktop capture, phone capture, and the example reel playing in the larger phone frame
                (EventClick «Lista con fotos», approved 2026-12-07; kept as committed). -->
-          <div class="pair four"><div class="desk"><img data-src="media/paso4_listo_1280.png" width="1280" height="900" decoding="async" data-t-alt="shot4_desk_alt" alt=""></div><div class="phone"><img data-src="media/paso4_listo_390.png" width="390" height="844" decoding="async" data-t-alt="shot4_phone_alt" alt=""></div><div class="phone reel"><video class="sr-video" muted loop playsinline preload="none" disablepictureinpicture width="720" height="1280" data-t-aria="step4_reel_label" data-poster="media/eventclick_lista_con_fotos.jpg" data-src="media/eventclick_lista_con_fotos.mp4"></video></div></div>
+          <div class="pair four"><div class="desk"><img loading="lazy" data-src="media/paso4_listo_1280.png" width="1280" height="900" decoding="async" data-t-alt="shot4_desk_alt" alt=""></div><div class="phone"><img loading="lazy" data-src="media/paso4_listo_390.png" width="390" height="844" decoding="async" data-t-alt="shot4_phone_alt" alt=""></div><div class="phone reel"><video class="sr-video" muted loop playsinline preload="none" disablepictureinpicture width="720" height="1280" data-t-aria="step4_reel_label" data-poster="media/eventclick_lista_con_fotos.jpg" data-src="media/eventclick_lista_con_fotos.mp4"></video></div></div>
         </article>
       </div>
       <!-- «Watch the full process»: one continuous clip of 20–30 s (not in v9: comes in v9b). Shown only once data-clip is set
@@ -624,7 +638,7 @@
       <p class="viewer-text"></p>
       <div class="viewer-media">
         <img alt="" hidden>
-        <video muted playsinline loop disablepictureinpicture controlslist="nodownload noplaybackrate" hidden></video>
+        <video muted playsinline loop preload="none" disablepictureinpicture controlslist="nodownload noplaybackrate" hidden></video>
       </div>
     </div>
   </dialog>
@@ -1120,7 +1134,7 @@
       btn.setAttribute('data-t-aria', 'post' + n + '_open');
       const img = document.createElement('img');
       img.setAttribute('data-src', postSrc(n)); img.setAttribute('data-t-alt', 'post' + n + '_alt');
-      img.width = 1080; img.height = 1350; img.decoding = 'async'; img.alt = '';
+      img.width = 1080; img.height = 1350; img.decoding = 'async'; img.loading = 'lazy'; img.alt = '';
       btn.appendChild(img);
       const cap = document.createElement('figcaption');
       const b = document.createElement('span'); b.className = 'brand'; b.textContent = brand; cap.appendChild(b);
@@ -1163,7 +1177,7 @@
           const v = el('video', '', { muted: '', loop: '', playsinline: '', preload: 'none', disablepictureinpicture: '', 'aria-hidden': 'true', 'data-poster': p.thumb.poster, 'data-src': p.thumb.video });
           v.muted = true; vis.appendChild(v);
         } else if (p.thumb && p.thumb.img) {
-          vis.appendChild(el('img', '', { 'data-src': p.thumb.img, alt: '', 'data-t-alt': p.thumb.alt, width: '1080', height: '1350', decoding: 'async' }));
+          vis.appendChild(el('img', '', { 'data-src': p.thumb.img, alt: '', 'data-t-alt': p.thumb.alt, width: '1080', height: '1350', loading: 'lazy', decoding: 'async' }));
         } else {
           const big = el('span', 'big', { 'data-t': p.k }); vis.appendChild(big);
         }
@@ -1206,22 +1220,20 @@
     const videos = [...document.querySelectorAll('video.sr-video')];
     const load = (v) => { if (!v.src) v.src = v.dataset.src; };
     const play = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
-    videos.forEach(v => {
-      v.muted = true; v.defaultMuted = true;
-      if (reduced) {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'vbtn vplay'; b.textContent = t('play');
-        document.addEventListener('langchange', () => { b.textContent = window.__t('play'); });
-        b.addEventListener('click', () => { load(v); v.controls = true; b.hidden = true; play(v); });
-        v.parentElement.appendChild(b);
-      }
-    });
+    const manual = (v) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'vbtn vplay'; b.textContent = t('play');
+      document.addEventListener('langchange', () => { b.textContent = window.__t('play'); });
+      b.addEventListener('click', () => { load(v); v.controls = true; b.hidden = true; play(v); });
+      v.parentElement.appendChild(b); v.parentElement.classList.add('has-play');
+    };
+    videos.forEach(v => { v.muted = true; v.defaultMuted = true; if (reduced) manual(v); });
     if (reduced || !('IntersectionObserver' in window)) return;
     const io = new IntersectionObserver((es) => es.forEach(e => {
       const v = e.target;
       if (e.isIntersecting) { load(v); play(v); } else if (!v.paused) v.pause();
     }), { rootMargin: '150px 0px', threshold: 0.01 });
-    const start = () => videos.forEach(v => io.observe(v));
+    const start = () => { if (window.__slow()) videos.forEach(manual); else videos.forEach(v => io.observe(v)); };
     if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
   })();
 
@@ -1364,11 +1376,12 @@
       let ready = !box.hasAttribute('data-after-load') || document.readyState === 'complete';
       let visible = false;
       const run = () => {
-        if (stillOnly || !ready) return;
+        if (stillOnly || !ready || window.__slow()) return;
         if (visible) { if (!v.src) v.src = v.dataset['src' + choose()]; const p = v.play(); if (p) p.catch(() => {}); }
         else if (!v.paused) v.pause();
       };
-      if (!ready) addEventListener('load', () => { ready = true; run(); }, { once: true });
+      // The video waits for the load event and then for an idle moment, so the poster, fonts and first images go first.
+      if (!ready) addEventListener('load', () => { (window.requestIdleCallback || setTimeout)(() => { ready = true; run(); }, { timeout: 1500 }); }, { once: true });
       new IntersectionObserver((es) => es.forEach(e => { visible = e.isIntersecting; if (visible) poster(); run(); }), { rootMargin: '200px 0px', threshold: 0 }).observe(box);
     });
   })();
