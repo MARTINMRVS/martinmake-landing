@@ -696,13 +696,13 @@
       <!-- ORDER OF THE GALLERY: this one list decides which pieces show and in what order. Use the
            data-id of each <figure> below; a piece left out of the list is not shown; a name without a
            piece (e.g. 'promo' before its zip) is skipped. -->
-      <script>const GALLERY_ORDER = ['padworks', 'elixir', 'tres', 'rey', 'ec4', 'teaser', 'promo'];</script>
+      <script>const GALLERY_ORDER = ['padworks', 'elixir', 'elixira', 'elixirb', 'tres', 'rey', 'ec4', 'teaser', 'promo'];</script>
       <!-- SOUND: pieces listed here get the «Sound on» button (they still start muted). A piece whose video
            has data-src-sound plays that file only while it is in this list, and its silent data-src otherwise.
            Elixir (v13, music generated in Suno, retroactive license requested 2026-12-10): if Suno says no, take
            'elixir' out of this line and the piece goes back to silent (no button, no credit, the music file is not
            loaded). Before publishing in that case, also remove media/elixir_compilado_web.mp4 from the repo. -->
-      <script>const SOUND_ON = ['rey', 'elixir'];</script>
+      <script>const SOUND_ON = ['rey', 'elixir', 'elixira', 'elixirb'];</script>
       <div class="gallery">
         <figure class="piece rv" data-id="padworks">
           <div class="thumb">
@@ -733,6 +733,38 @@
             <p class="meta"><b data-t="label_brand"></b><span data-t="elixir_brand"></span></p>
             <p class="meta"><b data-t="label_recipe"></b><span data-t="elixir_recipe"></span></p>
             <p class="meta" data-t="elixir_music" data-if-sound hidden></p>
+          </figcaption>
+        </figure>
+        <!-- Elixir Creator reel «A la cara» (LISTA v11: «publicar · música original, correo a Suno pendiente; si Suno dice no, se retiran»),
+             720×1280, 14 s, with its own audio track. Starts muted; Sound button from SOUND_ON. Martin: next to the compilation. -->
+        <figure class="piece rv" data-id="elixira">
+          <div class="thumb">
+            <video playsinline preload="none" disablepictureinpicture controlslist="nodownload noplaybackrate"
+              width="720" height="1280" data-t-aria="elixir_a_label"
+              data-poster="media/elixir_reel_a_la_cara_poster.jpg" data-src="media/elixir_reel_a_la_cara_web.mp4"></video>
+            <button class="tap" type="button" data-t-aria="play_elixir_a"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+          </div>
+          <figcaption>
+            <h3 data-t="elixir_a_title"></h3>
+            <p class="meta"><b data-t="label_brand"></b><span data-t="elixir_brand"></span></p>
+            <p class="meta"><b data-t="label_recipe"></b><span data-t="elixir_recipe"></span></p>
+            <p class="meta" data-t="elixir_music"></p>
+          </figcaption>
+        </figure>
+        <!-- Elixir Creator reel «La pelea» (LISTA v11: «publicar · música original, correo a Suno pendiente; si Suno dice no, se retiran»),
+             720×1280, 14 s, with its own audio track. Starts muted; Sound button from SOUND_ON. Martin: next to the compilation. -->
+        <figure class="piece rv" data-id="elixirb">
+          <div class="thumb">
+            <video playsinline preload="none" disablepictureinpicture controlslist="nodownload noplaybackrate"
+              width="720" height="1280" data-t-aria="elixir_b_label"
+              data-poster="media/elixir_reel_b_la_pelea_poster.jpg" data-src="media/elixir_reel_b_la_pelea_web.mp4"></video>
+            <button class="tap" type="button" data-t-aria="play_elixir_b"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+          </div>
+          <figcaption>
+            <h3 data-t="elixir_b_title"></h3>
+            <p class="meta"><b data-t="label_brand"></b><span data-t="elixir_brand"></span></p>
+            <p class="meta"><b data-t="label_recipe"></b><span data-t="elixir_recipe"></span></p>
+            <p class="meta" data-t="elixir_music"></p>
           </figcaption>
         </figure>
         <figure class="piece rv" data-id="tres">
@@ -810,8 +842,9 @@
        hidden while the list is empty, and shows only the listed ones. On localhost / 127.0.0.1 all 15 show, with a
        review note. The same list gates the three EventClick thumbnails in the calendar above.
        Tags: sample brands «Example brand»; EventClick «Illustrative image» (generated photos, never real events). -->
-  <!-- POSTS_OK also takes '16'–'20': the five EventClick images that exist only in the calendar. -->
-  <script>const POSTS_OK = [];</script>
+  <!-- POSTS_OK also takes '16'–'20': the five EventClick images that exist only in the calendar.
+       2026-12-10: Martin approved images 01–20 (and 21, the EventClick blue one, which is not gated). -->
+  <script>const POSTS_OK = ['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20'];</script>
   <section class="band sec posts lines" id="posts" hidden>
     <div class="wrap">
       <h2 class="rv" data-t="posts_title"></h2>
