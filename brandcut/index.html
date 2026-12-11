@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Title and metadata are filled from texts.js (NAME and TEXTS), like every text on this page. -->
+<title></title>
+<meta name="description" content="" data-t-content="meta_description">
+<meta property="og:title" content="" data-t-content="meta_og_title">
+<meta property="og:description" content="" data-t-content="meta_og_description">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://martinmake.com/brandcut/">
+<meta property="og:image" content="https://martinmake.com/brandcut/media/og-brandcut.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://martinmake.com/brandcut/media/og-brandcut.png">
+<link rel="canonical" href="https://martinmake.com/brandcut/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<!-- texts.js goes in <head> so the first paint already has every text (no layout shift). -->
+<script src="texts.js"></script>
+<script>
+  document.documentElement.classList.add('js');
+  // Language before anything is written: the visitor's saved choice (shared with martinmake.com), otherwise the
+  // browser's first language (Spanish if it starts with «es», English for anything else).
+  (function () {
+    var saved = null; try { saved = localStorage.getItem('mm-lang'); } catch (e) {}
+    var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+    document.documentElement.lang = (saved === 'es' || saved === 'en') ? saved : (nav.indexOf('es') === 0 ? 'es' : 'en');
+  })();
+  // Fill texts from texts.js: nothing visible is written in this HTML. It runs right after the
+  // hero text (before the video exists) and again at the end of the page.
+  function fillTexts(root) {
+    const lang = document.documentElement.lang in TEXTS ? document.documentElement.lang : 'en';
+    const T = TEXTS[lang];
+    const t = (k) => (k in T ? T[k] : k in TEXTS.en ? TEXTS.en[k] : (console.warn('missing text:', k), ''));
+    window.__t = t;
+    document.title = t('meta_title');
+    root.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+    root.querySelectorAll('[data-t-content]').forEach(el => el.setAttribute('content', t(el.dataset.tContent)));
+    root.querySelectorAll('[data-t-alt]').forEach(el => el.setAttribute('alt', t(el.dataset.tAlt)));
+    root.querySelectorAll('[data-t-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.tAria)));
+    const mail = 'mailto:' + CONTACT + '?subject=' + encodeURIComponent(t('mail_subject')) + '&body=' + encodeURIComponent(t('mail_body'));
+    root.querySelectorAll('[data-mail]').forEach(a => { a.href = mail; });
+    // «Invitation» main button: WhatsApp when a number is set in texts.js, otherwise email.
+    // Only a real number counts (TORRE 2026-12-10): a placeholder such as «[NÚMERO]», anything with letters or
+    // brackets, or fewer than 9 digits → no WhatsApp; every button stays as email.
+    const waRaw = typeof WHATSAPP === 'string' ? WHATSAPP.trim() : '';
+    const waDigits = waRaw.replace(/\D/g, '');
+    const wa = /^[+\d\s().-]+$/.test(waRaw) && waDigits.length >= 9 ? waDigits : '';
+    root.querySelectorAll('[data-contact-main]').forEach(a => {
+      a.querySelector('span').textContent = t(wa ? 'try_button_wa' : 'try_button');
+      if (wa) { a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(t('wa_message')); a.target = '_blank'; a.rel = 'noopener'; }
+      else { a.href = mail; a.removeAttribute('target'); }
+    });
+    // Hero button: keeps its own label (hero_button); only the destination changes (WhatsApp once a number is set).
+    root.querySelectorAll('[data-contact-hero]').forEach(a => {
+      if (wa) { a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(t('wa_message')); a.target = '_blank'; a.rel = 'noopener'; }
+      else { a.href = mail; a.removeAttribute('target'); }
+    });
+    root.querySelectorAll('[data-contact-cal]').forEach(a => {
+      a.querySelector('span').textContent = t(wa ? 'cal_button_wa' : 'cal_button_mail');
+      if (wa) { a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(t('cal_wa_message')); a.target = '_blank'; a.rel = 'noopener'; }
+      else { a.href = 'mailto:' + CONTACT + '?subject=' + encodeURIComponent(t('cal_mail_subject')); a.removeAttribute('target'); }
+    });
+    // Pricing: each plan's button, with its own prefilled message (data-plan → price_<plan>_wa).
+    root.querySelectorAll('[data-contact-plan]').forEach(a => {
+      const k = a.dataset.contactPlan;
+      a.querySelector('span').textContent = t(wa ? 'price_button_wa' : 'price_button_mail');
+      if (wa) { a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(t('price_' + k + '_wa')); a.target = '_blank'; a.rel = 'noopener'; }
+      else { a.href = 'mailto:' + CONTACT + '?subject=' + encodeURIComponent(t('price_' + k + '_wa')); a.removeAttribute('target'); }
+    });
+    root.querySelectorAll('[data-if-wa]').forEach(el => { el.hidden = !wa; });
+    root.querySelectorAll('[data-if-no-wa]').forEach(el => { el.hidden = !!wa; });
+  }
+</script>
+<!-- Hero background: the wall poster is the largest thing on first paint, so it is preloaded early, but
+     only without data saver (a plain <link rel=preload> would load it even then). -->
+<script>
+  (function () {
+    var c = navigator.connection, rd = window.matchMedia && matchMedia('(prefers-reduced-data: reduce)').matches;
+    if ((c && c.saveData) || rd) { document.documentElement.classList.add('save-data'); return; }
+    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.setAttribute('fetchpriority', 'high');
+    l.href = matchMedia('(max-width: 699px)').matches ? 'media/muro_540x960_poster_liviano.jpg' : 'media/muro_1280x720_poster.jpg';
+    document.head.appendChild(l);
+  })();
+</script>
+<!-- When the promo goes back in: <link rel="preload" as="image" href="media/brandcut_se_cayo_el_sistema.jpg" fetchpriority="high"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts load without blocking the first paint. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<style>
+  /* Martin Make base (near-black, warm text) with a single light accent: the site's terracotta.
+     Every section has its own background from the same family; each one starts with the color
+     the previous one ends with, so there are no flat cuts between them. */
+  :root {
+    --bg:#0e0a07; --bg-2:#15110d; --card:#120e0b; --rule:#2a2018; --rule-2:#3a2c21;
+    --fg:#f1e7d8; --fg-2:#b9aa90; --mute:#6b5d4c;
+    --acc:#cf6e46; --acc-2:#e08a64; --acc-glow:rgba(207,110,70,0.55); --acc-soft:rgba(207,110,70,0.14);
+    /* section tones, top to bottom */
+    --t0:#0e0a07; --t1:#150f0b; --t2:#18100c; --t3:#110b08;
+  }
+  /* Fallback faces sized to the web fonts' width (measured against Arial), so the text barely
+     moves when Archivo and Geist arrive (no layout shift). */
+  @font-face { font-family: 'Archivo fb'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 800 900; size-adjust: 108.5%; }
+  @font-face { font-family: 'Archivo fb'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 500 700; size-adjust: 97.1%; }
+  @font-face { font-family: 'Geist fb'; src: local('Arial'), local('ArialMT'); font-weight: 400; size-adjust: 102.2%; }
+  @font-face { font-family: 'Geist fb'; src: local('Arial'), local('ArialMT'); font-weight: 500; size-adjust: 104.5%; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { position: relative; background: var(--bg); color: var(--fg); font-family: 'Geist', 'Geist fb', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-x: clip; text-align: center; line-height: 1.5; }
+  img, video { display: block; max-width: 100%; -webkit-user-drag: none; user-select: none; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+
+  /* Fine grain over the whole page: one small SVG noise tile, fixed, very low opacity. */
+  body::after { content: ''; position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px; }
+
+  header { position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; background: var(--t0); }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { width: 30px; height: 30px; }
+  .brand span { font-family: 'Archivo', 'Archivo fb', sans-serif; font-weight: 700; color: var(--acc); }
+  .back { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-2); text-decoration: none; white-space: nowrap; }
+  .back:hover { color: var(--fg); }
+  .hdr-right { display: flex; align-items: center; gap: 14px; }
+  /* ES / EN switch */
+  .lang { display: inline-flex; padding: 2px; border-radius: 999px; border: 1px solid var(--rule-2); background: rgba(14,10,7,0.6); }
+  .lang button { min-width: 36px; padding: 6px 9px; border: 0; border-radius: 999px; background: transparent; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--fg-2); cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--fg); color: #1a120c; }
+  .lang button:focus-visible { outline: 2px solid var(--acc-2); outline-offset: 1px; }
+  .brand span { white-space: nowrap; }
+  .back .short { display: none; }
+  @media (max-width: 520px) { .back .long { display: none; } .back .short { display: inline; } .hdr-right { gap: 10px; } }
+
+  main { width: 100%; overflow-x: clip; }
+  .band { position: relative; isolation: isolate; }
+  .wrap { position: relative; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 18px; }
+  h1, h2 { font-family: 'Archivo', 'Archivo fb', sans-serif; font-weight: 900; letter-spacing: -0.045em; line-height: 0.95; overflow-wrap: anywhere; text-wrap: balance; }
+  .lede { font-size: clamp(17px, 4.4vw, 21px); line-height: 1.45; color: var(--fg-2); max-width: 34ch; margin: 0 auto; text-wrap: balance; }
+
+  /* ── Hero: short phrase, one line, one button, the promo framed under a beam of light ── */
+  .hero { background: var(--t0); padding: 40px 0 24px; }
+  /* A colored glow behind the hero that drifts very slowly (paused off-screen and with reduced motion). */
+  .hero .glow { position: absolute; left: 50%; top: -120px; width: 1300px; height: 1100px; margin-left: -650px; z-index: -4; pointer-events: none;
+    background:
+      radial-gradient(28% 26% at 38% 38%, rgba(207,110,70,0.30), transparent 70%),
+      radial-gradient(24% 22% at 64% 52%, rgba(224,138,100,0.18), transparent 70%),
+      radial-gradient(30% 22% at 50% 78%, rgba(150,62,40,0.16), transparent 72%);
+    animation: drift 34s ease-in-out infinite alternate; will-change: transform; }
+  @keyframes drift {
+    0%   { transform: translate3d(-40px, 0, 0) rotate(0deg) scale(1); }
+    50%  { transform: translate3d(30px, 30px, 0) rotate(8deg) scale(1.06); }
+    100% { transform: translate3d(50px, -20px, 0) rotate(-6deg) scale(0.97); }
+  }
+  /* The product name as plain text (the logo goes here later). */
+  .hero .name { font-family: 'Archivo', 'Archivo fb', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--fg); }
+  .hero h1 { font-size: clamp(44px, 12.5vw, 112px); margin: 18px auto 18px; max-width: 11ch; }
+  .hero h1 { background: linear-gradient(180deg, #fff6ea 30%, #d9c4a8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 28px; padding: 15px 28px; border-radius: 999px; background: linear-gradient(180deg, #f1e7d8, #d9c4a8); color: #1a120c; font-weight: 500; font-size: 15px; text-decoration: none; box-shadow: 0 0 0 1px rgba(255,255,255,0.15) inset, 0 0 24px var(--acc-glow), 0 0 2px 1px var(--acc); transition: box-shadow 300ms ease, transform 300ms ease; }
+  .cta:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(255,255,255,0.2) inset, 0 0 40px var(--acc-glow), 0 0 3px 1px var(--acc-2); }
+  .cta .arr { transition: transform 300ms ease; }
+  .cta:hover .arr { transform: translateX(3px); }
+
+  .stage { position: relative; margin: 56px auto 0; width: 100%; max-width: 340px; }
+  /* The beam: a thin bright core falling onto the frame, with a soft halo around it. */
+  .beam { position: absolute; left: 50%; bottom: calc(100% - 30px); width: 2px; height: 110px; transform: translateX(-50%); background: linear-gradient(180deg, transparent, rgba(255,214,186,0.9) 70%, #fff); box-shadow: 0 0 12px 2px var(--acc-glow), 0 0 40px 8px rgba(207,110,70,0.25); z-index: -1; pointer-events: none; animation: beam 6s ease-in-out infinite; }
+  @keyframes beam { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
+  .column { position: absolute; left: 50%; bottom: 92%; width: 260px; height: 760px; transform: translateX(-50%); background: radial-gradient(40% 50% at 50% 100%, rgba(207,110,70,0.22), transparent 75%); filter: blur(20px); z-index: -3; pointer-events: none; }
+  .halo { position: absolute; left: 50%; top: -6%; width: 220%; height: 70%; transform: translateX(-50%); background: radial-gradient(50% 50% at 50% 50%, rgba(207,110,70,0.35), rgba(207,110,70,0.08) 45%, transparent 70%); filter: blur(10px); z-index: -2; pointer-events: none; }
+  .frame { position: relative; padding: 8px; border-radius: 30px; background: linear-gradient(180deg, rgba(255,226,204,0.22), rgba(255,226,204,0.04)); box-shadow: 0 -1px 0 rgba(255,220,196,0.5) inset, 0 0 0 1px rgba(207,110,70,0.35), 0 -20px 60px -10px var(--acc-glow), 0 30px 80px -20px rgba(0,0,0,0.8); }
+  .frame .screen { position: relative; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #000; }
+  .frame video { width: 100%; height: 100%; object-fit: cover; }
+  .caption { margin-top: 16px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); line-height: 1.6; }
+  .vbtn { position: absolute; border: 1px solid rgba(255,255,255,0.25); background: rgba(14,10,7,0.7); border-radius: 999px; padding: 12px 20px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .vplay { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .vbtn[hidden] { display: none; }
+  .paused .glow, .paused .beam { animation-play-state: paused; }
+
+  /* ── Section pattern: H2, one line, then a grid of cards ── */
+  .sec { padding: 72px 0; }
+  .sec h2 { position: relative; font-size: clamp(36px, 9vw, 76px); margin: 0 auto 14px; max-width: 14ch; }
+  .how.sec { padding-top: 30px; }
+  .sec .lede { margin-bottom: 40px; }
+  /* A warm glow behind every section title (inside the title's box, behind its letters). */
+  .sec h2::before { content: ''; position: absolute; left: 50%; top: 50%; width: 760px; height: 380px; margin: -190px 0 0 -380px; z-index: -1; pointer-events: none;
+    background: radial-gradient(50% 50% at 50% 50%, rgba(207,110,70,0.42), rgba(207,110,70,0.14) 45%, transparent 72%); }
+  /* A band of light across the line where one section meets the next: a thin bright core and a soft halo. */
+  .sec::after { content: ''; position: absolute; left: 0; right: 0; top: -70px; height: 140px; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(90deg, transparent 4%, rgba(224,138,100,0.35) 30%, rgba(255,214,186,0.75) 50%, rgba(224,138,100,0.35) 70%, transparent 96%) center / 100% 2px no-repeat,
+      radial-gradient(45% 50% at 50% 50%, rgba(207,110,70,0.30), transparent 72%); }
+
+  /* Faint lines that fade out toward the edges (a mask over a repeating pattern). */
+  .lines::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 40%, #000 30%, transparent 82%); mask-image: radial-gradient(70% 60% at 50% 40%, #000 30%, transparent 82%); }
+
+  /* How it works: from the hero's tone to a warmer one, over a soft grid. */
+  .how { background: linear-gradient(180deg, var(--t0) 0%, var(--t1) 35%, var(--t1) 70%, var(--t2) 100%); }
+  .how.lines::before { background-image: linear-gradient(rgba(241,231,216,0.085) 1px, transparent 1px), linear-gradient(90deg, rgba(241,231,216,0.085) 1px, transparent 1px); background-size: 56px 56px; background-position: center top; }
+
+  .bento { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; text-align: left; }
+  .card { position: relative; overflow: hidden; border-radius: 20px; background: linear-gradient(180deg, #17110d, var(--card)); border: 1px solid var(--rule); padding: 22px 22px 0; display: flex; flex-direction: column; min-width: 0; isolation: isolate; }
+  /* the card's own light: a glow from the top that brightens on entry and on hover */
+  .card::before { content: ''; position: absolute; inset: -40% -20% auto; height: 80%; background: radial-gradient(50% 50% at 50% 50%, var(--acc-soft), transparent 70%); opacity: 0.6; transition: opacity 600ms ease; z-index: -1; pointer-events: none; }
+  .card:hover::before, .card.lit::before { opacity: 1; }
+  .card:hover { border-color: var(--rule-2); }
+  .card-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 4px; }
+  .icon { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--rule-2); background: rgba(207,110,70,0.08); color: var(--acc-2); }
+  .icon svg { width: 20px; height: 20px; }
+  .card h3 { font-family: 'Archivo', 'Archivo fb', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; line-height: 1.2; }
+  .card h3 i { font-style: normal; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 12px; color: var(--acc-2); margin-right: 8px; letter-spacing: 0; }
+  .card p { font-size: 15px; line-height: 1.45; color: var(--fg-2); margin-top: 4px; }
+
+  /* Desktop + phone pair (screenshots arrive in the v2 zip). */
+  .pair { position: relative; margin: auto auto 0; padding-top: 26px; width: 100%; max-width: 560px; }
+  .desk { position: relative; width: 86%; aspect-ratio: 16 / 10; border-radius: 12px 12px 0 0; border: 1px solid var(--rule-2); border-bottom: 0; background: #0b0806; overflow: hidden; }
+  .desk::before { content: ''; display: block; height: 18px; border-bottom: 1px solid var(--rule); background: radial-gradient(circle at 12px 9px, #3a2c21 3px, transparent 3.5px), radial-gradient(circle at 24px 9px, #3a2c21 3px, transparent 3.5px), radial-gradient(circle at 36px 9px, #3a2c21 3px, transparent 3.5px); }
+  .phone { position: absolute; right: 0; bottom: 0; width: 22%; aspect-ratio: 390 / 844; border-radius: 16px; border: 1px solid var(--rule-2); background: #0b0806; box-shadow: -12px -8px 30px rgba(0,0,0,0.6); overflow: hidden; padding: 4px; }
+  .phone > div { width: 100%; height: 100%; border-radius: 12px; }
+  .soon { display: grid; place-items: center; padding: 10px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); text-align: center; background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(207,110,70,0.035) 10px 20px); }
+  .desk .soon { position: absolute; inset: 18px 0 0; }
+  .phone .soon { height: 100%; font-size: 8px; writing-mode: vertical-rl; }
+  .desk img { width: 100%; height: calc(100% - 18px); object-fit: cover; object-position: top; }
+  .phone img, .phone video { width: 100%; height: 100%; border-radius: 12px; object-fit: cover; object-position: top; }
+  /* Step 04: the finished reel plays in a larger phone, in front of the desktop frame. */
+  .four .reel { right: 25%; width: 27%; aspect-ratio: 9 / 16; z-index: 2; padding: 4px; border-color: rgba(207,110,70,0.55); box-shadow: -10px -6px 30px rgba(0,0,0,0.7), 0 0 30px -6px var(--acc-glow); }
+  .four .reel .vbtn { padding: 8px 12px; font-size: 9px; }
+  /* Screenshots get their src only after the page has loaded and when they come near (see script). */
+  .pair img:not([src]) { visibility: hidden; }
+
+  /* Steps open bigger: the whole card is one button (stretched over it), with an expand mark in its corner. */
+  .how .card .open { position: absolute; inset: 0; z-index: 3; border: 0; border-radius: inherit; background: transparent; cursor: zoom-in; }
+  .how .card .open:focus-visible { outline: 2px solid var(--acc-2); outline-offset: -2px; }
+  .how .card .exp { position: absolute; right: 16px; top: 16px; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; border: 1px solid var(--rule-2); color: var(--fg-2); background: rgba(14,10,7,0.5); transition: color 300ms ease, border-color 300ms ease; pointer-events: none; }
+  .how .card .exp svg { width: 14px; height: 14px; }
+  .how .card:hover .exp, .how .card:focus-within .exp { color: var(--acc-2); border-color: rgba(207,110,70,0.6); }
+  .how .card .card-head > div { padding-right: 34px; }
+  .full { margin-top: 30px; }
+  .full[hidden] { display: none; }
+  .ghost { background: rgba(14,10,7,0.6); color: var(--fg); border: 1px solid rgba(207,110,70,0.55); box-shadow: 0 0 24px -6px var(--acc-glow); cursor: pointer; }
+  .ghost svg { width: 14px; height: 14px; }
+  /* The viewer: a modal over a dimmed page. Esc, the close button or a click outside the box close it. */
+  html.viewing { overflow: hidden; }
+  .viewer { margin: auto; padding: 0; border: 0; background: transparent; color: var(--fg); width: min(1120px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: visible; }
+  .viewer::backdrop { background: rgba(6,4,3,0.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .viewer-box { position: relative; border-radius: 18px; border: 1px solid var(--rule-2); background: linear-gradient(180deg, #17110d, var(--card)); padding: 16px; text-align: left; box-shadow: 0 30px 90px -20px rgba(0,0,0,0.9), 0 0 60px -20px var(--acc-glow); }
+  .viewer[open] .viewer-box { animation: pop 260ms cubic-bezier(.2,.7,.2,1); }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+  .viewer h3 { font-family: 'Archivo', 'Archivo fb', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.02em; line-height: 1.2; padding-right: 48px; }
+  .viewer h3 i { font-style: normal; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 12px; color: var(--acc-2); margin-right: 8px; }
+  .viewer p { font-size: 14px; color: var(--fg-2); margin-top: 4px; padding-right: 48px; }
+  .viewer-close { position: absolute; right: 12px; top: 12px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--rule-2); background: rgba(14,10,7,0.7); display: grid; place-items: center; cursor: pointer; }
+  .viewer-close svg { width: 16px; height: 16px; }
+  .viewer-close:hover { border-color: rgba(207,110,70,0.7); }
+  .viewer-media { margin-top: 14px; border-radius: 10px; overflow: hidden; border: 1px solid var(--rule); background: #0b0806; }
+  .viewer-media img, .viewer-media video { width: 100%; height: auto; max-height: calc(100dvh - 170px); object-fit: contain; margin: 0 auto; }
+  .viewer-media [hidden] { display: none; }
+  @media (min-width: 700px) { .viewer-box { padding: 22px; } .viewer h3 { font-size: 22px; } }
+
+  /* ── Promo: «What Brandcut does, in 35 seconds.» over the wall of screens (like the home page). ── */
+  .promo .bgvid::after { content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(42% 48% at 50% 55%, rgba(14,10,7,0.86), rgba(14,10,7,0.6) 60%, transparent 100%),
+      linear-gradient(180deg, var(--t0) 0%, rgba(14,10,7,0) 14%, rgba(14,10,7,0) 86%, var(--t2) 100%); }
+  @media (max-width: 699px) { .promo .bgvid::after { background:
+      radial-gradient(95% 50% at 50% 55%, rgba(14,10,7,0.86), rgba(14,10,7,0.55) 60%, transparent 100%),
+      linear-gradient(180deg, var(--t0) 0%, rgba(14,10,7,0) 12%, rgba(14,10,7,0) 88%, var(--t2) 100%); } }
+  .promo h2 { text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 18px rgba(14,10,7,0.9); }
+  .promo-frame { position: relative; margin: 34px auto 0; width: min(100%, var(--pw, 360px)); border-radius: 18px; overflow: hidden; background: #000; border: 1px solid rgba(241,231,216,0.16); box-shadow: 0 30px 80px -24px rgba(0,0,0,0.9), 0 0 60px -20px var(--acc-glow); }
+  .promo-frame video { display: block; width: 100%; height: auto; }
+  .promo-frame .snd { top: 12px; right: 12px; }
+
+  /* ── Your month of content: three steps, then an example month (EventClick) as a calendar. ── */
+  .cal { background:
+      radial-gradient(45% 35% at 85% 20%, rgba(207,110,70,0.08), transparent 70%),
+      linear-gradient(180deg, var(--t2) 0%, var(--t1) 50%, var(--t2) 100%); }
+  .cal.lines::before { background-image: linear-gradient(90deg, rgba(241,231,216,0.06) 1px, transparent 1px); background-size: 120px 100%; }
+  .cal-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 980px; margin: 0 auto 44px; text-align: left; counter-reset: st; list-style: none; }
+  .cal-step { position: relative; border-radius: 16px; border: 1px solid var(--rule); background: linear-gradient(180deg, #17110d, var(--card)); padding: 18px 20px 18px 62px; }
+  .cal-step::before { counter-increment: st; content: '0' counter(st); position: absolute; left: 20px; top: 19px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 12px; color: var(--acc-2); }
+  .cal-step h3 { font-family: 'Archivo', 'Archivo fb', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; line-height: 1.2; }
+  .cal-step p { font-size: 14px; line-height: 1.45; color: var(--fg-2); margin-top: 4px; }
+  .cal-board { position: relative; max-width: 1100px; margin: 0 auto; text-align: left; border-radius: 22px; border: 1px solid var(--rule-2); background: linear-gradient(180deg, #16100c, #110c09); padding: 18px 14px 20px; box-shadow: 0 30px 80px -30px rgba(0,0,0,0.8), 0 0 70px -30px var(--acc-glow); }
+  .cal-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 2px 6px 16px; border-bottom: 1px solid var(--rule); margin-bottom: 14px; }
+  .cal-month { font-family: 'Archivo', 'Archivo fb', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.03em; }
+  .cal-month small { display: block; margin-top: 3px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-2); font-weight: 400; }
+  .cal-tag { flex: none; padding: 5px 8px; border-radius: 6px; border: 1px solid rgba(241,231,216,0.18); background: rgba(14,10,7,0.6); font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-2); }
+  .cal-head { display: none; }
+  /* Phone: one block per week, the posts as a readable list. */
+  .cal-week + .cal-week { margin-top: 18px; }
+  .cal-wk { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-2); padding: 0 6px 8px; }
+  .cal-days { display: grid; gap: 8px; }
+  .post { position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: center; border-radius: 14px; border: 1px solid var(--rule); background: #140f0b; padding: 8px; transition: transform 300ms cubic-bezier(.2,.7,.2,1), border-color 300ms ease, box-shadow 300ms ease; }
+  .post .vis { position: relative; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: #0b0806; }
+  .post .vis img, .post .vis video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; } /* absolute: the media never sets the card's height */
+  /* Posts without a real piece: a text card in the brand's colors (EventClick blues), never an invented image. */
+  .post.text .vis { display: grid; align-content: end; padding: 8px; background: linear-gradient(160deg, #1d4ed8 0%, #0f2a6b 70%, #0b1b45 100%); }
+  .post.text .vis::before { content: ''; position: absolute; right: -18%; top: -18%; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(56,189,248,0.55), transparent 70%); }
+  .post.text .vis .big { position: relative; display: none; font-family: 'Archivo', 'Archivo fb', sans-serif; font-weight: 800; font-size: 15px; line-height: 1.1; letter-spacing: -0.02em; color: #f4f8ff; }
+  .post .meta2 { display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-2); }
+  .post .type { padding: 3px 6px; border-radius: 5px; border: 1px solid var(--rule-2); color: var(--fg); }
+  .post.reel .type { border-color: rgba(207,110,70,0.6); color: var(--acc-2); }
+  .post .idea { margin-top: 5px; font-size: 14px; line-height: 1.35; color: var(--fg); }
+  .post.has-thumb { cursor: zoom-in; }
+  /* Reels are 9:16 in a 4:5 card: shown whole (letterboxed in the reels' own dark blue), never cut. */
+  .post.reel .vis { background: #050a1c; }
+  .post.reel .vis video { object-fit: contain; } /* v14 posts: keep the headline, which sits at the top */
+  .post.has-thumb:hover, .post.has-thumb.on { transform: scale(1.035); border-color: rgba(207,110,70,0.65); box-shadow: 0 0 0 1px rgba(207,110,70,0.3), 0 16px 40px -12px rgba(0,0,0,0.8), 0 0 30px -8px var(--acc-glow); z-index: 2; }
+  .post.has-thumb:focus-visible { outline: 2px solid var(--acc-2); outline-offset: 2px; }
+  .cal-cta { margin-top: 34px; }
+  .cal-foot { margin-top: 16px; padding: 0 6px; font-size: 12px; line-height: 1.5; color: var(--fg-2); }
+  .cal-note { margin-top: 12px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--fg-2); }
+  @media (min-width: 700px) {
+    .cal-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 56px; }
+    .cal-board { padding: 24px 22px 26px; }
+    .cal-month { font-size: 26px; }
+    /* Desktop: the month as three columns, Monday / Wednesday / Friday (the posting days); no empty cells. */
+    .cal-head, .cal-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .cal-head { padding: 0 2px 8px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-2); }
+    .cal-week + .cal-week { margin-top: 12px; }
+    .cal-wk { display: none; }
+    .post { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 7px; }
+    .post .vis { aspect-ratio: 4 / 5; } /* the posts' own shape: images show whole */
+    .post .txt { padding: 9px 3px 3px; }
+    .post.text .vis .big { display: block; font-size: 16px; }
+    .post.text .idea { display: none; }
+    .post .day { margin-left: auto; color: var(--fg); }
+  }
+  @media (min-width: 1000px) { .cal-board { padding: 28px 30px 30px; } .cal-head, .cal-days { gap: 22px; } .cal-week + .cal-week { margin-top: 22px; } .post.text .vis .big { font-size: 22px; } .post .vis { border-radius: 12px; } }
+  @media (prefers-reduced-motion: reduce) { .post { transition: none; } .post.has-thumb:hover, .post.has-thumb.on { transform: none; } }
+
+  /* ── Posts, not only video: the v14 image posts (4:5). A swipe row on phones, a grid from 700 px. ── */
+  .posts { background: linear-gradient(180deg, var(--t2), var(--t1)); }
+  .posts-row { display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 16px; margin: 0 -20px; text-align: left; scrollbar-width: thin; }
+  .pcard { scroll-snap-align: center; margin: 0; }
+  .pcard button { display: block; width: 100%; padding: 0; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; background: #0b0806; cursor: zoom-in; aspect-ratio: 4 / 5; transition: transform 300ms cubic-bezier(.2,.7,.2,1), border-color 300ms ease, box-shadow 300ms ease; }
+  .pcard button:hover { transform: translateY(-3px); border-color: rgba(207,110,70,0.6); box-shadow: 0 18px 40px -14px rgba(0,0,0,0.85), 0 0 30px -10px var(--acc-glow); }
+  .pcard button:focus-visible { outline: 2px solid var(--acc-2); outline-offset: 3px; }
+  .pcard img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pcard figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 2px 0; }
+  .pcard .brand { font-family: 'Archivo', 'Archivo fb', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+  .posts-note { margin: 30px auto 0; max-width: 62ch; font-size: 12px; line-height: 1.5; color: var(--fg-2); }
+  /* ── A cast ready for your brand: four portraits in a row, name and one line each. ── */
+  .cast { background: linear-gradient(180deg, var(--t1), var(--t2)); }
+  .cast-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; text-align: left; max-width: 1040px; margin: 0 auto; }
+  .cast-card { margin: 0; }
+  .cast-card .ph { aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; border: 1px solid var(--rule); background: #0b0806; }
+  .cast-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cast-card h3 { margin-top: 12px; font-family: 'Archivo', 'Archivo fb', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+  .cast-card p { margin-top: 3px; font-size: 14px; line-height: 1.4; color: var(--fg-2); }
+  @media (min-width: 800px) { .cast-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; } }
+  .posts-review { display: inline-block; margin: 0 auto 22px; padding: 6px 10px; border-radius: 8px; border: 1px dashed rgba(207,110,70,0.7); font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 11px; color: var(--acc-2); }
+  .viewer.tall { width: min(560px, calc(100vw - 24px)); }
+  @media (min-width: 700px) {
+    .posts-row { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; padding: 0; margin: 0; gap: 22px 18px; }
+  }
+  @media (min-width: 1000px) { .posts-row { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .pcard button { transition: none; } .pcard button:hover { transform: none; } }
+
+  /* ── Made with: a gallery of vertical pieces (poster, plays on tap). Ready for 6 to 9. ── */
+  .made { background:
+      radial-gradient(40% 30% at 0% 30%, rgba(207,110,70,0.09), transparent 70%),
+      radial-gradient(40% 30% at 100% 75%, rgba(207,110,70,0.08), transparent 70%),
+      linear-gradient(180deg, var(--t2) 0%, var(--t2) 40%, var(--t3) 100%); }
+  .made.lines::before { background-image: radial-gradient(rgba(241,231,216,0.16) 1px, transparent 1.5px); background-size: 28px 28px; background-position: center top; }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; max-width: 980px; margin: 0 auto; text-align: left; }
+  .piece { min-width: 0; }
+  .thumb { position: relative; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #0b0806; border: 1px solid rgba(241,231,216,0.12); transition: border-color 300ms ease, box-shadow 300ms ease; }
+  .piece:not(.slot) .thumb:hover, .piece.playing .thumb { border-color: rgba(207,110,70,0.7); box-shadow: 0 0 0 1px rgba(207,110,70,0.35), 0 0 36px -4px var(--acc-glow); }
+  .thumb video { width: 100%; height: 100%; object-fit: cover; }
+  .tap { position: absolute; inset: 0; display: grid; place-items: center; border: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,0.45)); cursor: pointer; }
+  .tap span { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: rgba(14,10,7,0.6); border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 0 24px rgba(207,110,70,0.35); transition: transform 300ms ease; }
+  .tap svg { width: 18px; height: 18px; margin-left: 3px; }
+  .tap:hover span { transform: scale(1.06); }
+  .tap[hidden] { display: none; }
+  .piece h3 { margin-top: 12px; font-family: 'Archivo', 'Archivo fb', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: -0.01em; line-height: 1.25; }
+  .meta { margin-top: 6px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-2); line-height: 1.6; }
+  /* Plain marker on a piece's poster, e.g. «Example piece» (stays visible while it plays). */
+  .tag { position: absolute; left: 10px; top: 10px; z-index: 1; padding: 5px 8px; border-radius: 6px; background: rgba(14,10,7,0.72); border: 1px solid rgba(241,231,216,0.18); font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg); pointer-events: none; }
+  /* Sound button for pieces with music: visible while the piece plays, muted until the visitor asks. */
+  .snd { position: absolute; right: 10px; top: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(241,231,216,0.3); background: rgba(14,10,7,0.75); font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg); cursor: pointer; }
+  .snd svg { width: 14px; height: 14px; }
+  .snd[hidden] { display: none; }
+  .meta b { font-weight: 400; color: var(--mute); margin-right: 6px; }
+  /* Marked space for a future piece. */
+  .slot .thumb { border: 1px dashed var(--rule-2); background: repeating-linear-gradient(135deg, transparent 0 12px, rgba(207,110,70,0.03) 12px 24px), #0d0907; display: grid; place-items: center; }
+  .slot .thumb span { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); padding: 0 10px; text-align: center; }
+  .slot h3 { color: var(--mute); }
+  .piece[hidden] { display: none; }
+  /* Phone, odd number of pieces: the last one is centered instead of left alone on the left. */
+  @media (max-width: 699px) { .piece.lone { grid-column: 1 / -1; width: calc(50% - 6px); margin: 0 auto; } }
+  @media (min-width: 700px) { .piece.lone3 { grid-column: 2; } }
+
+  /* ── Pricing: four plans, the two monthly plans in the middle. ── */
+  .prices { background: linear-gradient(180deg, var(--t2), var(--t3)); }
+  .price-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 1120px; margin: 36px auto 0; text-align: left; }
+  .price { position: relative; display: flex; flex-direction: column; border-radius: 18px; border: 1px solid var(--rule); background: linear-gradient(180deg, #17110d, var(--card)); padding: 22px 20px 20px; }
+  .price.main { border-color: rgba(207,110,70,0.55); box-shadow: 0 0 0 1px rgba(207,110,70,0.18), 0 24px 60px -30px rgba(0,0,0,0.9), 0 0 50px -24px var(--acc-glow); }
+  .price h3 { font-family: 'Archivo', 'Archivo fb', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+  .price .amount { margin-top: 14px; font-family: 'Archivo', 'Archivo fb', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.03em; line-height: 1.05; }
+  .price .per { display: block; margin-top: 4px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-2); font-weight: 400; }
+  .price .what { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px; line-height: 1.45; color: var(--fg); flex: 1; }
+  .price .soon { align-self: flex-start; margin: -6px 0 10px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--rule-2); font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc-2); }
+  .price .pbtn { margin-top: 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--rule-2); color: var(--fg); font-size: 14px; font-weight: 600; text-decoration: none; transition: border-color 300ms ease, background 300ms ease; }
+  .price .pbtn:hover { border-color: rgba(207,110,70,0.7); background: rgba(207,110,70,0.08); }
+  .price.main .pbtn { background: var(--fg); color: #1a120d; border-color: transparent; }
+  .price.main .pbtn:hover { background: #fff; }
+  .price .pbtn:focus-visible { outline: 2px solid var(--acc-2); outline-offset: 3px; }
+  @media (min-width: 700px) { .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+  @media (min-width: 1100px) { .price-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .price .pbtn { transition: none; } }
+
+  /* ── Invitation: from the gallery's tone back to the base, over faint horizontal lines and a low glow. ── */
+  .invite { background:
+      radial-gradient(50% 40% at 50% 100%, rgba(207,110,70,0.16), transparent 70%),
+      linear-gradient(180deg, var(--t3) 0%, var(--t0) 100%); }
+  .invite.lines::before { background-image: repeating-linear-gradient(180deg, rgba(241,231,216,0.08) 0 1px, transparent 1px 30px); -webkit-mask-image: radial-gradient(55% 60% at 50% 60%, #000 15%, transparent 75%); mask-image: radial-gradient(55% 60% at 50% 60%, #000 15%, transparent 75%); }
+  /* Video background: the «wall of screens» loop (already darkened at the source, so no extra darkening
+     here; only the top and bottom edges blend into the neighbouring sections). Loads only near the
+     section; data saver: nothing; reduced motion: poster only. */
+  .bgvid { position: absolute; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+  .bgvid[hidden] { display: none; }
+  .bgvid video { width: 100%; height: 100%; object-fit: cover; }
+  /* Without extra darkening the title and the small note did not read over the wall's own lettering, so
+     there is a shade only behind the text column (the wall stays visible at the sides and between cards). */
+  .invite .bgvid::after { content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(44% 32% at 50% 25%, rgba(14,10,7,0.88), rgba(14,10,7,0.68) 55%, transparent 100%),
+      radial-gradient(30% 14% at 50% 85%, rgba(14,10,7,0.90), rgba(14,10,7,0.60) 60%, transparent 100%),
+      linear-gradient(180deg, var(--t3) 0%, rgba(17,11,8,0) 14%, rgba(14,10,7,0) 86%, var(--t0) 100%); }
+  @media (max-width: 699px) { .invite .bgvid::after { background:
+      radial-gradient(90% 26% at 50% 18%, rgba(14,10,7,0.82), rgba(14,10,7,0.5) 60%, transparent 100%),
+      radial-gradient(90% 14% at 50% 88%, rgba(14,10,7,0.85), rgba(14,10,7,0.45) 60%, transparent 100%),
+      linear-gradient(180deg, var(--t3) 0%, rgba(17,11,8,0) 12%, rgba(14,10,7,0) 88%, var(--t0) 100%); } }
+  /* Home: the same wall behind the hero, same treatment (shade only behind the text column; the edges
+     blend into the header and into «How it works»). Under the drifting glow. */
+  .hero .bgvid { z-index: -5; }
+  .hero .bgvid::after { content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(40% 46% at 50% 46%, rgba(14,10,7,0.88), rgba(14,10,7,0.66) 55%, transparent 100%),
+      linear-gradient(180deg, var(--t0) 0%, rgba(14,10,7,0) 16%, rgba(14,10,7,0) 80%, var(--t0) 100%); }
+  @media (max-width: 699px) { .hero .bgvid::after { background:
+      radial-gradient(95% 48% at 50% 46%, rgba(14,10,7,0.86), rgba(14,10,7,0.6) 60%, transparent 100%),
+      linear-gradient(180deg, var(--t0) 0%, rgba(14,10,7,0) 14%, rgba(14,10,7,0) 82%, var(--t0) 100%); } }
+  .hero .name, .hero .lede { text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 18px rgba(14,10,7,0.9); }
+  .hero h1 { filter: drop-shadow(0 2px 14px rgba(14,10,7,0.85)); }
+  .invite .note { color: var(--fg-2); }
+  .invite h2, .invite .lede, .invite .note { text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 18px rgba(14,10,7,0.9); }
+  .invite .bento .card { padding-bottom: 24px; }
+  .invite .cta { margin-top: 40px; }
+  .note { margin-top: 14px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--mute); }
+
+  /* Entry motion: fade up + the card glow lights. Off with prefers-reduced-motion. */
+  .js .rv { opacity: 0; transform: translateY(18px); transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.7,.2,1); }
+  .js .rv.in { opacity: 1; transform: none; }
+
+  footer { padding: 36px 18px; background: var(--t0); font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
+
+  @media (min-width: 700px) {
+    header { padding: 18px 40px; }
+    .wrap { padding: 0 40px; }
+    .hero { padding: 64px 0 40px; }
+    .stage { max-width: 360px; margin-top: 72px; }
+    .sec { padding: 110px 0; }
+    .how.sec { padding-top: 48px; }
+    .sec .lede { margin-bottom: 56px; }
+    /* Irregular grid: wide + narrow, then narrow + wide. */
+    .bento { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+    .card { padding: 28px 28px 0; }
+    .how .card:nth-child(1), .how .card:nth-child(4) { grid-column: span 3; }
+    .how .card:nth-child(2), .how .card:nth-child(3) { grid-column: span 2; }
+    .how .card:nth-child(2) .pair, .how .card:nth-child(3) .pair { max-width: 380px; }
+    .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; }
+    .piece h3 { font-size: 18px; }
+    .invite .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 980px; margin: 0 auto; }
+    .invite .bento .card { padding-bottom: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .rv { opacity: 1; transform: none; transition: none; }
+    .hero .glow, .beam { animation: none; }
+    .card::before, .cta, .cta .arr, .thumb, .tap span, .how .card .exp { transition: none; }
+    .viewer[open] .viewer-box { animation: none; }
+    .four .reel { z-index: 4; } /* its Play button stays reachable above the card's open button */
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><img src="../favicon.svg" alt="" width="30" height="30"><span data-t="brand"></span></a>
+  <div class="hdr-right">
+    <div class="lang" role="group" data-t-aria="lang_label">
+      <button type="button" lang="es" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="back" href="../"><span class="long" data-t="back"></span><span class="short" data-t="back_short"></span></a>
+  </div>
+</header>
+
+<main>
+  <!-- 1 · Hero -->
+  <section class="band hero" data-anim>
+    <!-- Wall of screens behind the hero (same files as «Invitation»). Here the poster loads first and the
+         video only after the page has loaded. Phones (under 700 px): poster only, a lighter 25 KB copy
+         (muro_540x960_poster_liviano.jpg, approved by Martin 2026-12-10). Lighthouse mobile with the video:
+         58–86; with the full poster: 78–84; with the light poster: 87–90. -->
+    <div class="bgvid" aria-hidden="true" hidden data-after-load data-poster-only-phone>
+      <video muted loop playsinline preload="none" disablepictureinpicture
+        data-src-wide="media/muro_1280x720.mp4" data-poster-wide="media/muro_1280x720_poster.jpg"
+        data-src-tall="media/muro_720x1280.mp4" data-poster-tall="media/muro_540x960_poster_liviano.jpg"></video>
+    </div>
+    <!-- Show the hero wall's poster at first paint (not after the page script). Same rules: not with data saver. -->
+    <script>
+      (function () {
+        if (document.documentElement.classList.contains('save-data')) return;
+        var box = document.currentScript.previousElementSibling, v = box.querySelector('video');
+        v.poster = v.dataset[matchMedia('(max-width: 699px)').matches ? 'posterTall' : 'posterWide'];
+        box.hidden = false;
+      })();
+    </script>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="name" data-t="hero_name"></p>
+      <h1 data-t="hero_title"></h1>
+      <p class="lede" data-t="hero_lede"></p>
+      <a class="cta" href="mailto:hola@martinmake.com" data-contact-hero><span data-t="hero_button"></span><span class="arr" aria-hidden="true">→</span></a>
+      <!-- Fill the texts above before the video exists, so nothing below them can be pushed down. -->
+      <script>fillTexts(document);</script>
+      <!-- Promo spot (where it was before), ready for the Brandcut promo that arrives in its own zip with
+           its sha256. Do NOT use the old copy in promo-pendiente. When the zip is verified: put the video and
+           its poster in media/, set their names in poster/data-src below and in the preload in <head>,
+           remove the <template> and </template> lines, and fill space 09 of the gallery with the same files.
+           Until then: not shown, nothing loads, no gap. -->
+      <template id="promo">
+      <div class="stage">
+        <div class="column" aria-hidden="true"></div>
+        <div class="halo" aria-hidden="true"></div>
+        <div class="beam" aria-hidden="true"></div>
+        <div class="frame">
+          <div class="screen">
+            <video class="sr-video" muted loop playsinline preload="none" disablepictureinpicture
+              width="720" height="1280" data-t-aria="hero_video_label"
+              poster="media/brandcut_se_cayo_el_sistema.jpg"
+              data-src="media/brandcut_se_cayo_el_sistema.mp4"></video>
+          </div>
+        </div>
+        <p class="caption" data-t="hero_caption"></p>
+      </div>
+      </template>
+    </div>
+  </section>
+
+  <!-- 2 · How it works: H2, one line, bento of the four steps, each with its desktop + phone pair -->
+  <section class="band sec how lines">
+    <div class="wrap">
+      <h2 class="rv" data-t="how_title"></h2>
+      <p class="lede rv" data-t="how_lede"></p>
+      <!-- Real screens of the app: zip v9 (sha256 99a68983…2203), one EventClick example session, used as
+           delivered. EventClick's photos there are generated; the step 04 registration link reads
+           «…/registro/ejemplo-no-valido» (checked: no capture shows a link that looks valid).
+           Each step opens bigger on click or Enter (the .open button covers the card). It shows the step's
+           clip from data-clip on the <article>, with the desktop capture as its poster, muted; while data-clip
+           is empty, and always with reduced motion, it shows the capture. Clips: not set yet (Martin: mount the
+           captures without waiting for the clips). Check every clip frame by frame for links before setting it. -->
+      <div class="bento">
+        <article class="card rv" data-step="1" data-clip="">
+          <div class="card-head">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span>
+            <div><h3><i>01</i><span data-t="step1_title"></span></h3><p data-t="step1_text"></p></div>
+          </div>
+          <span class="exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+          <button class="open" type="button" aria-haspopup="dialog" data-t-aria="open_step1"></button>
+          <div class="pair"><div class="desk"><img data-src="media/paso1_marca_1280.png" width="1280" height="900" decoding="async" data-t-alt="shot1_desk_alt" alt=""></div><div class="phone"><img data-src="media/paso1_marca_390.png" width="390" height="844" decoding="async" data-t-alt="shot1_phone_alt" alt=""></div></div>
+        </article>
+        <article class="card rv" data-step="2" data-clip="">
+          <div class="card-head">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="12" cy="15.5" r="3"/></svg></span>
+            <div><h3><i>02</i><span data-t="step2_title"></span></h3><p data-t="step2_text"></p></div>
+          </div>
+          <span class="exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+          <button class="open" type="button" aria-haspopup="dialog" data-t-aria="open_step2"></button>
+          <div class="pair"><div class="desk"><img data-src="media/paso2_cierre_blanco_1280.png" width="1280" height="900" decoding="async" data-t-alt="shot2_desk_alt" alt=""></div><div class="phone"><img data-src="media/paso2_cierre_blanco_390.png" width="390" height="844" decoding="async" data-t-alt="shot2_phone_alt" alt=""></div></div>
+        </article>
+        <article class="card rv" data-step="3" data-clip="">
+          <div class="card-head">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h11M8 12h11M8 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></span>
+            <div><h3><i>03</i><span data-t="step3_title"></span></h3><p data-t="step3_text"></p></div>
+          </div>
+          <span class="exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+          <button class="open" type="button" aria-haspopup="dialog" data-t-aria="open_step3"></button>
+          <div class="pair"><div class="desk"><img data-src="media/paso3_lista_con_fotos_1280.png" width="1280" height="900" decoding="async" data-t-alt="shot3_desk_alt" alt=""></div><div class="phone"><img data-src="media/paso3_lista_con_fotos_390.png" width="390" height="844" decoding="async" data-t-alt="shot3_phone_alt" alt=""></div></div>
+        </article>
+        <article class="card rv" data-step="4" data-clip="">
+          <div class="card-head">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/></svg></span>
+            <div><h3><i>04</i><span data-t="step4_title"></span></h3><p data-t="step4_text"></p></div>
+          </div>
+          <span class="exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+          <button class="open" type="button" aria-haspopup="dialog" data-t-aria="open_step4"></button>
+          <!-- Step 04: desktop capture, phone capture, and the example reel playing in the larger phone frame
+               (EventClick «Lista con fotos», approved 2026-12-07; kept as committed). -->
+          <div class="pair four"><div class="desk"><img data-src="media/paso4_listo_1280.png" width="1280" height="900" decoding="async" data-t-alt="shot4_desk_alt" alt=""></div><div class="phone"><img data-src="media/paso4_listo_390.png" width="390" height="844" decoding="async" data-t-alt="shot4_phone_alt" alt=""></div><div class="phone reel"><video class="sr-video" muted loop playsinline preload="none" disablepictureinpicture width="720" height="1280" data-t-aria="step4_reel_label" data-poster="media/eventclick_lista_con_fotos.jpg" data-src="media/eventclick_lista_con_fotos.mp4"></video></div></div>
+        </article>
+      </div>
+      <!-- «Watch the full process»: one continuous clip of 20–30 s (not in v9: comes in v9b). Shown only once data-clip is set
+           (data-poster: the still shown before it plays and with reduced motion). -->
+      <div class="full rv" hidden data-clip="" data-poster="media/paso1_marca_1280.png">
+        <button class="cta ghost" type="button" aria-haspopup="dialog" data-open-full><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span data-t="full_button"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Viewer for the steps and the full process (filled by the script at the end of the page). -->
+  <dialog class="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-box">
+      <button class="viewer-close" type="button" data-t-aria="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <h3 id="viewer-title"></h3>
+      <p class="viewer-text"></p>
+      <div class="viewer-media">
+        <img alt="" hidden>
+        <video muted playsinline loop disablepictureinpicture controlslist="nodownload noplaybackrate" hidden></video>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- With the promo out, this section is on screen at load: fill its texts before the first paint. -->
+  <script>fillTexts(document);</script>
+
+  <!-- 2a · Promo (Martin, 2026-12-10): its own section right before «Your month of content», over the wall of
+       screens like the home page. The video comes to brandcut-material (only «publicar»): set PROMO.src/poster
+       and its size; the section stays hidden while src is empty. Starts muted, with the Sound button. -->
+  <!-- Today: «Se cayó el sistema», English version, music A, with sound effects (LISTA v13: «publicar · música provisoria · con efectos», sha256 665dda2e…4cc1,
+       7.24 MB, 35.5 s, 720×1280). Only in English: it plays in both page languages. When the final music or a
+       Spanish version comes, change src/poster here. -->
+  <script>const PROMO = { src: 'media/promo/promo_EN_musicaA_web.mp4', poster: 'media/promo/promo_EN_musicaA_poster.jpg', w: 720, h: 1280 };</script>
+  <section class="band sec promo" id="promo-sec" hidden>
+    <div class="bgvid" aria-hidden="true" hidden data-poster-only-phone>
+      <video muted loop playsinline preload="none" disablepictureinpicture
+        data-src-wide="media/muro_1280x720.mp4" data-poster-wide="media/muro_1280x720_poster.jpg"
+        data-src-tall="media/muro_720x1280.mp4" data-poster-tall="media/muro_540x960_poster_liviano.jpg"></video>
+    </div>
+    <div class="wrap">
+      <h2 class="rv" data-t="promo_title"></h2>
+      <div class="promo-frame rv">
+        <video playsinline preload="none" disablepictureinpicture controlslist="nodownload noplaybackrate" data-t-aria="promo_label"></video>
+        <button class="tap" type="button" data-t-aria="promo_play"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2b · Your month of content (Martin, 2026-12-10): sells the monthly plan. Three steps, then an example month for
+       EventClick as a calendar (12 posts, 3 a week). The studio puts the calendar together: never say the app makes it.
+       The posts are listed once, in CAL_POSTS (script at the end); their texts are cal_* keys in texts.js.
+       Only posts with a real piece show a thumbnail (the «Photo list» reel; the three EventClick images of zip v14
+       once they arrive); the rest are text cards in EventClick's blues. No prices yet. -->
+  <section class="band sec cal lines" id="month">
+    <div class="wrap">
+      <h2 class="rv" data-t="cal_title"></h2>
+      <p class="lede rv" data-t="cal_lede"></p>
+      <ol class="cal-steps">
+        <li class="cal-step rv"><h3 data-t="cal_s1_t"></h3><p data-t="cal_s1_p"></p></li>
+        <li class="cal-step rv"><h3 data-t="cal_s2_t"></h3><p data-t="cal_s2_p"></p></li>
+        <li class="cal-step rv"><h3 data-t="cal_s3_t"></h3><p data-t="cal_s3_p"></p></li>
+      </ol>
+      <div class="cal-board rv">
+        <div class="cal-top">
+          <p class="cal-month"><span data-t="cal_month"></span><small data-t="cal_brand_line"></small></p>
+          <span class="cal-tag" data-t="cal_tag"></span>
+        </div>
+        <div class="cal-head" aria-hidden="true"><span data-t="cal_mon"></span><span data-t="cal_wed"></span><span data-t="cal_fri"></span></div>
+        <div class="cal-grid"></div>
+        <!-- The images no longer carry «Imagen ilustrativa» (v8 recipes): this line says it for the calendar. -->
+        <p class="cal-foot" data-t="cal_photos_note"></p>
+      </div>
+      <a class="cta rv cal-cta" href="mailto:hola@martinmake.com" data-contact-cal><span></span><span class="arr" aria-hidden="true">→</span></a>
+      <p class="cal-note" data-if-no-wa data-t="cal_note_mail"></p>
+    </div>
+  </section>
+
+  <!-- 3 · Made with: gallery of vertical pieces. Poster first; the video loads and plays only on tap.
+       To add a piece: copy one .piece (poster, data-src, and its title, brand and recipe keys in
+       texts.js) in place of its .slot. The grid takes up to 9 pieces (2 columns on the phone, 3 on desktop).
+       Every .slot carries the hidden attribute: a space without its piece is never shown on the page.
+       EventClick and Pad Works may appear (Martin has their permission), but their photos are generated:
+       no title, label or alt text may present them as real events. -->
+  <section class="band sec made lines">
+    <div class="wrap">
+      <h2 class="rv" data-t="made_title"></h2>
+      <p class="lede rv" data-t="made_lede"></p>
+      <!-- ORDER OF THE GALLERY: this one list decides which pieces show and in what order. Use the
+           data-id of each <figure> below; a piece left out of the list is not shown; a name without a
+           piece (e.g. 'promo' before its zip) is skipped. -->
+      <script>const GALLERY_ORDER = ['padworks', 'elixir', 'tres', 'rey', 'ec4', 'teaser', 'promo'];</script>
+      <!-- SOUND: pieces listed here get the «Sound on» button (they still start muted). A piece whose video
+           has data-src-sound plays that file only while it is in this list, and its silent data-src otherwise.
+           Elixir (v13, music generated in Suno, retroactive license requested 2026-12-10): if Suno says no, take
+           'elixir' out of this line and the piece goes back to silent (no button, no credit, the music file is not
+           loaded). Before publishing in that case, also remove media/elixir_compilado_web.mp4 from the repo. -->
+      <script>const SOUND_ON = ['rey', 'elixir'];</script>
+      <div class="gallery">
+        <figure class="piece rv" data-id="padworks">
+          <div class="thumb">
+            <video playsinline preload="none" disablepictureinpicture controlslist="nodownload noplaybackrate"
+              width="1080" height="1920" data-t-aria="padworks_label"
+              data-poster="media/padworks_el_tropiezo.jpg" data-src="media/padworks_el_tropiezo.mp4"></video>
+            <button class="tap" type="button" data-t-aria="play_padworks"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+          </div>
+          <figcaption>
+            <h3 data-t="padworks_title"></h3>
+            <p class="meta"><b data-t="label_brand"></b><span data-t="padworks_brand"></span></p>
+            <p class="meta"><b data-t="label_recipe"></b><span data-t="padworks_recipe"></span></p>
+          </figcaption>
+        </figure>
+        <figure class="piece rv" data-id="elixir">
+          <div class="thumb">
+            <!-- Elixir compilation. With music: zip v13 (sha256 07f5d159…1546), 720×1280, 60 s, 10.3 MB (over the 8 MB
+                 rule: same exception Martin gave for the Elixir with music), in data-src-sound. Silent backup
+                 (7.8 MB, no audio track) in data-src. Which one plays depends only on SOUND_ON above. Loads only on tap. -->
+            <video playsinline preload="none" disablepictureinpicture controlslist="nodownload noplaybackrate"
+              width="720" height="1280" data-t-aria="elixir_label" data-t-aria-sound="elixir_label_sound"
+              data-poster="media/elixir_compilado_poster.jpg" data-src="media/elixir_compilado_web_respaldo_mudo.mp4"
+              data-src-sound="media/elixir_compilado_web.mp4"></video>
+            <button class="tap" type="button" data-t-aria="play_elixir"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+          </div>
+          <figcaption>
+            <h3 data-t="elixir_title"></h3>
+            <p class="meta"><b data-t="label_brand"></b><span data-t="elixir_brand"></span></p>
+            <p class="meta"><b data-t="label_recipe"></b><span data-t="elixir_recipe"></span></p>
+            <p class="meta" data-t="elixir_music" data-if-sound hidden></p>
+          </figcaption>
+        </figure>
+        <figure class="piece rv" data-id="tres">
+          <div class="thumb">
+            <video playsinline preload="none" disablepictureinpicture controlslist="nodownload noplaybackrate"
+              width="720" height="1280" data-t-aria="tres_label"
+              data-poster="media/tres_actitudes_martinmake_poster.jpg" data-src="media/tres_actitudes_martinmake_web.mp4"></video>
+            <button class="tap" type="button" data-t-aria="play_tres"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+            <span class="tag" data-t="tag_example"></span>
+          </div>
+          <figcaption>
+            <h3 data-t="tres_title"></h3>
+            <p class="meta"><b data-t="label_brand"></b><span data-t="tres_brand"></span></p>
+          </figcaption>
+        </figure>
+        <!-- Spaces for what is coming (hidden until each piece arrives):
+             the Brandcut promo (last), once its zip arrives. Six pieces in all: two full rows on desktop.
+             Other EventClick reels are not shown. -->
+        <!-- «El rey», Spanish, with music (zip v11, replaces v8), 1080×1920, 14 s. Unbranded sample product,
+             not a client. Starts muted; Sound button from SOUND_ON. The English version (v11 ESPERA_VEREDICTO) is NOT
+             shown yet; once Martin approves it: data-src-en="media/el_rey_EN_web.mp4" data-poster-en="media/el_rey_EN_poster.jpg"
+             on the <video>, and it follows the ES/EN switch (any video can do the same with data-src-es / -en). -->
+        <figure class="piece rv" data-id="rey">
+          <div class="thumb">
+            <video playsinline preload="none" disablepictureinpicture controlslist="nodownload noplaybackrate"
+              width="1080" height="1920" data-t-aria="rey_label"
+              data-poster="media/el_rey_ES_poster.jpg" data-src="media/el_rey_ES_web.mp4"></video>
+            <button class="tap" type="button" data-t-aria="play_rey"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+          </div>
+          <figcaption>
+            <h3 data-t="rey_title"></h3>
+            <p class="meta"><b data-t="label_brand"></b><span data-t="rey_brand"></span></p>
+          </figcaption>
+        </figure>
+        <!-- EventClick «Lista con fotos» (zip v5, approved). Sample brand shown with permission; its photos are
+             generated: the «Photos are generated» tag stays visible and no text calls them real events. -->
+        <figure class="piece rv" data-id="ec4">
+          <div class="thumb">
+            <video playsinline preload="none" disablepictureinpicture controlslist="nodownload noplaybackrate"
+              width="1080" height="1920" data-t-aria="ec4_label"
+              data-poster="media/eventclick_lista_con_fotos.jpg" data-src="media/eventclick_lista_con_fotos.mp4"></video>
+            <button class="tap" type="button" data-t-aria="play_ec4"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+            <span class="tag" data-t="tag_generated"></span>
+          </div>
+          <figcaption>
+            <h3 data-t="ec4_title"></h3>
+            <p class="meta"><b data-t="label_brand"></b><span data-t="ec_brand"></span></p>
+            <p class="meta"><b data-t="label_recipe"></b><span data-t="ec4_recipe"></span></p>
+          </figcaption>
+        </figure>
+        <!-- Brandcut teaser, corrected (zip v11, 27 s, 720×1280, no audio). Same files as the home page. -->
+        <figure class="piece rv" data-id="teaser">
+          <div class="thumb">
+            <video playsinline preload="none" disablepictureinpicture controlslist="nodownload noplaybackrate"
+              width="720" height="1280" data-t-aria="teaser_label"
+              data-poster="media/teaser_brandcut_poster.jpg" data-src="media/teaser_brandcut_web.mp4"></video>
+            <button class="tap" type="button" data-t-aria="play_teaser"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+          </div>
+          <figcaption>
+            <h3 data-t="teaser_title"></h3>
+            <p class="meta"><b data-t="label_brand"></b><span data-t="teaser_brand"></span></p>
+            <p class="meta"><b data-t="label_recipe"></b><span data-t="elixir_recipe"></span></p>
+          </figcaption>
+        </figure>
+        <!-- 09 · the Brandcut promo (same zip as the hero promo). To show it: copy a piece above (the
+             Elixir one if it comes with music: data-sound + the Sound button), with its poster and data-src,
+             in place of this hidden slot. -->
+        <figure class="piece slot rv" hidden data-id="promo" data-next="brandcut-promo"><div class="thumb"><span data-t="slot_soon"></span></div><figcaption><h3>09</h3></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3b · Posts, not only video (zip v14, sha256 318e1559…c480, folder 3_WEB_300KB, 4:5). NOT VERDICTED: Martin
+       reviews them mounted on the page. POSTS_OK lists the ones he approves (by number). Public page: the row stays
+       hidden while the list is empty, and shows only the listed ones. On localhost / 127.0.0.1 all 15 show, with a
+       review note. The same list gates the three EventClick thumbnails in the calendar above.
+       Tags: sample brands «Example brand»; EventClick «Illustrative image» (generated photos, never real events). -->
+  <!-- POSTS_OK also takes '16'–'20': the five EventClick images that exist only in the calendar. -->
+  <script>const POSTS_OK = [];</script>
+  <section class="band sec posts lines" id="posts" hidden>
+    <div class="wrap">
+      <h2 class="rv" data-t="posts_title"></h2>
+      <p class="lede rv" data-t="posts_lede"></p>
+      <p class="posts-review" data-review hidden data-t="posts_review"></p>
+      <div class="posts-row"></div>
+      <p class="posts-note" data-t="posts_note"></p>
+    </div>
+  </section>
+
+  <!-- 3c · A cast ready for your brand (Martin, 2026-12-10). Four portraits, name and one line each, from
+       brandcut-material (only files LISTA marks «publicar»). Hidden while CAST is empty. Never say they are
+       picked inside the app: that selector does not exist yet. Each entry: { img, k } → texts cast_<k>_name,
+       cast_<k>_line, cast_<k>_alt. -->
+  <script>
+    // Cast v9 (LISTA: «publicar · mostrar a tamaño chico, no ampliar sobre 768 px»; names and lines from elenco.json,
+    // invented adult people). Cards stay small (≤ ~260 px) and never open in the viewer.
+    const CAST = [
+      { img: 'media/cast/01_antonia_4x5_web.jpg', k: 'antonia' },
+      { img: 'media/cast/02_carolina_4x5_web.jpg', k: 'carolina' },
+      { img: 'media/cast/03_matias_4x5_web.jpg', k: 'matias' },
+      { img: 'media/cast/04_hernan_4x5_web.jpg', k: 'hernan' },
+    ];
+  </script>
+  <section class="band sec cast lines" id="cast" hidden>
+    <div class="wrap">
+      <h2 class="rv" data-t="cast_title"></h2>
+      <p class="lede rv" data-t="cast_lede"></p>
+      <div class="cast-row"></div>
+    </div>
+  </section>
+
+  <!-- 3d · Pricing (TORRE, 2026-12-10). Only what TORRE wrote: no extra benefits or figures. No payment gateway:
+       every button is WhatsApp (email while WHATSAPP is not set). To hide the whole section: SHOW_PRICES = false. -->
+  <script>const SHOW_PRICES = true;</script>
+  <section class="band sec prices lines" id="prices">
+    <div class="wrap">
+      <h2 class="rv" data-t="price_title"></h2>
+      <div class="price-grid">
+        <article class="price rv">
+          
+          <h3 data-t="price_gift_name"></h3>
+          <p class="amount"><span data-t="price_gift_amount"></span><span class="per" data-t="price_gift_per"></span></p>
+          <p class="what" data-t="price_gift_what"></p>
+          <a class="pbtn" href="mailto:hola@martinmake.com" data-contact-plan="gift"><span></span><span aria-hidden="true">→</span></a>
+        </article>
+        <article class="price rv main">
+          
+          <h3 data-t="price_weekly_name"></h3>
+          <p class="amount"><span data-t="price_weekly_amount"></span><span class="per" data-t="price_weekly_per"></span></p>
+          <p class="what" data-t="price_weekly_what"></p>
+          <a class="pbtn" href="mailto:hola@martinmake.com" data-contact-plan="weekly"><span></span><span aria-hidden="true">→</span></a>
+        </article>
+        <article class="price rv main">
+          
+          <h3 data-t="price_daily_name"></h3>
+          <p class="amount"><span data-t="price_daily_amount"></span><span class="per" data-t="price_daily_per"></span></p>
+          <p class="what" data-t="price_daily_what"></p>
+          <a class="pbtn" href="mailto:hola@martinmake.com" data-contact-plan="daily"><span></span><span aria-hidden="true">→</span></a>
+        </article>
+        <article class="price rv">
+          <span class="soon" data-t="price_soon"></span>
+          <h3 data-t="price_basic_name"></h3>
+          <p class="amount"><span data-t="price_basic_amount"></span><span class="per" data-t="price_basic_per"></span></p>
+          <p class="what" data-t="price_basic_what"></p>
+          <a class="pbtn" href="mailto:hola@martinmake.com" data-contact-plan="basic"><span></span><span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <script>if (!SHOW_PRICES) document.getElementById('prices').remove();</script>
+
+  <!-- 4 · Invitation -->
+  <section class="band sec invite lines">
+    <!-- Video background: «wall of screens» loop, 10 s, no audio. Horizontal from 700 px up (desktop),
+         vertical below (phone). Nothing is set until the section is near. -->
+    <div class="bgvid" aria-hidden="true" hidden>
+      <video muted loop playsinline preload="none" disablepictureinpicture
+        data-src-wide="media/muro_1280x720.mp4" data-poster-wide="media/muro_1280x720_poster.jpg"
+        data-src-tall="media/muro_720x1280.mp4" data-poster-tall="media/muro_720x1280_poster.jpg"></video>
+    </div>
+    <div class="wrap">
+      <h2 class="rv" data-t="try_title"></h2>
+      <p class="lede rv" data-t="try_lede"></p>
+      <div class="bento">
+        <article class="card rv">
+          <div class="card-head">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+            <div><h3 data-t="inv1_title"></h3><p data-t="inv1_text"></p></div>
+          </div>
+        </article>
+        <article class="card rv">
+          <div class="card-head">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="1.8"/><path d="M9 20h6M12 16.5V20"/></svg></span>
+            <div><h3 data-t="inv2_title"></h3><p data-t="inv2_text"></p></div>
+          </div>
+        </article>
+        <article class="card rv">
+          <div class="card-head">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 14.5 9l6 .6-4.5 4 1.3 5.9L12 16.5l-5.3 3 1.3-5.9-4.5-4 6-.6z"/></svg></span>
+            <div><h3 data-t="inv3_title"></h3><p data-t="inv3_text"></p></div>
+          </div>
+        </article>
+      </div>
+      <!-- Main button: WhatsApp once WHATSAPP is set in texts.js (email until then); email is the second option. -->
+      <a class="cta rv" href="mailto:hola@martinmake.com" data-contact-main><span></span><span class="arr" aria-hidden="true">→</span></a>
+      <p class="note" data-if-no-wa data-t="try_note"></p>
+      <p class="note" data-if-wa hidden><a data-mail data-t="try_alt_mail"></a></p>
+      <!-- Spot for the app link, not active yet. When Martin opens it, add here:
+           <a class="cta" href="https://app.martinmake.com">Open the app</a>
+           (it only answers while the app is running on Martin's Mac). -->
+    </div>
+  </section>
+</main>
+
+<footer><span data-t="footer"></span> · <a href="../">martinmake.com</a></footer>
+
+<script>
+  fillTexts(document);
+
+  // ES / EN switch: rewrites every text in place (no reload), remembers the choice and tells the parts that
+  // write their own texts (sound buttons, play buttons, videos with a version per language) via 'langchange'.
+  (function () {
+    const btns = document.querySelectorAll('.lang [data-lang]');
+    const mark = () => btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === document.documentElement.lang)));
+    mark();
+    btns.forEach(b => b.addEventListener('click', () => {
+      const l = b.dataset.lang;
+      if (l === document.documentElement.lang) return;
+      try { localStorage.setItem('mm-lang', l); } catch (e) {}
+      document.documentElement.lang = l;
+      fillTexts(document); mark();
+      document.dispatchEvent(new Event('langchange'));
+    }));
+  })();
+  // A video with a version per language: data-src-es / data-src-en (and data-poster-es / -en). Missing → data-src.
+  window.__pickSrc = (v, kind) => { const L = document.documentElement.lang === 'es' ? 'Es' : 'En'; return v.dataset[kind + L] || v.dataset[kind]; };
+
+  // Entry motion: sections fade up and card glows light once. Off with reduced motion.
+  (function () {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const items = document.querySelectorAll('.rv');
+    if (reduced || !('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in', 'lit')); return; }
+    const io = new IntersectionObserver((es) => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if (e.target.classList.contains('card')) setTimeout(() => e.target.classList.add('lit'), 250);
+      io.unobserve(e.target);
+    }), { threshold: 0.12 });
+    items.forEach(el => io.observe(el));
+  })();
+
+  // Background motion (hero glow and beam) runs only while its section is on screen.
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((es) => es.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting)));
+    document.querySelectorAll('[data-anim]').forEach(el => io.observe(el));
+  })();
+
+  // Step screenshots and the step 04 reel poster: they wait for the page load (so they never compete
+  // with the fonts and the first paint) and then load as they come near the screen.
+  (function () {
+    const items = [...document.querySelectorAll('.pair img[data-src], .pair video[data-poster]')];
+    const show = (el) => { if (el.tagName === 'IMG') { if (!el.getAttribute('src')) el.src = el.dataset.src; } else if (!el.poster) el.poster = el.dataset.poster; };
+    const start = () => {
+      if (!('IntersectionObserver' in window)) { items.forEach(show); return; }
+      const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '400px 0px' });
+      items.forEach(el => io.observe(el));
+    };
+    if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+  })();
+
+  // «How it works» viewer: a step opens bigger with its clip (muted, on a loop) or, while it has no clip and
+  // always with reduced motion, its desktop capture. Esc, the close button or a click outside close it.
+  (function () {
+    const t = (k) => window.__t(k);
+    const dlg = document.querySelector('.viewer');
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const img = dlg.querySelector('img'), vid = dlg.querySelector('video');
+    const title = dlg.querySelector('h3'), text = dlg.querySelector('.viewer-text');
+    vid.muted = true; vid.defaultMuted = true;
+    let opener = null;
+    const show = ({ num, head, body, shot, alt, clip, tall }) => {
+      dlg.classList.toggle('tall', !!tall);
+      title.innerHTML = ''; if (num) { const i = document.createElement('i'); i.textContent = num; title.appendChild(i); }
+      title.appendChild(document.createTextNode(head)); text.textContent = body;
+      if (clip && !reduced) {
+        img.hidden = true; vid.hidden = false; vid.poster = shot; vid.src = clip; vid.setAttribute('aria-label', alt);
+        vid.controls = true; const p = vid.play(); if (p) p.catch(() => {});
+      } else {
+        vid.hidden = true; img.hidden = false; img.src = shot; img.alt = alt;
+      }
+      opener = document.activeElement;
+      document.documentElement.classList.add('viewing');
+      dlg.showModal();
+    };
+    window.__viewer = show; // the posts row opens its images here too
+    dlg.addEventListener('close', () => {
+      vid.pause(); vid.removeAttribute('src'); vid.load();
+      document.documentElement.classList.remove('viewing');
+      if (opener && opener.focus) opener.focus();
+    });
+    dlg.querySelector('.viewer-close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // the backdrop
+    document.querySelectorAll('.how .card[data-step]').forEach(card => {
+      const n = card.dataset.step;
+      // Clip: desktop capture as its poster. Still image: on phones (under 700 px) the phone capture, which reads better there.
+      card.querySelector('.open').addEventListener('click', () => {
+        const clip = reduced ? '' : card.dataset.clip;
+        const phone = !clip && matchMedia('(max-width: 699px)').matches && card.querySelector('.phone:not(.reel) img');
+        show({
+          num: '0' + n, head: t('step' + n + '_title'), body: t('step' + n + '_text'), clip,
+          shot: (phone || card.querySelector('.desk img')).dataset.src, alt: t('shot' + n + (phone ? '_phone_alt' : '_desk_alt')),
+        });
+      });
+    });
+    const full = document.querySelector('.full');
+    if (full && full.dataset.clip) {
+      full.hidden = false;
+      full.querySelector('[data-open-full]').addEventListener('click', () => show({
+        head: t('full_title'), body: t('full_text'), shot: full.dataset.poster, alt: t('full_label'), clip: full.dataset.clip,
+      }));
+    }
+  })();
+
+  // «Your month of content»: the example month (EventClick, January 2027: Mondays 4, 11, 18, 25). One entry per post.
+  // Mondays: EventClick's four reels. Wednesdays and Fridays: EventClick's images (three from v14, five more coming).
+  // thumb: a real piece only — { video, poster } for a reel; { post: 'NN' } for a v14 image (shown only once approved
+  // in POSTS_OK, or on localhost); { img, alt } for an image marked «publicar» in brandcut-material/LISTA.md.
+  // While a piece is missing, its card stays a text card in the brand's colors (no invented image).
+  const CAL_POSTS = [
+    { w: 1, day: 'mon', d: 4,  type: 'reel', k: 'cal_p1', thumb: { video: 'media/eventclick_lista_con_fotos.mp4', poster: 'media/eventclick_lista_con_fotos.jpg' } },
+    { w: 1, day: 'wed', d: 6,  type: 'post', k: 'cal_p2', thumb: { post: '16' } },
+    { w: 1, day: 'fri', d: 8,  type: 'post', k: 'cal_p3', thumb: { post: '04' } },
+    { w: 2, day: 'mon', d: 11, type: 'reel', k: 'cal_p4', thumb: { video: 'media/reels/eventclick_1_pregunta_de_temporada_web.mp4', poster: 'media/reels/eventclick_1_pregunta_de_temporada_poster.jpg' } },
+    { w: 2, day: 'wed', d: 13, type: 'post', k: 'cal_p5', thumb: { post: '17' } },
+    { w: 2, day: 'fri', d: 15, type: 'post', k: 'cal_p6', thumb: { post: '18' } },
+    { w: 3, day: 'mon', d: 18, type: 'reel', k: 'cal_p7', thumb: { video: 'media/reels/eventclick_2_lo_que_ves_web.mp4', poster: 'media/reels/eventclick_2_lo_que_ves_poster.jpg' } },
+    { w: 3, day: 'wed', d: 20, type: 'post', k: 'cal_p8', thumb: { post: '05' } },
+    { w: 3, day: 'fri', d: 22, type: 'post', k: 'cal_p9', thumb: { post: '19' } },
+    // Monday 25: a «Post» (Martin, 2026-12-10: the «starter pack» reel was cut). Image 21 «Todo lo que tu evento necesita,
+    // en una lista» (LISTA v14: «publicar», sha256 4d0fa3de…a0f5ae of the web copy).
+    { w: 4, day: 'mon', d: 25, type: 'post', k: 'cal_p10', thumb: { img: 'media/posts/21_eventclick_lista_4x5_web.jpg', alt: 'cal_p10_alt' } },
+    { w: 4, day: 'wed', d: 27, type: 'post', k: 'cal_p11', thumb: { post: '06' } },
+    { w: 4, day: 'fri', d: 29, type: 'post', k: 'cal_p12', thumb: { post: '20' } },
+  ];
+  // v14 image posts: number, file, brand, tag (example = sample brand, illus = EventClick's generated photos).
+  const POSTS = [
+    ['01', 'padworks_growl', 'Pad Works'], ['02', 'padworks_pump', 'Pad Works'], ['03', 'padworks_repeat', 'Pad Works'],
+    ['04', 'eventclick_mesa', 'EventClick', 'illus'], ['05', 'eventclick_proveedores', 'EventClick', 'illus'], ['06', 'eventclick_salon', 'EventClick', 'illus'],
+    ['07', 'wattai_escaneo', 'Wattai'], ['08', 'wattai_enchufado', 'Wattai'], ['09', 'wattai_boleta', 'Wattai'],
+    ['10', 'kazumare_sushi_fresco', 'Kazumare Sushi', 'example'], ['11', 'kazumare_sushi_martes', 'Kazumare Sushi', 'example'],
+    ['12', 'cafe_lumbra_manana', 'Café Lumbra', 'example'], ['13', 'cafe_lumbra_medialunas', 'Café Lumbra', 'example'],
+    ['14', 'taller_nudo_temporada', 'Taller Nudo', 'example'], ['15', 'taller_nudo_envio', 'Taller Nudo', 'example'],
+    // Calendar only (brandcut-material/imagenes-eventclick, LISTA: «provisional · sin veredicto»): not in the row.
+    ['16', 'eventclick_preguntas_salon', 'EventClick', 'illus', 'cal'], ['17', 'eventclick_luz_calida_o_fria', 'EventClick', 'illus', 'cal'],
+    ['18', 'eventclick_mas_pedido_dj', 'EventClick', 'illus', 'cal'], ['19', 'eventclick_coctel_o_cena', 'EventClick', 'illus', 'cal'],
+    ['20', 'eventclick_detalles_mesa', 'EventClick', 'illus', 'cal'],
+  ];
+  const REVIEW = ['localhost', '127.0.0.1'].includes(location.hostname);
+  const postOk = (n) => REVIEW || POSTS_OK.includes(n);
+  const postSrc = (n) => 'media/posts/' + n + '_' + POSTS.find(p => p[0] === n)[1] + '_4x5_web.jpg';
+  (function () {
+    const sec = document.getElementById('posts'), row = sec && sec.querySelector('.posts-row');
+    if (!row) return;
+    const t = (k) => window.__t(k);
+    const shown = POSTS.filter(p => p[4] !== 'cal' && postOk(p[0]));
+    if (!shown.length) return; // nothing approved yet: the row stays hidden
+    shown.forEach(([n, , brand, tag]) => {
+      const fig = document.createElement('figure'); fig.className = 'pcard rv';
+      const btn = document.createElement('button'); btn.type = 'button'; btn.setAttribute('aria-haspopup', 'dialog');
+      btn.setAttribute('data-t-aria', 'post' + n + '_open');
+      const img = document.createElement('img');
+      img.setAttribute('data-src', postSrc(n)); img.setAttribute('data-t-alt', 'post' + n + '_alt');
+      img.width = 1080; img.height = 1350; img.decoding = 'async'; img.alt = '';
+      btn.appendChild(img);
+      const cap = document.createElement('figcaption');
+      const b = document.createElement('span'); b.className = 'brand'; b.textContent = brand; cap.appendChild(b);
+      fig.append(btn, cap); row.appendChild(fig);
+      btn.addEventListener('click', () => window.__viewer && window.__viewer({
+        head: brand, body: '', shot: postSrc(n), alt: t('post' + n + '_alt'), tall: true,
+      }));
+    });
+    sec.hidden = false;
+    sec.querySelector('[data-review]').hidden = !REVIEW;
+    fillTexts(sec);
+    const imgs = [...row.querySelectorAll('img')];
+    const load = () => imgs.forEach(i => { if (!i.getAttribute('src')) i.src = i.dataset.src; });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { load(); io.disconnect(); } }, { rootMargin: '800px 0px' });
+      io.observe(row);
+    } else load();
+    // The cards are added after the page's entry-motion script ran: reveal them here (at once with reduced motion).
+    const cards = row.querySelectorAll('.rv');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) cards.forEach(f => f.classList.add('in'));
+    else { const io2 = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target); } }), { threshold: 0.1 }); cards.forEach(f => io2.observe(f)); }
+  })();
+
+  (function () {
+    const grid = document.querySelector('.cal-grid');
+    if (!grid) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const el = (tag, cls, attrs) => { const e = document.createElement(tag); if (cls) e.className = cls; Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
+    for (let w = 1; w <= 4; w++) {
+      const posts = CAL_POSTS.filter(p => p.w === w);
+      const week = el('div', 'cal-week');
+      const wk = el('p', 'cal-wk', { 'data-t': 'cal_week' + w }); week.appendChild(wk);
+      const days = el('div', 'cal-days');
+      ['mon', 'wed', 'fri'].forEach((day) => {
+        let p = posts.find(x => x.day === day);
+        if (p && p.thumb && p.thumb.post) p = postOk(p.thumb.post) ? { ...p, thumb: { img: postSrc(p.thumb.post), alt: 'post' + p.thumb.post + '_alt' } } : { ...p, thumb: null };
+        const card = el('article', 'post ' + p.type + ' ' + (p.thumb ? 'has-thumb' : 'text')); // not «thumb»: the gallery uses that class
+        const vis = el('div', 'vis');
+        if (p.thumb && p.thumb.video) {
+          const v = el('video', '', { muted: '', loop: '', playsinline: '', preload: 'none', disablepictureinpicture: '', 'aria-hidden': 'true', 'data-poster': p.thumb.poster, 'data-src': p.thumb.video });
+          v.muted = true; vis.appendChild(v);
+        } else if (p.thumb && p.thumb.img) {
+          vis.appendChild(el('img', '', { 'data-src': p.thumb.img, alt: '', 'data-t-alt': p.thumb.alt, width: '1080', height: '1350', decoding: 'async' }));
+        } else {
+          const big = el('span', 'big', { 'data-t': p.k }); vis.appendChild(big);
+        }
+        const txt = el('div', 'txt');
+        const meta = el('p', 'meta2');
+        const type = el('span', 'type', { 'data-t': p.type === 'reel' ? 'cal_reel' : 'cal_post' });
+        const dd = el('span', 'day'); dd.innerHTML = '<span data-t="cal_' + day + '"></span> ' + p.d;
+        meta.append(type, dd);
+        const idea = el('p', 'idea', { 'data-t': p.k });
+        txt.append(meta, idea); card.append(vis, txt);
+        if (p.thumb) { card.tabIndex = 0; card.setAttribute('role', 'img'); card.setAttribute('data-t-aria', p.k + '_label'); }
+        days.appendChild(card);
+      });
+      week.appendChild(days); grid.appendChild(week);
+    }
+    fillTexts(grid);
+    // Thumbnails load as the calendar comes near; the reel plays muted while hovered, focused or tapped.
+    const vids = [...grid.querySelectorAll('video')], imgs = [...grid.querySelectorAll('img[data-src]')];
+    const near = () => { vids.forEach(v => { if (!v.poster) v.poster = v.dataset.poster; }); imgs.forEach(i => { if (!i.getAttribute('src')) i.src = i.dataset.src; }); };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { near(); io.disconnect(); } }, { rootMargin: '600px 0px' });
+      io.observe(grid);
+    } else near();
+    grid.querySelectorAll('.post.has-thumb').forEach(card => {
+      const v = card.querySelector('video');
+      let since = 0; // when it was turned on: the tap that focuses a card must not also close it
+      const on = () => { if (!card.classList.contains('on')) since = Date.now(); card.classList.add('on'); if (v && !reduced) { if (!v.getAttribute('src')) v.src = v.dataset.src; const pr = v.play(); if (pr) pr.catch(() => {}); } };
+      const off = () => { card.classList.remove('on'); if (v && !v.paused) v.pause(); };
+      card.addEventListener('mouseenter', on); card.addEventListener('mouseleave', off);
+      card.addEventListener('focus', on); card.addEventListener('blur', off);
+      card.addEventListener('click', () => (card.classList.contains('on') && matchMedia('(hover: none)').matches && Date.now() - since > 500 ? off : on)());
+    });
+  })();
+
+  // Hero promo: muted, looped, inline, with a poster. Loads near the screen, plays while visible,
+  // pauses off-screen. Reduced motion: poster + a Play button.
+  (function () {
+    const t = (k) => window.__t(k);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const videos = [...document.querySelectorAll('video.sr-video')];
+    const load = (v) => { if (!v.src) v.src = v.dataset.src; };
+    const play = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
+    videos.forEach(v => {
+      v.muted = true; v.defaultMuted = true;
+      if (reduced) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'vbtn vplay'; b.textContent = t('play');
+        document.addEventListener('langchange', () => { b.textContent = window.__t('play'); });
+        b.addEventListener('click', () => { load(v); v.controls = true; b.hidden = true; play(v); });
+        v.parentElement.appendChild(b);
+      }
+    });
+    if (reduced || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((es) => es.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) { load(v); play(v); } else if (!v.paused) v.pause();
+    }), { rootMargin: '150px 0px', threshold: 0.01 });
+    const start = () => videos.forEach(v => io.observe(v));
+    if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+  })();
+
+  // Gallery: only the poster until a tap. The tap loads the video and plays it muted, with controls
+  // (sound only if the visitor turns it on). One plays at a time, and it pauses off-screen.
+  (function () {
+    // Order and selection from GALLERY_ORDER (above the gallery). Empty slots stay hidden whatever the list says.
+    const gallery = document.querySelector('.gallery');
+    const byId = {}; gallery.querySelectorAll('.piece[data-id]').forEach(f => { byId[f.dataset.id] = f; });
+    Object.values(byId).forEach(f => { if (!GALLERY_ORDER.includes(f.dataset.id)) f.remove(); });
+    GALLERY_ORDER.forEach(id => { if (byId[id]) gallery.appendChild(byId[id]); });
+    // Sound: from SOUND_ON (above the gallery). A video with data-src-sound uses it only while its piece is listed.
+    gallery.querySelectorAll('.piece[data-id]').forEach(f => {
+      const on = SOUND_ON.includes(f.dataset.id), v = f.querySelector('video');
+      if (v && v.dataset.srcSound) {
+        if (on) { v.dataset.src = v.dataset.srcSound; if (v.dataset.tAriaSound) v.dataset.tAria = v.dataset.tAriaSound; }
+        f.querySelectorAll('[data-if-sound]').forEach(el => { el.hidden = !on; });
+        if (!on) return;
+      } else if (v && 'srcSound' in v.dataset) { f.querySelectorAll('[data-if-sound]').forEach(el => { el.hidden = true; }); return; }
+      if (on) f.setAttribute('data-sound', '');
+    });
+    fillTexts(gallery);
+    const pieces = [...document.querySelectorAll('.piece:not(.slot)')];
+    // A last piece left alone in its row is centered (2 columns on the phone, 3 on desktop).
+    const shown = [...document.querySelectorAll('.gallery .piece:not([hidden])')];
+    const last = shown[shown.length - 1];
+    if (last && shown.length % 2) last.classList.add('lone');
+    if (last && shown.length % 3 === 1 && shown.length > 1) last.classList.add('lone3');
+    // Posters load only as the gallery nears the screen, so they don't compete with the top of the page.
+    const setPoster = (v) => { const ps = window.__pickSrc(v, 'poster'); if (ps && !v.getAttribute('poster')) v.poster = ps; };
+    if ('IntersectionObserver' in window) {
+      const near = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { setPoster(e.target); near.unobserve(e.target); } }), { rootMargin: '800px 0px' });
+      pieces.forEach(pc => near.observe(pc.querySelector('video')));
+    } else pieces.forEach(pc => setPoster(pc.querySelector('video')));
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach(e => {
+      if (!e.isIntersecting && !e.target.paused) e.target.pause();
+    }), { threshold: 0 }) : null;
+    pieces.forEach(piece => {
+      const v = piece.querySelector('video');
+      const tap = piece.querySelector('.tap');
+      v.muted = true; v.defaultMuted = true;
+      tap.addEventListener('click', () => {
+        pieces.forEach(o => { const ov = o.querySelector('video'); if (ov !== v && !ov.paused) ov.pause(); });
+        setPoster(v); if (!v.getAttribute('src')) v.src = window.__pickSrc(v, 'src');
+        v.controls = true; tap.hidden = true;
+        const p = v.play(); if (p) p.catch(() => {});
+        if (io) io.observe(v);
+      });
+      // Pieces with music: a visible Sound button while playing; it starts muted and only the visitor turns it on.
+      if (piece.hasAttribute('data-sound')) {
+        const t = (k) => window.__t(k);
+        const icon = (on) => on
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>';
+        const snd = document.createElement('button');
+        snd.type = 'button'; snd.className = 'snd'; snd.hidden = true;
+        const paint = () => { const on = !v.muted; snd.innerHTML = icon(on) + '<span>' + window.__t(on ? 'sound_off' : 'sound_on') + '</span>'; snd.setAttribute('aria-pressed', String(on)); };
+        document.addEventListener('langchange', paint);
+        snd.addEventListener('click', () => { v.muted = !v.muted; paint(); });
+        v.addEventListener('volumechange', paint);
+        tap.addEventListener('click', () => { snd.hidden = false; });
+        paint(); piece.querySelector('.thumb').appendChild(snd);
+      }
+      // Language switch: a piece with a version per language goes back to its poster in the new language.
+      if (['srcEs', 'srcEn', 'posterEs', 'posterEn'].some(k => k in v.dataset)) {
+        document.addEventListener('langchange', () => {
+          if (v.getAttribute('src')) { v.pause(); v.removeAttribute('src'); v.load(); v.controls = false; tap.hidden = false; const s = piece.querySelector('.snd'); if (s) s.hidden = true; }
+          if (v.getAttribute('poster')) { v.removeAttribute('poster'); setPoster(v); }
+        });
+      }
+      v.addEventListener('play', () => piece.classList.add('playing'));
+      v.addEventListener('pause', () => piece.classList.remove('playing'));
+    });
+  })();
+
+  // Promo section: shown only once PROMO.src is set. Poster near the section; plays muted on tap, with Sound.
+  (function () {
+    const sec = document.getElementById('promo-sec');
+    if (!sec || !PROMO.src) { if (sec) sec.remove(); return; } // removed: its wall must not load either
+    sec.hidden = false;
+    const frame = sec.querySelector('.promo-frame'), v = frame.querySelector('video'), tap = frame.querySelector('.tap');
+    const tall = PROMO.h > PROMO.w;
+    frame.style.setProperty('--pw', tall ? '360px' : '960px');
+    v.width = PROMO.w; v.height = PROMO.h; v.muted = true; v.defaultMuted = true;
+    fillTexts(sec);
+    const poster = () => { if (!v.getAttribute('poster') && PROMO.poster) v.poster = PROMO.poster; };
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { poster(); io.disconnect(); } }, { rootMargin: '600px 0px' }); io.observe(frame); } else poster();
+    const snd = document.createElement('button'); snd.type = 'button'; snd.className = 'snd'; snd.hidden = true;
+    const icon = (on) => on
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>';
+    const paint = () => { const on = !v.muted; snd.innerHTML = icon(on) + '<span>' + window.__t(on ? 'sound_off' : 'sound_on') + '</span>'; snd.setAttribute('aria-pressed', String(on)); };
+    snd.addEventListener('click', () => { v.muted = !v.muted; paint(); });
+    v.addEventListener('volumechange', paint); document.addEventListener('langchange', paint);
+    paint(); frame.appendChild(snd);
+    tap.addEventListener('click', () => {
+      document.querySelectorAll('.gallery video').forEach(o => { if (!o.paused) o.pause(); });
+      poster(); if (!v.getAttribute('src')) v.src = PROMO.src;
+      v.controls = true; tap.hidden = true; snd.hidden = false;
+      const p = v.play(); if (p) p.catch(() => {});
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach(e => { if (!e.isIntersecting && !v.paused) v.pause(); })).observe(v);
+  })();
+
+  // Cast: four portraits, shown only once CAST has entries.
+  (function () {
+    const sec = document.getElementById('cast'); if (!sec || !CAST.length) return;
+    const row = sec.querySelector('.cast-row');
+    CAST.forEach(({ img, k }) => {
+      const fig = document.createElement('figure'); fig.className = 'cast-card rv in';
+      fig.innerHTML = '<div class="ph"><img loading="lazy" decoding="async" width="1080" height="1350" alt=""></div><h3></h3><p></p>';
+      fig.querySelector('img').src = img;
+      fig.querySelector('img').setAttribute('data-t-alt', 'cast_' + k + '_alt');
+      fig.querySelector('h3').setAttribute('data-t', 'cast_' + k + '_name');
+      fig.querySelector('p').setAttribute('data-t', 'cast_' + k + '_line');
+      row.appendChild(fig);
+    });
+    sec.hidden = false; fillTexts(sec);
+  })();
+
+  // Wall-of-screens backgrounds (hero and «Invitation»). Data saver: nothing loads (plain background).
+  // Reduced motion: poster only. Otherwise the poster loads near the section and the video plays while
+  // the section is visible, pausing off-screen. data-after-load (hero): the video waits for the page load.
+  // data-poster-only-phone: poster only under 700 px. data-desktop-only: nothing under 700 px.
+  // Vertical file under 700 px, horizontal above.
+  (function () {
+    const saveData = document.documentElement.classList.contains('save-data') || (navigator.connection && navigator.connection.saveData) || matchMedia('(prefers-reduced-data: reduce)').matches;
+    if (saveData) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.bgvid').forEach(box => {
+      if (box.hasAttribute('data-desktop-only') && matchMedia('(max-width: 699px)').matches) return;
+      const v = box.querySelector('video');
+      v.muted = true; v.defaultMuted = true;
+      box.hidden = false;
+      let pick = null;
+      const choose = () => { if (!pick) pick = matchMedia('(max-width: 699px)').matches ? 'Tall' : 'Wide'; return pick; };
+      const poster = () => { if (!v.poster) v.poster = v.dataset['poster' + choose()]; };
+      const stillOnly = reduced || (box.hasAttribute('data-poster-only-phone') && matchMedia('(max-width: 699px)').matches);
+      if (!('IntersectionObserver' in window)) { poster(); return; }
+      let ready = !box.hasAttribute('data-after-load') || document.readyState === 'complete';
+      let visible = false;
+      const run = () => {
+        if (stillOnly || !ready) return;
+        if (visible) { if (!v.src) v.src = v.dataset['src' + choose()]; const p = v.play(); if (p) p.catch(() => {}); }
+        else if (!v.paused) v.pause();
+      };
+      if (!ready) addEventListener('load', () => { ready = true; run(); }, { once: true });
+      new IntersectionObserver((es) => es.forEach(e => { visible = e.isIntersecting; if (visible) poster(); run(); }), { rootMargin: '200px 0px', threshold: 0 }).observe(box);
+    });
+  })();
+
+  document.addEventListener('contextmenu', e => { if (e.target.closest('img, video')) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (e.target.closest('img, video')) e.preventDefault(); });
+</script>
+</body>
+</html>
