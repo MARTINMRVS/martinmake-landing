@@ -680,6 +680,10 @@
   .service-body p {
     font-size: 16px; line-height: 1.55; color: var(--fg-2);
   }
+  .services-social { margin-top: 28px; font-size: 16px; color: var(--fg-2); }
+  .services-social b { color: var(--fg); font-weight: 600; }
+  .services-social a { color: var(--terra-2); text-decoration: none; margin-left: 6px; white-space: nowrap; }
+  .services-social a:hover { color: var(--fg); }
   .services-cta {
     display: flex; justify-content: space-between; align-items: center;
     padding-top: 28px; border-top: 1px solid var(--rule);
@@ -969,6 +973,18 @@
   .film-credit { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em;
     text-transform: uppercase; color: var(--fg-mute); }
 
+
+  /* ════════ BRANDCUT (home) ════════ */
+  #brandcut { background: #0d0a08; }
+  .bc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(28px, 5vw, 80px); align-items: center; }
+  .bc-copy h2 { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 88px); letter-spacing: -0.045em; line-height: 0.96; margin-top: 14px; }
+  .bc-copy h2 .dot { color: var(--terra-2); }
+  .bc-copy .lede { font-family: 'Archivo', sans-serif; font-weight: 500; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.3; color: var(--fg-2); max-width: 40ch; margin-top: 14px; }
+  .bc-copy .cta { margin-top: 28px; }
+  .bc-player { position: relative; width: min(100%, 300px); aspect-ratio: 9 / 16; background: #000; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; justify-self: center; }
+  .bc-player video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+  @media (max-width: 768px) { .bc { grid-template-columns: 1fr; } .bc-player { width: min(100%, 280px); justify-self: start; } #brandcut .bc-copy { padding-right: 72px; } .bc-copy .cta { width: 100%; justify-content: center; } }
+
   /* ════════ REDISEÑO 2026-11 · secciones nuevas ════════ */
   html { scroll-snap-type: none; }
   img, video { -webkit-user-drag: none; user-select: none; }
@@ -1166,6 +1182,7 @@
   <button class="menu-toggle" aria-label="Open menu" id="menuToggle">☰</button>
   <ul id="navList">
     <li><a href="#elixir" data-target="elixir">Elixir</a></li>
+    <li><a href="#brandcut" data-target="brandcut">Brandcut</a></li>
     <li><a href="#work" data-target="work">Work</a></li>
     <li><a href="#projects" data-target="projects">Projects</a></li>
     <li><a href="#showrunner" data-target="showrunner">Showrunner</a></li>
@@ -1270,6 +1287,25 @@
     </div>
   </section>
 
+  <!-- ═══ BRANDCUT ═══ (the promo and its poster are the files already published under brandcut/media/) -->
+  <section id="brandcut" data-screen-label="Brandcut">
+    <div class="container">
+      <div class="bc">
+        <div class="bc-copy mm-rv">
+          <span class="eyebrow">Brandcut</span>
+          <h2>Your brand, in a reel<span class="dot">.</span></h2>
+          <p class="lede">Paste your website or your logo. In minutes, you get a reel with your brand.</p>
+          <a class="cta primary" href="brandcut/">Get your free reel <span class="arrow">→</span></a>
+        </div>
+        <div class="bc-player mm-rv">
+          <video controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture width="720" height="1280" poster="brandcut/media/promo/promo_EN_musicaA_poster.jpg" src="brandcut/media/promo/promo_EN_musicaA_web.mp4" aria-label="Brandcut promo, 35 seconds">
+            Your browser can't play this video.
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═══ HOW I WORK ═══ -->
   <section id="work" class="mm-work" data-screen-label="How I work">
     <div class="work-sticky">
@@ -1340,8 +1376,8 @@
       <div class="container">
         <div class="pj-head">
           <span class="eyebrow"><i>02</i> AI video editor</span>
-          <h2 class="pj-name">Showrunner<span class="dot">.</span></h2>
-          <p class="pj-lede mm-rv">The editor behind Elixir. Built to learn how cinema gets made with AI.</p>
+          <h2 class="pj-name">Showrunner Editor<span class="dot">.</span></h2>
+          <p class="pj-lede mm-rv">The editor behind Elixir and Brandcut. Built to learn how cinema gets made with AI.</p>
         </div>
         <div class="sr-grid">
           <div class="sr-video mm-rv">
@@ -1533,6 +1569,8 @@
             </div>
           </article>
         </div>
+
+        <p class="services-social"><b>Contenido para redes:</b> tu mes de reels y posts, listo para publicar. <a href="brandcut/">Conoce Brandcut <span class="arrow">→</span></a></p>
 
         <div class="services-cta">
           <span class="ask">Conversemos.</span>
