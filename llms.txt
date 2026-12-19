@@ -1,26 +1,31 @@
 # Martin Make
 
-> Indie app studio from Santiago, Chile. We design, build, and ship apps that solve real problems.
+> Studio of Martín Campos in Santiago, Chile: AI tools, apps, audio plugins and films, designed and built end to end.
 
 ## About
 
-Martin Make is a solo indie studio founded by Martín Campos. We create mobile apps, web apps, and desktop software across multiple industries: energy, music production, and archaeology.
+Martin Make is the studio of Martín Campos, a developer, designer and musician from Santiago, Chile. He builds products with AI-assisted workflows, from the idea to the published app, plugin or film.
 
-## Products
+## Work
 
-- [Wattai](https://wattai.app): Energy consumption calculator with AI scanning. Available on iOS and Android.
-- [Pad Works](https://padworks.io): Expansion kit generator for Akai MPC. 6 export formats. Desktop app, $39.
-- [Lithic](https://lithic-ai-landing.vercel.app): AI-powered archaeological analysis for lithics, metals, and ceramics.
+- [Elixir Creator](https://martinmake.com/elixir/): a sci-fi saga made with AI. Original idea, script, music and production by Martín Campos.
+- [Brandcut](https://martinmake.com/brandcut/): paste your website or your logo and get a reel with your brand.
+- [Pad Works](https://padworks.io): audio plugins for music producers (VST3 and AU, macOS), including the BALANZE mixing and mastering suite.
+- [Showrunner](https://martinmake.com/#showrunner): software for animated event presentations and video editing.
+- [Wattai](https://wattai.app): energy consumption app with AI scanning, for iOS and Android.
+- [Lithic](https://lithic-ai-landing.vercel.app): AI-assisted archaeological analysis of lithics, metals and ceramics.
+- [Live photo station](https://martinmake.com/#photos): on-site photo system for events.
 
 ## Services
 
-- Brand Design: Visual identity, logo, palette, typography, brand kit.
-- Web Design: Landing pages, portfolios, product sites.
-- Web Apps: Dashboards, tools, platforms.
-- Mobile Apps: iOS and Android, from concept to App Store.
+- Brand design: identity, logo, palette, typography, brand kit.
+- Web design and web apps: landing pages, product sites, dashboards and tools.
+- Mobile apps and software: iOS, Android and desktop.
+- Content for social media: reels and posts for brands.
 
 ## Contact
 
 - Email: hola@martinmake.com
+- WhatsApp: +56 9 9699 6927
 - GitHub: https://github.com/MARTINMRVS
 - Location: Santiago, Chile
