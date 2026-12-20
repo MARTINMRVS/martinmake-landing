@@ -208,6 +208,16 @@ const TEXTS = {
     play_teaser: `Play the ${NAME} teaser`,
     play_rey: 'Play «The king», a reel for a sample product',
     slot_soon: 'Next piece',
+    modah_title: '[DATO: title of the menswear reel]',
+    modah_brand: '[DATO: menswear brand or «Sample brand»]',
+    modah_recipe: '[DATO: que_es | recorrido | lista]',
+    modah_label: '[DATO: one line describing the menswear reel]. Starts muted.',
+    play_modah: 'Play the menswear reel',
+    modam_title: '[DATO: title of the womenswear reel]',
+    modam_brand: '[DATO: womenswear brand or «Sample brand»]',
+    modam_recipe: '[DATO: que_es | recorrido | lista]',
+    modam_label: '[DATO: one line describing the womenswear reel]. Starts muted.',
+    play_modam: 'Play the womenswear reel',
 
     // video controls
     play: 'Play',
@@ -448,6 +458,16 @@ const TEXTS = {
     play_teaser: `Reproducir el teaser de ${NAME}`,
     play_rey: 'Reproducir «El rey», un reel para un producto de muestra',
     slot_soon: 'Próxima pieza',
+    modah_title: '[DATO: título del reel de moda hombre]',
+    modah_brand: '[DATO: marca de moda hombre o «Marca de ejemplo»]',
+    modah_recipe: '[DATO: que_es | recorrido | lista]',
+    modah_label: '[DATO: una línea que describe el reel de moda hombre]. Empieza sin sonido.',
+    play_modah: 'Reproducir el reel de moda hombre',
+    modam_title: '[DATO: título del reel de moda mujer]',
+    modam_brand: '[DATO: marca de moda mujer o «Marca de ejemplo»]',
+    modam_recipe: '[DATO: que_es | recorrido | lista]',
+    modam_label: '[DATO: una línea que describe el reel de moda mujer]. Empieza sin sonido.',
+    play_modam: 'Reproducir el reel de moda mujer',
 
     // video controls
     play: 'Reproducir',
