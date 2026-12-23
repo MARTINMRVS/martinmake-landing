@@ -61,7 +61,7 @@ Se usa igual en la portada y en `/brandcut/` (el botón del héroe y el de la se
 Por qué esas palabras, solo con lo que ya promete el sitio:
 
 - **«free / gratis»**: es verdad para el primer reel (`texts.js:230-231`: gratis, uno por marca). Es lo que ya promete la portada, así que no se quita nada a quien llega de allí.
-- **«Request / Pide»**: es verdad para el acceso (`texts.js:218-221, 223`): se pide, y Martín responde con la invitación. Es lo que ya dice `/brandcut/`, pero sin la palabra «invitación» en el botón, que asusta a quien busca algo gratis y rápido.
+- **«Request / Pide»**: es verdad para el acceso (`texts.js:218-221, 223`): se pide, y Martín responde con la invitación. Es lo que ya dice `/brandcut/`, pero sin la palabra «invitación» en el botón, para que no contradiga el «gratis» de la portada (no hay dato de cómo reacciona el visitante; es una decisión de redacción).
 - **No promete «en minutos» ni «pega y recibe»**: esa frase queda fuera del botón (ver el punto siguiente).
 
 Línea de apoyo, debajo del botón de la portada (opcional, con palabras del sitio): **«One per brand, by invitation.» / «Uno por marca, por invitación.»** (`price_gift_per` y `inv1_title`).
