@@ -116,3 +116,27 @@ Estado de cada tarea: **62-1 HECHA · 62-2 HECHA · 62-3 HECHA · 62-4 HECHA · 
 - `docs/ESTADO.md` con PARA MARTÍN en 3 líneas.
 
 Nota: la «ORDEN 61 · PAD WORKS» que llegó antes **no se anotó**: la interrumpió Martín y es del repo de Pad Works, no de este.
+
+---
+
+# ORDEN 70 · LANDING · 23-12 — **ANOTADA, EN CURSO**
+
+Deja cada cambio listo para que Martín diga sí o no.
+
+**Reglas:** main publica la web: nada de merge ni push a main. Sin publicar, borrar, reemplazar originales ni gastar. No subir `portada-orden` ni `showrunner-page` (el repo es público). No inventar datos. Si un permiso frena, anotar SALTADA con el motivo y seguir. Pegar la orden autoriza commits y subida sin forzar solo de las ramas nombradas y de `estado`.
+
+**Liviano, ahora**
+
+- **70-1** Paquete sin cambio visible: rama nueva `feat/publicable-1` desde `origin/main`, con `fix/auditoria-sitio`, `fix/accesibilidad` y `chore/prueba-sitio`. Cierre: `tools/prueba_sitio.py` con salida 0 y capturas a 390, 768 y 1440 contra `main`.
+- **70-2** Botón de Brandcut: «Request your free reel» / «Pide tu reel gratis» en los lugares que lista `docs/mensaje-brandcut`. Rama `feat/boton-brandcut`, desde `feat/publicable-1`. Cierre: ningún texto viejo de invitación contradice el botón; capturas antes y después.
+- **70-3** Gris legible: el tono más oscuro que llegue a 4,5 : 1 medido en las tres páginas. Rama `feat/gris-legible`, desde `feat/publicable-1`. Cierre: contraste medido y capturas antes y después.
+- **70-4** Portada con cambio de idioma: en `feat/maqueta-portada`, juntar inglés y español con botón ES / EN, base en inglés, un título principal y sin desplazamiento suave si se pidió menos movimiento. Sin enlaces y noindex. Cierre: capturas de ambos idiomas a 390 y 1440.
+- **70-5** Respaldo de `portada-orden` y `showrunner-page`: un `git bundle` de cada una en `/Volumes/Nuevo vol/RESPALDO-MAC-20261223/`, solo si el disco está conectado, sin pisar nada. Cierre: `git bundle verify`, nombre y tamaño. Si no, SALTADA.
+
+**Pesado, solo en el turno de Showrunner** (`docs/ESTADO.md` de `origin/estado` en showrunner dice «TURNO SHOWRUNNER: LIBRE», o a las 05:00; sin ninja, clang, ffmpeg ni vitest de otra sesión, carga < 8, 15 GiB libres; revisar cada 20 min; si a las 08:00 no se pudo, SALTADA):
+
+- **70-6** Los 7 videos que faltan de `docs/peso-videos`, de a uno, en `~/Documents/martinmake-videos-livianos/`, sin subirlos. Cierre: tabla con peso antes y después y calidad medida, en la rama `docs/peso-videos`.
+
+**Meta:** 70-1 a 70-6 HECHAS con evidencia o SALTADAS con motivo; cada rama con local = origin; `origin/main` en `6fc1de80`; `docs/ESTADO.md` con PARA MARTÍN en 3 líneas, subido.
+
+Estado: 70-1 pendiente · 70-2 pendiente · 70-3 pendiente · 70-4 pendiente · 70-5 pendiente · 70-6 pendiente
