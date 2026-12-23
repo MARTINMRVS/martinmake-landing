@@ -4,9 +4,9 @@ Base: `origin/main` = `6fc1de80`. Lo que hay en `main` es lo que está publicado
 
 ## PARA MARTÍN
 
-1. **Mira y di sí o no, rama por rama (nada está publicado):** `fix/auditoria-sitio` (fotos con texto alternativo y 450 KB menos de imágenes, se ve igual), `feat/maqueta-portada` (página `maqueta-portada/index.html`, capturas en `docs/arki/maqueta-capturas/`) y `docs/peso-videos` (un video de 7,9 MB a 1,3 MB, comparación en `docs/peso-videos/comparacion_cuadros.jpg`).
-2. **Decide el mensaje:** el botón de Brandcut («Get your free reel» en la portada vs «Request your invitation» en `/brandcut/`) y el idioma de Services y About; sin eso la maqueta no se puede cerrar.
-3. **`main` sigue en `6fc1de80`.** Para publicar el test 3 de Showrunner (`video/showrunner-test3`, `9750cb72`) hace falta tu sí; `portada-orden` (18 commits) y `showrunner-page` (28) existen solo en este Mac.
+1. **Decide tres cosas (nada está publicado):** el texto del botón de Brandcut (propuesta: «Request your free reel» / «Pide tu reel gratis», `docs/mensaje-brandcut`), el idioma de la portada (recomendación: base en inglés con interruptor ES / EN, capturas en `feat/maqueta-portada`) y si se aclara el gris de los textos pequeños (hoy 3,0 : 1; mínimo 4,5 : 1, `fix/accesibilidad`).
+2. **Mira y di sí o no, rama por rama:** `fix/auditoria-sitio`, `fix/accesibilidad` (cambios que no se ven), `feat/maqueta-portada` (a 390 px las 4 tarjetas ya entran completas) y `docs/peso-videos`; para el test 3 de Showrunner (`video/showrunner-test3`) hace falta tu sí.
+3. **`main` sigue en `6fc1de80`.** `portada-orden` (trae la portada con interruptor ES / EN) y `showrunner-page` (vieja, sin valor) viven solo en este Mac, y el repo es público: haz un respaldo fuera del Mac antes de subir nada (`docs/ramas-locales`).
 
 ## Qué hay publicado (`main`, `6fc1de80`, 19-12)
 
@@ -30,7 +30,10 @@ Base: `origin/main` = `6fc1de80`. Lo que hay en `main` es lo que está publicado
 | `docs/propuesta-portada` | `155e62f` | `155e62f` | propuesta de portada |
 | `chore/prueba-sitio` | `56baede` | `56baede` | `tools/prueba_sitio.py` con control negativo |
 | `fix/auditoria-sitio` | `b1be9e2` | `b1be9e2` | **espera a Martín**: `alt` en 5 fotos + 10 imágenes livianas + capturas antes y después |
-| `feat/maqueta-portada` | `77bda06` | `77bda06` | **espera a Martín**: maqueta aparte, sin enlazar |
+| `feat/maqueta-portada` | `d50c1a8` | `d50c1a8` | **espera a Martín**: maqueta aparte, sin enlazar; 390 px corregido, versiones en inglés y en español |
+| `docs/mensaje-brandcut` | `e34bf1b` | `e34bf1b` | propuesta de texto para el botón de Brandcut (no aplicada) |
+| `fix/accesibilidad` | `cec8bd5` | `cec8bd5` | **espera a Martín**: idioma, nombres de videos y movimiento reducido; informe con la lista pendiente |
+| `docs/ramas-locales` | `4ad18d7` | `4ad18d7` | resumen de `portada-orden` y `showrunner-page` (solo lectura) |
 | `docs/peso-videos` | `bbb6f3b` | `bbb6f3b` | **espera a Martín**: una muestra de video y la propuesta de peso |
 
 ## Qué espera a Martín

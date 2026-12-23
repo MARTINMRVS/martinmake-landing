@@ -98,6 +98,21 @@ Anota estas 5 tareas en docs/cola.md de la rama estado y responde «anotada». N
 
 Al final actualiza docs/ESTADO.md con PARA MARTÍN en 3 líneas.
 
-Estado de cada tarea: 62-1 pendiente · 62-2 pendiente · 62-3 pendiente · 62-4 pendiente · 62-5 pendiente.
+Estado de cada tarea: **62-1 HECHA · 62-2 HECHA · 62-3 HECHA · 62-4 HECHA · 62-5 HECHA** (23-12-2026, con `/goal`).
+
+## Resultados de la orden 62
+
+- **62-1 HECHA** · rama `feat/maqueta-portada` (`d50c1a8`). A 390 px las 4 tarjetas pasan de cuadrícula 2 × 2 (la segunda fila quedaba cortada) a una lista de 4 filas con miniatura; se ven completas, de 383 a 751 px en una pantalla de 844. 768 y 1440 no cambian (4 tarjetas a la vista). Capturas a 390, 768 y 1440 en `docs/arki/maqueta-capturas/`.
+- **62-2 HECHA** · misma rama. `maqueta-portada/en/` (todo en inglés) y `maqueta-portada/es/` (todo en español), noindex, nofollow, sin ningún enlace desde el sitio. 12 capturas (2 idiomas × 3 anchos × 2 vistas) y recomendación en `docs/arki/MAQUETA_IDIOMA.md`: **base en inglés con interruptor ES / EN**. El español es traducción mía, por revisar.
+- **62-3 HECHA** · rama `docs/mensaje-brandcut` (`e34bf1b`). Propuesta de un solo texto: **«Request your free reel» / «Pide tu reel gratis»**; archivo y línea de cada aparición en `docs/arki/MENSAJE_BRANDCUT.md`. Nada aplicado.
+- **62-4 HECHA** · rama `fix/accesibilidad` (`cec8bd5`). Corregido sin cambiar el diseño: idioma de la página (`en`, con `lang="es"` en Services y About), nombre en 6 videos, 3 muros decorativos ocultos al lector, sin desplazamiento suave con movimiento reducido. Foco con teclado, `alt` y animaciones: ya estaban bien (medido). En lista, sin corregir: **contraste del gris `#6b5d4c` (3,0–3,1 : 1, 57 elementos)**, texto sobre video, la portada sin `<h1>`, desplazamiento suave por JavaScript y lo «sin verificar» (`docs/reportes/ACCESIBILIDAD_20261223.md`).
+- **62-5 HECHA** · rama `docs/ramas-locales` (`4ad18d7`). Solo lectura. `showrunner-page` no trae nada valioso (es una versión vieja de lo que `main` ya tiene; solo la redirección `/showrunner/`). `portada-orden` trae algo no publicado y valioso: **la portada con interruptor ES / EN** (`home-texts.js`) y «How it was made» de Elixir. **El repo es público** (la API responde sin credenciales). Resumen en `docs/reportes/RAMAS_LOCALES_20261223.md`.
+
+## Aceptación de la orden 62
+
+- Ramas subidas con local = origin (comprobado con `git rev-parse`): `feat/maqueta-portada`, `docs/mensaje-brandcut`, `docs/ramas-locales`, `fix/accesibilidad`.
+- `tools/prueba_sitio.py` con **salida 0** en esas cuatro.
+- `portada-orden` y `showrunner-page` **no se subieron**; `origin/main` sigue en `6fc1de80`; nada publicado, nada borrado ni reemplazado (las imágenes originales siguen).
+- `docs/ESTADO.md` con PARA MARTÍN en 3 líneas.
 
 Nota: la «ORDEN 61 · PAD WORKS» que llegó antes **no se anotó**: la interrumpió Martín y es del repo de Pad Works, no de este.
