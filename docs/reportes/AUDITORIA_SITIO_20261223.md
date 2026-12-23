@@ -21,7 +21,7 @@ Páginas: `/` (index.html), `/brandcut/`, `/elixir/`, `/hire/` (aviso de 471 byt
 | Imágenes sin atributo `alt` | **0** |
 | Títulos repetidos | **0** (los 4 `<title>` y las 3 descripciones son distintos; `/hire/` repite el canonical de la portada a propósito) |
 | Desborde horizontal, imágenes rotas, errores de consola, peticiones fallidas | **0** en las 4 páginas × 3 anchos |
-| Problemas reales | 11, ordenados abajo (los de peso y de forma, medidos en este Mac) |
+| Problemas reales | 11, ordenados abajo (peso y pantallas medidos en este Mac) |
 
 ## Problemas, por importancia
 
@@ -38,9 +38,11 @@ Páginas: `/` (index.html), `/brandcut/`, `/elixir/`, `/hire/` (aviso de 471 byt
 - No hay ningún `<h1>` en `index.html` (`/brandcut/` y `/elixir/` sí lo tienen; el de `/brandcut/` se escribe con JavaScript).
 - Está desarrollado en `docs/arki/PROPUESTA_PORTADA.md` (rama `docs/propuesta-portada`).
 
-**3. `<html lang="es">` en una página que está entera en inglés.**
-- `index.html` línea 2. Todo el texto visible es inglés (el interruptor ES/EN existe solo en la rama local `portada-orden`, sin publicar).
-- Lectores de pantalla leen el inglés con voz española, y los navegadores ofrecen traducir una página que ya está en inglés. Arreglo de una palabra: `lang="en"`. Hay que cambiarlo a mano cuando se publique el interruptor.
+**3. La portada mezcla idiomas: `lang="es"`, nueve secciones en inglés y dos en español.**
+- `index.html` línea 2 declara `lang="es"`. Elixir, Brandcut, How I work, Pad Works, Showrunner, Wattai, Lithic, EventClick y Live photo station están en inglés; **Services** («¿Tienes una idea? La hacemos realidad.», las tarjetas de servicios y «Conversemos») y **About** («Solo indie developer desde Santiago… Diseño, construyo y publico apps…») están en español, bajo una barra de menú en inglés («Services», «About», «Contact →»).
+- Medido: 31 bloques de texto en inglés y 7 en español reconocibles en el texto visible (el resto son nombres, cifras y etiquetas sin idioma claro).
+- Efecto: el visitante que lee inglés se topa con el bloque de servicios, justo donde se decide contratar, en otro idioma; y `lang="es"` hace que los lectores de pantalla lean el inglés con voz española y que el navegador no ofrezca traducir.
+- El interruptor ES/EN completo existe solo en la rama local `portada-orden` (sin publicar ni respaldada en origin). Hasta que se publique, hay que elegir: traducir Services/About al inglés o dejarlos en español declarándolo con `lang="es"` en esas secciones, y poner `lang="en"` en la página. Decide Martín.
 
 **4. La película principal depende de un archivo de 81 MB en un bucket de terceros.**
 - `https://d2ol7oe51mr4n9.cloudfront.net/user_…/3f68f36e-….mp4` (S3 por CloudFront, 80.839.000 bytes), usado en `/` y en `/elixir/`. No está en el repo.
@@ -99,14 +101,16 @@ Los cuatro en negrita (4–6 Mbps) llevan entre 2 y 4 veces más bits por segund
 - A 390 px, el adhesivo fijo «MADE BY Martín Campos» (abajo a la izquierda) queda encima de una línea de texto de la sección Brandcut («Paste your website or your logo…», `arriba_home_390.png`), y la columna de logos de la derecha queda justo debajo del botón del menú. A 768 px, los logos laterales quedan pegados al borde del contenido.
 - Son elementos fijos: tapan esa franja mientras se hace scroll. No hay desborde horizontal ni nada cortado en el documento.
 
-**11. Mezcla de idiomas: no hay errores, hay decisiones.**
+**11. Mezcla de idiomas en `/brandcut/`: no hay errores, hay decisiones.**
 - En `/brandcut/` en inglés, `texts.js` contiene a propósito: los mensajes de WhatsApp (`Hola, quiero …`, 4 claves `price_*_wa` y `cal_wa_message`) y los textos de publicaciones de ejemplo de marcas chilenas (Kazumare Sushi, Café Lumbra, Taller Nudo) en español dentro del `alt`.
 - En español, `post01_alt` cita en inglés el post de Pad Works (es una cita).
 - Las claves están completas: 201 en inglés y 204 en español, **ninguna falta** (en el español sobran 3: `back_short`, `elixir_music`, `wa_message`, sin uso en inglés).
-- La única mezcla que sí importa es la del problema 3 (`lang="es"` con texto en inglés).
+- La mezcla que sí importa es la de la portada (problema 3), no la de `/brandcut/`, que se resuelve con el interruptor de idioma.
 - Decide Martín: si el mensaje de WhatsApp debe ir en el idioma de la página.
 
 ## Nada que arreglar (comprobado)
+
+_(El idioma de la portada sí tiene arreglo: problema 3.)_
 
 - **Enlaces internos:** ninguno roto, ni anclas (`#brandcut`, `#showrunner`, etc.).
 - **`/hire/`:** redirige bien a `/#contact`; está en `noindex`; no aparece en el sitemap.
