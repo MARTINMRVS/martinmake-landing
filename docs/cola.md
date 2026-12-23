@@ -150,3 +150,19 @@ Estado: **70-1 HECHA · 70-2 HECHA · 70-3 HECHA · 70-4 HECHA · 70-5 HECHA · 
 - **70-5 HECHA** · bundles en `/Volumes/Nuevo vol/RESPALDO-MAC-20261223/`, sin pisar nada; `git bundle verify` «okay» en los dos: `martinmake-landing_portada-orden_20261223.bundle` (77.304.088 bytes) y `martinmake-landing_showrunner-page_20261223.bundle` (151.416.488 bytes). `portada-orden` y `showrunner-page` no se subieron.
 - **70-6 EN ESPERA** · Turno de Showrunner: a las 14:46 el `ESTADO.md` de `origin/estado` en showrunner no dice «TURNO SHOWRUNNER: LIBRE», carga 9,2 (límite 8) y hay un proceso ajeno de ninja/clang/ffmpeg/vitest. Vigilante corriendo cada 20 minutos hasta las 08:00 de mañana (24-12); si el turno llega, comprime de a uno en `~/Documents/martinmake-videos-livianos/`; si no, SALTADA.
 
+
+---
+
+# ORDEN 79 · LANDING · 23-12 — **ANOTADA, EN CURSO**
+
+Se suma a la 70, no la reemplaza: el vigilante de la 70-6 sigue corriendo. Si a las 08:00 la 70-6 queda SALTADA, se retoma el 24-12 de 18:00 a 20:00 con las mismas condiciones.
+
+**Reglas:** sin merge ni push a `main`; sin publicar, borrar ni gastar. Repo público: no subir videos, material sin publicar ni `portada-orden` / `showrunner-page`. Si un permiso frena, SALTADA con el motivo. Pegar la orden autoriza commits y subida sin forzar solo de `feat/contraste-2` y `estado`.
+
+- **79-1 (liviana)** Textos bajo 4,5 : 1: «How I work» y «AI for archaeology» (3,63), «04» de Lithic (3,07) y «02» de Showrunner (4,40). Un commit por cambio, con el tono más cercano que cumpla. Rama `feat/contraste-2`, desde `origin/claude/project-thread-oc468m`. Cierre: contraste medido, capturas antes y después a 390 y 1440, `tools/prueba_sitio.py` con salida 0.
+- **79-2 (liviana)** Maqueta local de `/elixir/` con el teaser en dos partes (2:50 y 1:59): dos videos, portada de cada uno, qué se ve primero en un teléfono. Archivos de `~/Documents/elixir-teaser-trabajo/entrega-73` solo para leer, si existen; si no, `[DATO: video parte 1]` y `[DATO: video parte 2]`. Carpeta `~/Documents/maqueta-elixir-dos-partes`, sin git. Cierre: capturas a 390 y 1440.
+- **79-3 (liviana, solo si la 70-6 cerró)** Prueba local con los 7 videos livianos en una copia del sitio, sin subirla. Cierre: peso de cada página antes y después y tres cuadros por video lado a lado. Si la 70-6 quedó SALTADA, esta también.
+
+**Cierre:** 79-1 a 79-3 HECHAS con evidencia o SALTADAS con motivo; `origin/main` en `6fc1de80`; `docs/ESTADO.md` con PARA MARTÍN en 3 líneas, subido.
+
+Estado: 79-1 pendiente · 79-2 pendiente · 79-3 pendiente (depende de 70-6)
