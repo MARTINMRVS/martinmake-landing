@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -169,7 +169,7 @@
   :root {
     --bg:#0e0a07; --bg-2:#15110d; --bg-3:#1c1612;
     --rule:#2a2018; --rule-soft:#1f1812;
-    --fg:#f1e7d8; --fg-2:#b9aa90; --fg-mute:#6b5d4c;
+    --fg:#f1e7d8; --fg-2:#b9aa90; --fg-mute:#8e7b65;
     --terra:#cf6e46; --terra-2:#e08a64; --terra-deep:#a85433;
     --paper:#f6efe2; --paper-fg:#2a1f15;
     --olive:#7a8b6f; --amber:#d49a3e; --brick:#c4513f; --slate:#6b8a9e;
@@ -189,6 +189,7 @@
     html { scroll-snap-type: none; }
   }
   @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
     * { animation: none !important; transition: none !important; }
     /* animations are off, so show the final state of every .in-view reveal */
     .film-head, .film-player, .hero-lockup, .hero-title, .hero-sub,
@@ -1288,7 +1289,7 @@
         </div>
       </div>
       <div class="film-player">
-        <video id="elixirVideo" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/elixir-poster.jpg" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KwMePO098EjmQSQeNF9ziQoN4h/3f68f36e-6586-4e42-abe2-fcc43a85b643.mp4">
+        <video id="elixirVideo" aria-label="Elixir Creator, short film, 4:45" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/elixir-poster.jpg" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KwMePO098EjmQSQeNF9ziQoN4h/3f68f36e-6586-4e42-abe2-fcc43a85b643.mp4">
           Your browser can't play this video.
         </video>
       </div>
@@ -1304,10 +1305,10 @@
           <span class="eyebrow">Brandcut</span>
           <h2>Your brand, in a reel<span class="dot">.</span></h2>
           <p class="lede">Paste your website or your logo. In minutes, you get a reel with your brand.</p>
-          <a class="cta primary" href="brandcut/">Get your free reel <span class="arrow">→</span></a>
+          <a class="cta primary" href="brandcut/">Request your free reel <span class="arrow">→</span></a>
         </div>
         <div class="bc-player mm-rv">
-          <video controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture width="720" height="1280" poster="brandcut/media/promo/hero_brandcut_poster.jpg" src="brandcut/media/promo/hero_brandcut_web.mp4" aria-label="Brandcut hero video, 35.5 seconds">
+          <video aria-label="Brandcut promo reel" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture width="720" height="1280" poster="brandcut/media/promo/hero_brandcut_poster.jpg" src="brandcut/media/promo/hero_brandcut_web.mp4" aria-label="Brandcut hero video, 35.5 seconds">
             Your browser can't play this video.
           </video>
         </div>
@@ -1319,7 +1320,7 @@
   <section id="work" class="mm-work" data-screen-label="How I work">
     <div class="work-sticky">
       <div class="work-float" aria-hidden="true">
-        <img class="wf wf1" data-speed="0.55" src="media/growl-3d.webp" alt="" loading="lazy">
+        <img class="wf wf1" data-speed="0.55" src="media/growl-3d-w800.webp" alt="" loading="lazy">
         <img class="wf wf2" data-speed="0.85" src="media/elixir-poster.jpg" alt="" loading="lazy">
         <img class="wf wf3" data-speed="0.7" src="media/plugin-repeat.webp" alt="" loading="lazy">
       </div>
@@ -1362,7 +1363,7 @@
         </div>
         <div class="pw-row">
           <div class="pw-phone mm-rv">
-            <video class="autoloop" muted loop playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-landing-poster.jpg" src="media/padworks-landing.mp4"></video>
+            <video class="autoloop" aria-label="Pad Works plugin interface, muted loop" muted loop playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-landing-poster.jpg" src="media/padworks-landing.mp4"></video>
           </div>
           <div class="pw-products">
             <figure class="mm-rv"><img src="media/plugin-repeat.webp" alt="REPEAT plugin interface" loading="lazy"><figcaption>REPEAT · stutter &amp; freeze</figcaption></figure>
@@ -1390,7 +1391,7 @@
         </div>
         <div class="sr-grid">
           <div class="sr-video mm-rv">
-            <video controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/showrunner-poster.jpg" src="media/showrunner-teaser.mp4"></video>
+            <video aria-label="Showrunner Editor teaser" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/showrunner-poster.jpg" src="media/showrunner-teaser.mp4"></video>
           </div>
           <ul class="sr-tools">
             <li class="mm-rv"><b>Smart editing</b><span>A timeline that understands shots, takes and rhythm.</span></li>
@@ -1414,7 +1415,7 @@
           <img class="wt-hero mm-rv" src="media/wattai.webp" alt="A phone scanning a refrigerator with Wattai" loading="lazy" width="2400" height="1350">
           <div class="wt-side">
             <div class="wt-logo mm-rv">
-              <video class="autoloop" muted loop playsinline preload="none" disablepictureinpicture src="media/wattai-w.mp4"></video>
+              <video class="autoloop" aria-label="Wattai app, muted loop" muted loop playsinline preload="none" disablepictureinpicture src="media/wattai-w.mp4"></video>
             </div>
             <p class="wt-body mm-rv">The camera recognises the appliance, the app turns real Chilean tariffs into a monthly cost, and every space in your home gets its own number. On the App Store and Google Play.</p>
             <div class="actions mm-rv">
@@ -1477,11 +1478,11 @@
       </div>
 
       <ol class="ph-flow">
-        <li class="mm-rv"><img src="media/foto-shoot.webp" alt="" loading="lazy"><i>01</i><b>Shoot</b><span>The camera is tethered to the station.</span></li>
-        <li class="mm-rv"><img src="media/fotografa.webp" alt="" loading="lazy"><i>02</i><b>Pick together</b><span>The phone is the remote: photographer and guest choose the shot.</span></li>
-        <li class="mm-rv"><img src="media/retrato-desfile.webp" alt="" loading="lazy" style="object-position:50% 20%"><i>03</i><b>Color &amp; frame</b><span>Color tuned for the venue, cover frame for the occasion.</span></li>
-        <li class="mm-rv"><img src="media/pantalla.webp" alt="" loading="lazy"><i>04</i><b>On screen</b><span>The cover shows up with a QR and a print code.</span></li>
-        <li class="mm-rv"><img src="media/impresion-1.webp" alt="" loading="lazy"><i>05</i><b>Print desk</b><span>Two or more operators print and hand it out by code.</span></li>
+        <li class="mm-rv"><img src="media/foto-shoot-w640.webp" alt="A photographer with a camera connected by a cable shooting a woman at a fashion show backstage" loading="lazy"><i>01</i><b>Shoot</b><span>The camera is tethered to the station.</span></li>
+        <li class="mm-rv"><img src="media/fotografa-w640.webp" alt="A photographer showing a guest the shot on a phone connected to her camera" loading="lazy"><i>02</i><b>Pick together</b><span>The phone is the remote: photographer and guest choose the shot.</span></li>
+        <li class="mm-rv"><img src="media/retrato-desfile-w640.webp" alt="A woman in a grey draped dress walking a runway, with the audience seated on the left" loading="lazy" style="object-position:50% 20%"><i>03</i><b>Color &amp; frame</b><span>Color tuned for the venue, cover frame for the occasion.</span></li>
+        <li class="mm-rv"><img src="media/pantalla-w640.webp" alt="Guests standing in front of a large screen in an event venue" loading="lazy"><i>04</i><b>On screen</b><span>The cover shows up with a QR and a print code.</span></li>
+        <li class="mm-rv"><img src="media/impresion-1-w640.webp" alt="Two operators at a table with a laptop and a printer handing a printed photo to a guest" loading="lazy"><i>05</i><b>Print desk</b><span>Two or more operators print and hand it out by code.</span></li>
       </ol>
 
       <div class="ph-demo mm-rv" id="phDemo">
@@ -1522,7 +1523,7 @@
   </section>
 
   <!-- ═══ 05 SERVICES ═══ -->
-  <section id="services" data-screen-label="05 Services">
+  <section id="services" data-screen-label="05 Services" lang="es">
     <div class="container">
       <div class="services-inner">
         <div class="services-head">
@@ -1590,7 +1591,7 @@
   </section>
 
   <!-- ═══ 06 ABOUT ═══ -->
-  <section id="about" data-screen-label="06 About">
+  <section id="about" data-screen-label="06 About" lang="es">
     <div class="container">
       <div class="about-inner">
         <svg class="about-mark" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><rect width="96" height="96" rx="22" fill="#cf6e46"/><text x="48" y="48" text-anchor="middle" dominant-baseline="central" font-family="Archivo, sans-serif" font-weight="700" font-size="48" letter-spacing="-2.4" fill="#15110d">MM</text></svg>

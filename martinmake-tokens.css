@@ -22,7 +22,7 @@
   /* ─── COLORS · Text · Dark mode ─────────────────────── */
   --color-fg: #f1e7d8;              /* primary */
   --color-fg-2: #b9aa90;            /* secondary */
-  --color-fg-mute: #6b5d4c;         /* muted / labels */
+  --color-fg-mute: #8e7b65;         /* muted / labels */
 
   /* ─── COLORS · Surface · Light mode ─────────────────── */
   --color-bg-light: #f6efe2;
