@@ -153,7 +153,7 @@ Estado: **70-1 HECHA · 70-2 HECHA · 70-3 HECHA · 70-4 HECHA · 70-5 HECHA · 
 
 ---
 
-# ORDEN 79 · LANDING · 23-12 — **ANOTADA, EN CURSO**
+# ORDEN 79 · LANDING · 23-12 — **79-1 y 79-2 HECHAS · 79-3 EN ESPERA (depende de la 70-6)**
 
 Se suma a la 70, no la reemplaza: el vigilante de la 70-6 sigue corriendo. Si a las 08:00 la 70-6 queda SALTADA, se retoma el 24-12 de 18:00 a 20:00 con las mismas condiciones.
 
@@ -165,4 +165,10 @@ Se suma a la 70, no la reemplaza: el vigilante de la 70-6 sigue corriendo. Si a 
 
 **Cierre:** 79-1 a 79-3 HECHAS con evidencia o SALTADAS con motivo; `origin/main` en `6fc1de80`; `docs/ESTADO.md` con PARA MARTÍN en 3 líneas, subido.
 
-Estado: 79-1 pendiente · 79-2 pendiente · 79-3 pendiente (depende de 70-6)
+Estado: **79-1 HECHA · 79-2 HECHA · 79-3 EN ESPERA** (23-12-2026, 19:00).
+
+## Resultados de la orden 79
+
+- **79-1 HECHA** · `feat/contraste-2` (`ef54c5c`), desde `origin/claude/project-thread-oc468m` (`ac283f0`). Cuatro commits, uno por cambio: «How I work» `#8a7a66` → `#7a6b5a` (3,63 → 4,50 : 1); «AI for archaeology» mismo tono (3,63 → 4,50); «04» de Lithic `#cf6e46` → `#a65838` (3,07 → 4,51); «02» de Showrunner `#e3262b` → `#e42b2f` (4,40 → 4,50). Medido igual a 1440 y 390. Las reglas son por tipo de sección, así que cubren también las demás etiquetas sobre papel. Capturas antes y después a 390 y 1440 y `tools/prueba_sitio.py` salida 0. Informe: `docs/reportes/CONTRASTE_2_20261223.md`. Duda abierta: el fondo de Showrunner se aclara hacia la esquina superior derecha; el «02» está a la izquierda y se midió contra el fondo base.
+- **79-2 HECHA** · `~/Documents/maqueta-elixir-dos-partes/` (sin git, nada subido). Los dos archivos de `entrega-73/video` **no son las partes** (son tomas de trabajo de 21 s y 2,9 s), así que van rectángulos `[DATO: video parte 1]` y `[DATO: video parte 2]` con 2:50 y 1:59. A 390 × 844 las dos portadas entran completas (415–566 y 650–801 px), parte 1 primero; a 1440 van lado a lado. 2:50 + 1:59 = 4:49 y la página dice 4:45: no se puso total. Capturas a 390 y 1440 en `capturas/`.
+- **79-3 EN ESPERA** · depende de que la 70-6 cierre. Vigilante de la 70-6 corriendo (ventana 05:00–08:00 del 24-12) y un segundo vigilante para la retoma del 24-12 de 18:00 a 20:00 (mismas condiciones; exige además la línea «TURNO SHOWRUNNER: LIBRE»). Si la 70-6 queda SALTADA en ambas ventanas, la 79-3 queda SALTADA con ese motivo. Hasta ahora el vigilante no ha cumplido las condiciones (el 23-12 a las 18:46 había 15 procesos ajenos y carga 292; la memoria libre ronda 12–14 GiB frente a los 15 pedidos).

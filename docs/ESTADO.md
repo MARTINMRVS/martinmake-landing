@@ -4,9 +4,9 @@ Base: `origin/main` = `6fc1de80`. Lo que hay en `main` es lo que está publicado
 
 ## PARA MARTÍN
 
-1. **Cuatro ramas listas para tu sí o no, ninguna publicada:** `feat/publicable-1` (auditoría + accesibilidad + prueba, sin cambio visible), y sobre ella `feat/boton-brandcut` («Request your free reel» / «Pide tu reel gratis») y `feat/gris-legible` (gris `#8e7b65`, 4,5 : 1 medido); aparte `feat/maqueta-portada` → `maqueta-portada/bilingue/` (inglés base, botón ES / EN; el español es traducción mía por revisar). Cada una trae capturas y un informe en `docs/reportes/`; las tres primeras se unen sin conflicto.
-2. **Respaldo hecho:** `portada-orden` y `showrunner-page` están en bundles verificados en `/Volumes/Nuevo vol/RESPALDO-MAC-20261223/` (el repo es público: siguen sin subirse). **Falta el turno pesado (70-6):** los 7 videos livianos esperan «TURNO SHOWRUNNER: LIBRE» o las 05:00; si a las 08:00 no se pudo, queda SALTADA.
-3. **`main` sigue en `6fc1de80`.** Siguen esperando tu sí `video/showrunner-test3`, las dos ramas `claude/project-thread-*` y la muestra de `docs/peso-videos`; lo que aún no resuelve nadie: el gris no es lo único que falla contraste (lista en `GRIS_LEGIBLE_20261223.md`).
+1. **Seis ramas listas para tu sí o no, ninguna publicada:** `feat/publicable-1`, `feat/boton-brandcut`, `feat/gris-legible`, `feat/maqueta-portada` (ES / EN) y la nueva `feat/contraste-2` (4 textos sobre 4,5 : 1, un commit cada uno, sobre `claude/project-thread-oc468m`); cada una con capturas e informe en `docs/reportes/`. La maqueta de `/elixir/` en dos partes está en `~/Documents/maqueta-elixir-dos-partes/` (sin git): faltan los dos videos y los textos `[DATO]`.
+2. **Pendiente el turno pesado (70-6) y con él la 79-3:** vigilante cada 20 minutos hasta las 08:00 del 24-12 y retoma de 18:00 a 20:00; si no se cumple (hoy sobraban procesos ajenos y faltaba memoria libre), quedan SALTADAS. Respaldo de `portada-orden` y `showrunner-page` ya hecho en `/Volumes/Nuevo vol/RESPALDO-MAC-20261223/`.
+3. **`main` sigue en `6fc1de80`.** Esperan tu sí `video/showrunner-test3`, las tres ramas `claude/project-thread-*` (incluida `oc468m`, que ya trae botón gratis y rojo legible) y la muestra de `docs/peso-videos`.
 
 ## Qué hay publicado (`main`, `6fc1de80`, 19-12)
 
@@ -38,6 +38,7 @@ Base: `origin/main` = `6fc1de80`. Lo que hay en `main` es lo que está publicado
 | `feat/boton-brandcut` | `268d07b` | `268d07b` | **espera a Martín**: botón «Request your free reel» / «Pide tu reel gratis» (desde `feat/publicable-1`) |
 | `feat/gris-legible` | `5138bf3` | `5138bf3` | **espera a Martín**: gris `#8e7b65`, contraste ≥ 4,5 : 1 medido (desde `feat/publicable-1`) |
 | `feat/maqueta-portada` | `0b69102` | `0b69102` | **espera a Martín**: ahora con `maqueta-portada/bilingue/` (ES / EN) |
+| `feat/contraste-2` | `ef54c5c` | `ef54c5c` | **espera a Martín**: 4 colores de texto a 4,5 : 1 (desde `claude/project-thread-oc468m`) |
 
 ## Qué espera a Martín
 
