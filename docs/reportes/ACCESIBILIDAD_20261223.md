@@ -14,7 +14,7 @@ Rama `fix/accesibilidad`, desde `origin/main` (`6fc1de80`). Páginas: portada, `
 | Cambio | Archivo | Antes → después |
 |---|---|---|
 | Idioma de la página `es` → `en` (9 de 11 secciones están en inglés) y `lang="es"` en las secciones Services y About, que sí están en español | `index.html` (`<html>`, secciones `#services` y `#about`) | un lector de pantalla leía en español texto inglés → lee cada parte en su idioma |
-| Nombre accesible en los 4 videos de la portada que no lo tenían (Elixir, promo de Brandcut, Pad Works, Showrunner Editor, Wattai) | `index.html` | 4 videos sin nombre → 0 |
+| Nombre accesible en los 5 videos de la portada (Elixir, promo de Brandcut, Pad Works, Showrunner Editor, Wattai); el medidor contaba 4 sin nombre | `index.html` | 4 sin nombre medidos → 0 |
 | Nombre en el video de la película | `elixir/index.html` | 1 → 0 |
 | Los 3 videos de «muro de pantallas» (puramente decorativos) pasan a `aria-hidden="true"` | `brandcut/index.html` | un lector los anunciaba como video sin nombre |
 | Con movimiento reducido, el desplazamiento suave de la portada se apaga (`scroll-behavior: auto` dentro de `prefers-reduced-motion`) | `index.html` (CSS) | `smooth` → `auto` medido |
