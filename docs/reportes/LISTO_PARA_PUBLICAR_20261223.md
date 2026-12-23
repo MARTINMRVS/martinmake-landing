@@ -10,6 +10,7 @@ Rama `claude/project-thread-oc468m`, desde `feat/publicable-1`. Sin publicar: `m
 | Gris `#6b5d4c` → `#8e7b65` | `748de71` (une `feat/gris-legible`) y `9aaa308` | primero `git revert 9aaa308`, luego `git revert -m 1 748de71` |
 | WhatsApp: «Hola, quiero mi reel gratis de Brandcut» / «Hi, I would like my free Brandcut reel» | `6b8bc24` | `git revert 6b8bc24` |
 | Correo: «Mi reel gratis de Brandcut» / «My free Brandcut reel», asunto y cuerpo | `0ccc166` | `git revert 0ccc166` |
+| Cierre de /brandcut/: «Pide tu reel gratis.» y «Uno por marca» en vez de «por invitación», en los dos idiomas | `e5acf49` | `git revert e5acf49` |
 | Rojo de los textos pequeños de la estación de fotos, `#c4302b` → `#d64843` | `bf0bdec` | `git revert bf0bdec` |
 
 Cada reversión se probó por separado y ninguna choca.
@@ -29,6 +30,10 @@ Chromium, recorriendo las tres páginas a 390 y 1440 px, con 0,9 s de espera por
 - «02» de Showrunner, rojo: 4,40.
 - El título y los botones de Brandcut van sobre degradado o imagen, y los adhesivos son dibujos: esta medición no sirve para ellos.
 - No se probó en Safari ni en un iPhone real.
+
+## Cierre de /brandcut/
+
+La página terminaba con «funciona por invitación» aunque el botón ofrece un reel gratis. La propuesta solo usa datos que el sitio ya daba: gratis, uno por marca, no es una app abierta, se pide por WhatsApp o correo. Sin plazos ni condiciones nuevas. Si se saca el botón, conviene sacar también este cambio.
 
 ## Comprobaciones
 
