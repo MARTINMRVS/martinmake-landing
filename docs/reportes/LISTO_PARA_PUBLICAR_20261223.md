@@ -11,15 +11,14 @@ Rama `claude/project-thread-oc468m`, desde `feat/publicable-1`. Sin publicar: `m
 | WhatsApp: «Hola, quiero mi reel gratis de Brandcut» / «Hi, I would like my free Brandcut reel» | `6b8bc24` | `git revert 6b8bc24` |
 | Correo: «Mi reel gratis de Brandcut» / «My free Brandcut reel», asunto y cuerpo | `0ccc166` | `git revert 0ccc166` |
 | Cierre de /brandcut/: «Pide tu reel gratis.» y «Uno por marca» en vez de «por invitación», en los dos idiomas | `e5acf49` | `git revert e5acf49` |
-| Rojo de los textos pequeños de la estación de fotos, `#c4302b` → `#d64843` | `bf0bdec` | `git revert bf0bdec` |
 
-Cada reversión se probó por separado y ninguna choca.
+Martín aprobó estas cinco partes el 23-12. Cada reversión se probó por separado y ninguna choca.
 
 ## Contraste medido
 
 Chromium, recorriendo las tres páginas a 390 y 1440 px, con 0,9 s de espera por tramo. Mínimo exigido: 4,5 : 1 en texto normal (WCAG AA).
 
-- **Rojo de la estación** («Clients» y 01 a 05): 3,60 → **4,60**. El punto grande del título y los fondos rojos con texto blanco quedan igual.
+- **Rojo de la estación** («Clients» y 01 a 05): queda como estaba, `#c4302b`, 3,60 : 1. Se probó `#d64843` (4,60) y Martín dijo que no el 23-12; el cambio se deshizo.
 - **Azules de About: no existían.** El informe anterior anotó 4 textos `#0000ee` a 2,1 : 1. Son los enlaces de contacto: medidos sin congelar la página dan **15,35** (WhatsApp, GitHub, TikTok) y **5,34** (correo), y en las capturas se ven claros. Lo más probable es que la medición anterior los tomara a mitad de su transición de color. No se cambió nada.
 - **Lithic:** el gris nuevo empeoraba tres rótulos del dibujo, que van sobre papel claro (5,57 → 3,55). Vuelven a su tono original.
 
