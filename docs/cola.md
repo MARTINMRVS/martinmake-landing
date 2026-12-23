@@ -119,7 +119,7 @@ Nota: la «ORDEN 61 · PAD WORKS» que llegó antes **no se anotó**: la interru
 
 ---
 
-# ORDEN 70 · LANDING · 23-12 — **ANOTADA, EN CURSO**
+# ORDEN 70 · LANDING · 23-12 — **70-1 a 70-5 HECHAS · 70-6 EN ESPERA DEL TURNO**
 
 Deja cada cambio listo para que Martín diga sí o no.
 
@@ -139,4 +139,14 @@ Deja cada cambio listo para que Martín diga sí o no.
 
 **Meta:** 70-1 a 70-6 HECHAS con evidencia o SALTADAS con motivo; cada rama con local = origin; `origin/main` en `6fc1de80`; `docs/ESTADO.md` con PARA MARTÍN en 3 líneas, subido.
 
-Estado: 70-1 pendiente · 70-2 pendiente · 70-3 pendiente · 70-4 pendiente · 70-5 pendiente · 70-6 pendiente
+Estado: **70-1 HECHA · 70-2 HECHA · 70-3 HECHA · 70-4 HECHA · 70-5 HECHA · 70-6 EN ESPERA DEL TURNO** (23-12-2026, 14:50).
+
+## Resultados de la orden 70
+
+- **70-1 HECHA** · `feat/publicable-1` (`f3c784f`), desde `origin/main` (`6fc1de80`) con tres merges sin conflicto: `fix/auditoria-sitio`, `fix/accesibilidad`, `chore/prueba-sitio`. `tools/prueba_sitio.py` → `OK`, salida 0. Capturas a 390, 768 y 1440 contra `main`, tramo a tramo (SSIM): `/elixir/` 1,0000; portada y `/brandcut/` con mínimos de 0,63 a 0,88 que son cuadros de video o el muro animado en otro instante, mirados uno por uno (texto y medidas iguales). Informe: `docs/reportes/PUBLICABLE_1_20261223.md`.
+- **70-2 HECHA** · `feat/boton-brandcut` (`268d07b`), desde `feat/publicable-1`. «Request your free reel» / «Pide tu reel gratis» en `index.html:1308` y `brandcut/texts.js:39, 242, 279, 482`. Ya no queda «Request your invitation», «Pide tu invitación» ni «Get your free reel». Lo que sigue diciendo «invitación» explica el cómo, no lo contradice; se dejaron el botón de WhatsApp de la sección 4 y el asunto del correo (decisión de Martín). Capturas antes y después (EN y ES, 390 y 1440). Informe: `docs/reportes/BOTON_BRANDCUT_20261223.md`.
+- **70-3 HECHA** · `feat/gris-legible` (`5138bf3`), desde `feat/publicable-1`. `#6b5d4c` → **`#8e7b65`**. Contraste mínimo medido de los textos grises: portada 2,87 → **4,51**, `/brandcut/` 3,09 → **4,85**, `/elixir/` 3,14 → **4,92** (390 y 1440). No se tocó el «MADE BY» del adhesivo (va sobre papel claro). Otros textos que fallan sin ser este gris quedan listados en el informe (`docs/reportes/GRIS_LEGIBLE_20261223.md`).
+- **70-4 HECHA** · `feat/maqueta-portada` (`0b69102`). Página nueva `maqueta-portada/bilingue/`: base en inglés, botón ES / EN, un solo `<h1>`, desplazamiento suave solo sin preferencia de menos movimiento (medido: `reduce` → `auto`), noindex y sin enlaces. Capturas de ambos idiomas a 390, 768 y 1440 en `docs/arki/maqueta-capturas/`. Ojo: en un navegador en español abre en español la primera vez.
+- **70-5 HECHA** · bundles en `/Volumes/Nuevo vol/RESPALDO-MAC-20261223/`, sin pisar nada; `git bundle verify` «okay» en los dos: `martinmake-landing_portada-orden_20261223.bundle` (77.304.088 bytes) y `martinmake-landing_showrunner-page_20261223.bundle` (151.416.488 bytes). `portada-orden` y `showrunner-page` no se subieron.
+- **70-6 EN ESPERA** · Turno de Showrunner: a las 14:46 el `ESTADO.md` de `origin/estado` en showrunner no dice «TURNO SHOWRUNNER: LIBRE», carga 9,2 (límite 8) y hay un proceso ajeno de ninja/clang/ffmpeg/vitest. Vigilante corriendo cada 20 minutos hasta las 08:00 de mañana (24-12); si el turno llega, comprime de a uno en `~/Documents/martinmake-videos-livianos/`; si no, SALTADA.
+

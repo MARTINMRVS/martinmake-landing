@@ -4,9 +4,9 @@ Base: `origin/main` = `6fc1de80`. Lo que hay en `main` es lo que está publicado
 
 ## PARA MARTÍN
 
-1. **Decide tres cosas (nada está publicado):** el texto del botón de Brandcut (propuesta: «Request your free reel» / «Pide tu reel gratis», `docs/mensaje-brandcut`), el idioma de la portada (recomendación: base en inglés con interruptor ES / EN, capturas en `feat/maqueta-portada`) y si se aclara el gris de los textos pequeños (hoy 3,0 : 1; mínimo 4,5 : 1, `fix/accesibilidad`).
-2. **Mira y di sí o no, rama por rama:** `fix/auditoria-sitio`, `fix/accesibilidad` (cambios que no se ven), `feat/maqueta-portada` (a 390 px las 4 tarjetas ya entran completas) y `docs/peso-videos`; para el test 3 de Showrunner (`video/showrunner-test3`) hace falta tu sí.
-3. **`main` sigue en `6fc1de80`.** `portada-orden` (trae la portada con interruptor ES / EN) y `showrunner-page` (vieja, sin valor) viven solo en este Mac, y el repo es público: haz un respaldo fuera del Mac antes de subir nada (`docs/ramas-locales`).
+1. **Cuatro ramas listas para tu sí o no, ninguna publicada:** `feat/publicable-1` (auditoría + accesibilidad + prueba, sin cambio visible), y sobre ella `feat/boton-brandcut` («Request your free reel» / «Pide tu reel gratis») y `feat/gris-legible` (gris `#8e7b65`, 4,5 : 1 medido); aparte `feat/maqueta-portada` → `maqueta-portada/bilingue/` (inglés base, botón ES / EN; el español es traducción mía por revisar). Cada una trae capturas y un informe en `docs/reportes/`; las tres primeras se unen sin conflicto.
+2. **Respaldo hecho:** `portada-orden` y `showrunner-page` están en bundles verificados en `/Volumes/Nuevo vol/RESPALDO-MAC-20261223/` (el repo es público: siguen sin subirse). **Falta el turno pesado (70-6):** los 7 videos livianos esperan «TURNO SHOWRUNNER: LIBRE» o las 05:00; si a las 08:00 no se pudo, queda SALTADA.
+3. **`main` sigue en `6fc1de80`.** Siguen esperando tu sí `video/showrunner-test3`, las dos ramas `claude/project-thread-*` y la muestra de `docs/peso-videos`; lo que aún no resuelve nadie: el gris no es lo único que falla contraste (lista en `GRIS_LEGIBLE_20261223.md`).
 
 ## Qué hay publicado (`main`, `6fc1de80`, 19-12)
 
@@ -25,16 +25,19 @@ Base: `origin/main` = `6fc1de80`. Lo que hay en `main` es lo que está publicado
 | `video/showrunner-test3` | `9750cb7` | `9750cb7` | **espera a Martín**: 1 commit sobre `main` (test 3, 24 s, 7,7 MB, con música, reemplaza al teaser de 10 s) |
 | `claude/project-thread-nyajpg` | — | `8a1476e` | **espera a Martín**: 1 commit, «martinmake.com como perfil de Martín Campos para empleadores» (5 archivos: `index.html`, `llms.txt`, `sitemap.xml`…) |
 | `claude/project-thread-vul87o` | — | `63d48f5` | **espera a Martín**: 1 commit, dos huecos ocultos en Brandcut para reels de moda hombre y mujer, con `[DATO]` en textos |
-| `estado` | `58d08fe` + este archivo | ver abajo | esta ficha y la cola |
+| `estado` | ver `git log` | igual | esta ficha y la cola |
 | `docs/auditoria-sitio` | `71b54d8` | `71b54d8` | informe de auditoría (solo lectura) |
 | `docs/propuesta-portada` | `155e62f` | `155e62f` | propuesta de portada |
 | `chore/prueba-sitio` | `56baede` | `56baede` | `tools/prueba_sitio.py` con control negativo |
 | `fix/auditoria-sitio` | `b1be9e2` | `b1be9e2` | **espera a Martín**: `alt` en 5 fotos + 10 imágenes livianas + capturas antes y después |
-| `feat/maqueta-portada` | `d50c1a8` | `d50c1a8` | **espera a Martín**: maqueta aparte, sin enlazar; 390 px corregido, versiones en inglés y en español |
 | `docs/mensaje-brandcut` | `e34bf1b` | `e34bf1b` | propuesta de texto para el botón de Brandcut (no aplicada) |
 | `fix/accesibilidad` | `cec8bd5` | `cec8bd5` | **espera a Martín**: idioma, nombres de videos y movimiento reducido; informe con la lista pendiente |
 | `docs/ramas-locales` | `4ad18d7` | `4ad18d7` | resumen de `portada-orden` y `showrunner-page` (solo lectura) |
 | `docs/peso-videos` | `bbb6f3b` | `bbb6f3b` | **espera a Martín**: una muestra de video y la propuesta de peso |
+| `feat/publicable-1` | `f3c784f` | `f3c784f` | **espera a Martín**: `main` + auditoría + accesibilidad + prueba; `prueba_sitio.py` salida 0, capturas contra `main` |
+| `feat/boton-brandcut` | `268d07b` | `268d07b` | **espera a Martín**: botón «Request your free reel» / «Pide tu reel gratis» (desde `feat/publicable-1`) |
+| `feat/gris-legible` | `5138bf3` | `5138bf3` | **espera a Martín**: gris `#8e7b65`, contraste ≥ 4,5 : 1 medido (desde `feat/publicable-1`) |
+| `feat/maqueta-portada` | `0b69102` | `0b69102` | **espera a Martín**: ahora con `maqueta-portada/bilingue/` (ES / EN) |
 
 ## Qué espera a Martín
 
@@ -45,7 +48,7 @@ Base: `origin/main` = `6fc1de80`. Lo que hay en `main` es lo que está publicado
 
 ## Qué queda sin guardar
 
-- **Solo en este Mac (sin copia en origin):** `portada-orden` (18 commits sin equivalente en `main`; interruptor ES/EN, «Cómo se hizo» de Elixir, orden Elixir → Brandcut → Showrunner), `showrunner-page` (28 commits sin equivalente, 3 con equivalente) y `brandcut-publicar` (ya está dentro de `main`, sin valor propio). No se subieron: la orden solo autoriza las ramas nombradas.
-- **Copias de trabajo** de estas órdenes en `~/Documents/martinmake-landing.wt/` (`estado`, `auditoria`, `portada`, `prueba`, `fix`, `peso`, `maqueta`): todo lo que importa ya está en origin; se pueden borrar con `git worktree remove` cuando Martín quiera.
+- **Solo en este Mac en git (sin copia en origin), pero con respaldo en bundle verificado desde el 23-12 (`/Volumes/Nuevo vol/RESPALDO-MAC-20261223/`):** `portada-orden` (18 commits sin equivalente en `main`; interruptor ES/EN, «Cómo se hizo» de Elixir, orden Elixir → Brandcut → Showrunner), `showrunner-page` (28 commits sin equivalente, 3 con equivalente) y `brandcut-publicar` (ya está dentro de `main`, sin valor propio). No se subieron: la orden solo autoriza las ramas nombradas.
+- **Copias de trabajo** de estas órdenes en `~/Documents/martinmake-landing.wt/` (`estado`, `auditoria`, `portada`, `prueba`, `fix`, `peso`, `maqueta`, `acc`, `mensaje`, `ramas`, `pub1`, `boton`, `gris`): todo lo que importa ya está en origin; se pueden borrar con `git worktree remove` cuando Martín quiera.
 - **Capturas y mediciones de la auditoría:** `/tmp/auditoria_sitio/` (carpeta temporal; se pierde al reiniciar). No están en ninguna rama.
 - **Fuera del repo (orden de Descargas del 20-12):** 59 duplicados ya en `~/.padworks/papelera/2026-12-20/descargas/`; siguen en `~/Downloads` 34 parches sin verificar y ~2,7 GB que esperan un disco de respaldo. Informe en `~/Documents/limpieza-descargas-20261220.md`.
