@@ -4,7 +4,7 @@ Solo lectura: no se movió, borró ni subió ninguna de las dos ramas. Comparada
 
 ## ¿El repo es público?
 
-**Sí.** `MARTINMRVS/martinmake-landing` responde a la API de GitHub sin credenciales (`private: false`, HTTP 200). Si alguna vez se subieran estas ramas, **cualquiera podría leerlas**: llevan textos «en revisión», rutas de material interno (`brandcut-material`) y el número de WhatsApp de Martín (commit `3e95d21`, en `showrunner-page`). Por eso no se subieron.
+**Sí.** `MARTINMRVS/martinmake-landing` responde a la API de GitHub sin credenciales (`private: false`, HTTP 200). Si se subieran estas ramas, **cualquiera podría leerlas**: llevan textos «en revisión» y rutas de material interno (`brandcut-material`). El número de WhatsApp que figura en sus commits (`3e95d21`) **ya está publicado en `main`** (`brandcut/texts.js:18`), así que no es un motivo nuevo; el motivo para no subirlas es que son versiones viejas que se prestarían a confusión.
 
 ## Resumen en una frase por rama
 
@@ -25,7 +25,7 @@ Diferencia de árbol contra `main`: 6 archivos modificados, 2 agregados, 5 que `
 
 Lo único que la rama tiene y `main` no: **`og-image.png`** (superado por `media/og-martinmake.jpg`, que usa hoy la portada) y **`showrunner/index.html`**, una redirección a `/brandcut/` para quien tenga el enlace viejo `/showrunner/`.
 
-**Qué sí podría rescatarse (opcional, 1 archivo):** la redirección `showrunner/index.html`, si `martinmake.com/showrunner/` estuvo alguna vez enlazado fuera. Hoy esa URL en el sitio publicado da 404.
+**Qué sí podría rescatarse (opcional, 1 archivo):** la redirección `showrunner/index.html`, si `martinmake.com/showrunner/` estuvo alguna vez enlazado fuera. En `origin/main` no existe la carpeta `showrunner/` (no se probó la URL en vivo).
 
 **Riesgo de dejarla donde está:** solo el respaldo. Está únicamente en este Mac.
 
@@ -48,7 +48,7 @@ Lo que **ya** está en `main` por otra vía y no hay que rescatar: el interrupto
 
 ## Qué recomiendo (sin hacerlo)
 
-1. **No subirlas tal cual** (repo público, número de WhatsApp en los commits de `showrunner-page`).
+1. **No subirlas tal cual** (repo público; son versiones viejas con textos sin revisar).
 2. Hacer un **respaldo fuera de este Mac** de las dos (por ejemplo, un `git bundle` en el disco externo cuando haya uno): hoy son la única copia.
 3. Si Martín elige el interruptor ES / EN para la portada, rescatar de `portada-orden` solo `home-texts.js` y el bloque «How it was made», en una rama nueva desde `main`.
 4. `showrunner-page` se puede dar por superada; guardar su respaldo y no tocarla más.
