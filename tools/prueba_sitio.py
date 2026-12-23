@@ -89,6 +89,7 @@ def main():
         pr.feed(txt)
         txt = re.sub(r'<!--.*?-->', '', txt, flags=re.S)
         txt = re.sub(r'<template\b.*?</template>', '', txt, flags=re.S)
+        txt = re.sub(r'<video\b[^>]*\bdata-pendiente\b.*?</video>', '', txt, flags=re.S)
         parseadas[p] = (pr, txt)
     rel = lambda p: os.path.relpath(p, root)
     for p, (pr, txt) in parseadas.items():
