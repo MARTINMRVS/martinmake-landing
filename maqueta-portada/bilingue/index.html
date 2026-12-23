@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front-page mockup, English / Spanish switch (proposal, not published) · Martin Make</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Front-page mockup with an ES / EN switch. Proposal, not published.">
+<link rel="stylesheet" href="../../martinmake-tokens.css">
+<style>
+  @font-face { font-family: 'Archivo'; font-weight: 500 900; font-display: swap; src: url(../../brandcut/fonts/archivo-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'Geist'; font-weight: 400 500; font-display: swap; src: url(../../brandcut/fonts/geist-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 400 600; font-display: swap; src: url(../../brandcut/fonts/jetbrainsmono-latin.woff2) format('woff2'); }
+  :root { --bg:#0e0a07; --bg-2:#15110d; --bg-3:#1c1612; --rule:#2a2018; --fg:#f1e7d8; --fg-2:#b9aa90; --mute:#8e7b65; --terra:#cf6e46; --terra-2:#e08a64; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { background: var(--bg); color: var(--fg); font-family: 'Geist', Arial, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .wrap { width: min(1320px, 100% - 40px); margin-inline: auto; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
+
+  /* Franja de aviso: esto es una propuesta, no el sitio */
+  .flag { background: var(--terra); color: #15110d; font-size: 11px; padding: 6px 12px; text-align: center; font-weight: 600; }
+
+  header.nav { border-bottom: 1px solid var(--rule); background: rgba(14,10,7,.92); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-family: 'Archivo', Arial, sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -.02em; color: var(--terra-2); }
+  .brand i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9px; background: #f6efe2; color: #2c5a4f; font-style: normal; font-size: 18px; letter-spacing: -.06em; }
+  .nav ul { display: flex; gap: 30px; list-style: none; font-size: 11px; color: var(--mute); }
+  .nav ul a:hover { color: var(--fg); }
+  .nav ul .contact { color: var(--fg); }
+
+  /* Primera pantalla */
+  .hero { padding: 40px 0 28px; }
+  .kicker { font-size: 12px; color: var(--mute); font-weight: 500; margin-bottom: 16px; }
+  .headline { font-family: 'Archivo', Arial, sans-serif; font-weight: 800; font-size: clamp(36px, 5vw, 72px); line-height: 1; letter-spacing: -.035em; max-width: 21ch; }
+  .headline .dot { color: var(--terra); }
+  .sub { margin-top: 16px; font-size: clamp(17px, 1.7vw, 22px); color: var(--fg-2); max-width: 44ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 10px; border: 1px solid var(--rule); font-weight: 500; font-size: 15px; }
+  .btn.primary { background: var(--terra); border-color: var(--terra); color: #15110d; }
+  .btn.ghost:hover { background: var(--bg-3); }
+
+  /* Tira de prueba: 4 tarjetas con lo que ya está publicado */
+  .proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
+  .lang { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 2px; }
+  .lang button { font: 500 11px/1 'JetBrains Mono', monospace; letter-spacing: .12em; background: none; border: 0; color: var(--fg-2); padding: 8px 12px; border-radius: 999px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--fg); color: #15110d; }
+  .lang button:focus-visible { outline: 2px solid var(--terra-2); outline-offset: 2px; }
+  .menu { display: none; font-size: 22px; line-height: 1; color: var(--fg); }
+  .card { display: block; background: var(--bg-2); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; transition: border-color .2s, transform .2s; }
+  .card:hover { border-color: var(--terra); transform: translateY(-2px); }
+  .card .ph { aspect-ratio: 16 / 10; overflow: hidden; background: #000; }
+  .card .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .card .tx { padding: 14px 16px 16px; }
+  .card b { display: block; font-family: 'Archivo', Arial, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -.01em; }
+  .card span { display: block; margin-top: 4px; color: var(--fg-2); font-size: 14px; line-height: 1.4; }
+  .card em { display: block; margin-top: 8px; font-style: normal; font-size: 10px; color: var(--mute); }
+
+  /* Orden propuesto del resto de la página (esquema, no contenido final) */
+  .order { padding: 72px 0 96px; border-top: 1px solid var(--rule); margin-top: 56px; }
+  .order h2 { font-family: 'Archivo', Arial, sans-serif; font-size: clamp(28px, 4vw, 44px); letter-spacing: -.03em; font-weight: 800; }
+  .order p.note { color: var(--fg-2); margin-top: 8px; max-width: 60ch; font-size: 15px; }
+  .order ol { list-style: none; margin-top: 28px; display: grid; gap: 10px; counter-reset: s; }
+  .order li { counter-increment: s; }
+  .order li a { display: grid; grid-template-columns: 44px 1fr auto; gap: 16px; align-items: baseline; padding: 14px 18px; border: 1px solid var(--rule); border-radius: 12px; background: var(--bg-2); }
+  .order li a:hover { border-color: var(--terra); }
+  .order li a::before { content: counter(s, decimal-leading-zero); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--terra-2); }
+  .order li b { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; font-size: 18px; }
+  .order li span { color: var(--fg-2); font-size: 14px; display: block; font-weight: 400; margin-top: 2px; }
+  .order li small { font-size: 10px; color: var(--mute); text-align: right; }
+  .order li.moved a { border-color: #6b3a24; }
+  footer.maq { border-top: 1px solid var(--rule); padding: 28px 0 40px; color: var(--mute); font-size: 12px; }
+
+  @media (max-width: 900px) {
+    .nav ul { display: none; }
+    .menu { display: block; }
+    .proof { gap: 12px; }
+    .card .tx { padding: 12px 12px 14px; }
+    .card b { font-size: 17px; } .card span { font-size: 13px; }
+  }
+  @media (max-width: 699px) {
+    .proof { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .wrap { width: calc(100% - 36px); }
+    .flag { font-size: 9.5px; padding: 5px 10px; letter-spacing: .08em; }
+    .nav .wrap { height: 54px; }
+    .brand { font-size: 19px; } .brand i { width: 32px; height: 32px; font-size: 15px; }
+    .hero { padding: 22px 0 8px; }
+    .kicker { margin-bottom: 10px; }
+    .headline { font-size: 34px; }
+    .sub { margin-top: 10px; font-size: 16px; }
+    .actions { margin-top: 16px; gap: 10px; }
+    .btn { padding: 11px 18px; font-size: 14px; }
+    /* tarjetas en lista: miniatura a la izquierda, nombre y frase a la derecha; las 4 completas */
+    .proof { grid-template-columns: 1fr; gap: 8px; margin-top: 18px; }
+    .card { display: grid; grid-template-columns: 84px 1fr; align-items: center; border-radius: 12px; }
+    .card .ph { aspect-ratio: auto; height: 84px; }
+    .card .tx { padding: 9px 12px; align-self: center; }
+    .card b { font-size: 16px; } .card span { font-size: 13px; margin-top: 2px; } .card em { display: none; }
+    .order li a { grid-template-columns: 32px 1fr; } .order li small { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="flag mono"><span data-t="t2">Mockup of a proposal · not the published site · nobody links to it</span></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Martin Make"><i>MM</i>Make.</a>
+    <ul class="mono">
+      <li><a href="#work"><span data-t="t3">Work</span></a></li>
+      <li><a href="../../brandcut/">Brandcut</a></li>
+      <li><a href="../../#services"><span data-t="t4">Services</span></a></li>
+      <li><a href="../../#about"><span data-t="t5">About</span></a></li>
+      <li><a class="contact" href="../../#contact"><span data-t="t6">Contact →</span></a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" lang="es" data-lang="es" aria-pressed="false">ES</button><button type="button" lang="en" data-lang="en" aria-pressed="true">EN</button></div><span class="menu" aria-hidden="true">☰</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker mono">Martin Make</p>
+      <h1 class="headline"><span data-t="t7">AI tools, apps and films by Martín Campos</span><span class="dot">.</span></h1>
+      <p class="sub"><span data-t="t8">Studio in Santiago, Chile. Designed and built end to end.</span></p>
+      <div class="actions">
+        <a class="btn primary" href="../../#contact"><span data-t="t9">Contact </span><span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#work"><span data-t="t10">See the work </span><span aria-hidden="true">↓</span></a>
+      </div>
+
+      <div class="proof" id="work">
+        <a class="card" href="../../#elixir">
+          <div class="ph"><img src="../../media/elixir-poster.jpg" alt="Close-up of a face in a battered metal helmet, from the film Elixir Creator" data-alt="a11" width="1280" height="720"></div>
+          <div class="tx"><b>Elixir Creator</b><span><span data-t="t12">A sci-fi saga made with AI.</span></span><em class="mono"><span data-t="t13">Film · 4:45</span></em></div>
+        </a>
+        <a class="card" href="../../#wattai">
+          <div class="ph"><img src="../../media/wattai.webp" alt="A hand pointing a phone camera at a refrigerator in a dark kitchen" data-alt="a14" width="2400" height="1350"></div>
+          <div class="tx"><b>Wattai</b><span><span data-t="t15">On the App Store and Google Play.</span></span><em class="mono"><span data-t="t16">Consumer app · live</span></em></div>
+        </a>
+        <a class="card" href="../../#padworks">
+          <div class="ph"><img src="../../media/growl-3d.webp" alt="The GROWL audio plugin shown as hardware, exploded into its layers" data-alt="a17" width="2400" height="1350"></div>
+          <div class="tx"><b>Pad Works</b><span>VST3 · AU · macOS</span><em class="mono"><span data-t="t18">Audio software · end to end</span></em></div>
+        </a>
+        <a class="card" href="../../brandcut/">
+          <div class="ph"><img src="../../brandcut/media/promo/hero_brandcut_poster.jpg" alt="Frame from the Brandcut video: an old computer monitor with smoke rising from it" data-alt="a19" width="720" height="1280" style="object-position:50% 38%"></div>
+          <div class="tx"><b>Brandcut</b><span><span data-t="t20">In minutes, you get a reel with your brand.</span></span><em class="mono"><span data-t="t21">Reels for your brand</span></em></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="order">
+    <div class="wrap">
+      <h2><span data-t="t22">Proposed order of the rest</span></h2>
+      <p class="note"><span data-t="t23">Outline of the proposal (section 4 of </span><code>docs/arki/PROPUESTA_PORTADA.md</code><span data-t="t24">): each row links to the section that exists today on the front page. Rows with a terracotta border are the ones that change place.</span></p>
+      <ol>
+        <li><a href="../../#elixir"><div><b>Elixir Creator</b><span><span data-t="t25">In a world that gave its mind to the machines, one man carries the only intelligence that never connected.</span></span></div><small class="mono"><span data-t="t26">same</span></small></a></li>
+        <li><a href="../../brandcut/"><div><b>Brandcut</b><span><span data-t="t27">Paste your website or your logo. In minutes, you get a reel with your brand.</span></span></div><small class="mono"><span data-t="t28">same</span></small></a></li>
+        <li class="moved"><a href="../../#padworks"><div><b>Pad Works</b><span><span data-t="t29">A plugin company, built from the idea to the checkout.</span></span></div><small class="mono"><span data-t="t30">up, from 4 to 3</span></small></a></li>
+        <li class="moved"><a href="../../#wattai"><div><b>Wattai</b><span><span data-t="t31">Point your phone at any appliance. Know what it really costs.</span></span></div><small class="mono"><span data-t="t32">up, from 6 to 4</span></small></a></li>
+        <li><a href="../../#showrunner"><div><b>Showrunner Editor</b><span><span data-t="t33">The editor behind Elixir and Brandcut. Built to learn how cinema gets made with AI.</span></span></div><small class="mono"><span data-t="t34">same</span></small></a></li>
+        <li><a href="../../#lithic"><div><b>Lithic</b><span><span data-t="t35">Stone, metal and ceramics, classified and documented with AI.</span></span></div><small class="mono"><span data-t="t36">same</span></small></a></li>
+        <li><a href="../../#eventclick"><div><b>EventClick</b><span><span data-t="t37">An events marketplace for Chile. Concept, product and the move to a new web platform.</span></span></div><small class="mono"><span data-t="t38">same</span></small></a></li>
+        <li><a href="../../#photos"><div><b>Live photo station</b><span><span data-t="t39">From the shutter to a printed magazine cover, in seconds, at the event.</span></span></div><small class="mono"><span data-t="t40">same</span></small></a></li>
+        <li class="moved"><a href="../../#work"><div><b><span data-t="t41">How I work</span></b><span><span data-t="t42">One person, a studio's output. Every product runs through the same system.</span></span></div><small class="mono"><span data-t="t43">down, from 3 to 9</span></small></a></li>
+        <li><a href="../../#services"><div><b><span data-t="t44">Services</span></b><span><span data-t="t45">Have an idea? We make it real. (Translated: on the site today this section is in Spanish.)</span></span></div><small class="mono"><span data-t="t46">same</span></small></a></li>
+        <li><a href="../../#about"><div><b><span data-t="t47">About</span></b><span><span data-t="t48">Solo indie developer from Santiago, Chile. (Translated: on the site today this section is in Spanish.)</span></span></div><small class="mono"><span data-t="t49">same</span></small></a></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer class="maq"><div class="wrap"><span data-t="t50">Mockup · branch </span><code>feat/maqueta-portada</code><span data-t="t51"> · English version · uses only texts, images and links already on the site (two lines translated, marked in the outline).</span></div></footer>
+
+<script>
+(function () {
+  var T = {"t1": {"en": "Front-page mockup, all in English (proposal, not published) · Martin Make", "es": "Maqueta de portada, todo en español (propuesta, no publicada) · Martin Make"}, "t2": {"en": "Mockup of a proposal · not the published site · nobody links to it", "es": "Maqueta de una propuesta · no es el sitio publicado · nadie la enlaza"}, "t3": {"en": "Work", "es": "Trabajo"}, "t4": {"en": "Services", "es": "Servicios"}, "t5": {"en": "About", "es": "Sobre mí"}, "t6": {"en": "Contact →", "es": "Contacto →"}, "t7": {"en": "AI tools, apps and films by Martín Campos", "es": "Herramientas de IA, apps y películas de Martín Campos"}, "t8": {"en": "Studio in Santiago, Chile. Designed and built end to end.", "es": "Estudio en Santiago de Chile. Diseñado y construido de punta a punta."}, "t9": {"en": "Contact ", "es": "Contacto "}, "t10": {"en": "See the work ", "es": "Ver el trabajo "}, "a11": {"en": "Close-up of a face in a battered metal helmet, from the film Elixir Creator", "es": "Primer plano de un rostro con un casco metálico gastado, de la película Elixir Creator"}, "t12": {"en": "A sci-fi saga made with AI.", "es": "Una saga de ciencia ficción hecha con IA."}, "t13": {"en": "Film · 4:45", "es": "Película · 4:45"}, "a14": {"en": "A hand pointing a phone camera at a refrigerator in a dark kitchen", "es": "Una mano apuntando la cámara de un teléfono a un refrigerador en una cocina oscura"}, "t15": {"en": "On the App Store and Google Play.", "es": "En App Store y Google Play."}, "t16": {"en": "Consumer app · live", "es": "App de consumo · en vivo"}, "a17": {"en": "The GROWL audio plugin shown as hardware, exploded into its layers", "es": "El plugin de audio GROWL mostrado como equipo físico, desarmado en sus capas"}, "t18": {"en": "Audio software · end to end", "es": "Software de audio · de punta a punta"}, "a19": {"en": "Frame from the Brandcut video: an old computer monitor with smoke rising from it", "es": "Cuadro del video de Brandcut: un monitor de computador antiguo con humo saliendo"}, "t20": {"en": "In minutes, you get a reel with your brand.", "es": "En minutos, tienes un reel con tu marca."}, "t21": {"en": "Reels for your brand", "es": "Reels para tu marca"}, "t22": {"en": "Proposed order of the rest", "es": "Orden propuesto del resto"}, "t23": {"en": "Outline of the proposal (section 4 of ", "es": "Esquema de la propuesta (sección 4 de "}, "t24": {"en": "): each row links to the section that exists today on the front page. Rows with a terracotta border are the ones that change place.", "es": "): cada fila lleva a la sección que ya existe hoy en la portada. Las filas con borde terracota son las que cambian de lugar."}, "t25": {"en": "In a world that gave its mind to the machines, one man carries the only intelligence that never connected.", "es": "En un mundo que le entregó su mente a las máquinas, un hombre lleva la única inteligencia que nunca se conectó."}, "t26": {"en": "same", "es": "igual"}, "t27": {"en": "Paste your website or your logo. In minutes, you get a reel with your brand.", "es": "Pega tu página web o tu logo. En minutos, tienes un reel con tu marca."}, "t28": {"en": "same", "es": "igual"}, "t29": {"en": "A plugin company, built from the idea to the checkout.", "es": "Una empresa de plugins, construida desde la idea hasta el pago."}, "t30": {"en": "up, from 4 to 3", "es": "sube del 4 al 3"}, "t31": {"en": "Point your phone at any appliance. Know what it really costs.", "es": "Apunta tu teléfono a cualquier electrodoméstico. Sabe cuánto cuesta de verdad."}, "t32": {"en": "up, from 6 to 4", "es": "sube del 6 al 4"}, "t33": {"en": "The editor behind Elixir and Brandcut. Built to learn how cinema gets made with AI.", "es": "El editor detrás de Elixir y Brandcut. Hecho para aprender cómo se hace cine con IA."}, "t34": {"en": "same", "es": "igual"}, "t35": {"en": "Stone, metal and ceramics, classified and documented with AI.", "es": "Piedra, metal y cerámica, clasificadas y documentadas con IA."}, "t36": {"en": "same", "es": "igual"}, "t37": {"en": "An events marketplace for Chile. Concept, product and the move to a new web platform.", "es": "Un marketplace de eventos para Chile. Concepto, producto y el paso a una nueva plataforma web."}, "t38": {"en": "same", "es": "igual"}, "t39": {"en": "From the shutter to a printed magazine cover, in seconds, at the event.", "es": "Del obturador a una portada de revista impresa, en segundos, en el evento."}, "t40": {"en": "same", "es": "igual"}, "t41": {"en": "How I work", "es": "Cómo trabajo"}, "t42": {"en": "One person, a studio's output. Every product runs through the same system.", "es": "Una persona, la producción de un estudio. Todos los productos pasan por el mismo sistema."}, "t43": {"en": "down, from 3 to 9", "es": "baja del 3 al 9"}, "t44": {"en": "Services", "es": "Servicios"}, "t45": {"en": "Have an idea? We make it real. (Translated: on the site today this section is in Spanish.)", "es": "¿Tienes una idea? La hacemos realidad. (Texto que ya está en español en el sitio.)"}, "t46": {"en": "same", "es": "igual"}, "t47": {"en": "About", "es": "Sobre mí"}, "t48": {"en": "Solo indie developer from Santiago, Chile. (Translated: on the site today this section is in Spanish.)", "es": "Solo indie developer desde Santiago, Chile. Diseño, construyo y publico apps que resuelven problemas reales. (Texto que ya está en español en el sitio.)"}, "t49": {"en": "same", "es": "igual"}, "t50": {"en": "Mockup · branch ", "es": "Maqueta · rama "}, "t51": {"en": " · ES / EN switch · uses only texts, images and links already on the site (two lines translated, marked in the outline). The Spanish is a translation by Claude, for Martín to review.", "es": " · cambio ES / EN · usa solo textos, imágenes y enlaces que ya están en el sitio (dos líneas traducidas, marcadas en el esquema). El español es traducción de Claude, por revisar por Martín."}};
+  var TITLE = {"en": "Front-page mockup, English / Spanish switch (proposal, not published) · Martin Make", "es": "Maqueta de portada, con cambio de idioma (propuesta, no publicada) · Martin Make"};
+  var KEY = 'mm-lang';
+  function pick() {
+    var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === 'es' || saved === 'en') return saved;
+    var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+    return nav.indexOf('es') === 0 ? 'es' : 'en';
+  }
+  function apply(l) {
+    document.documentElement.lang = l;
+    document.title = TITLE[l];
+    document.querySelectorAll('[data-t]').forEach(function (el) { var v = T[el.getAttribute('data-t')]; if (v) el.textContent = v[l]; });
+    document.querySelectorAll('[data-alt]').forEach(function (el) { var v = T[el.getAttribute('data-alt')]; if (v) el.setAttribute('alt', v[l]); });
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false'); });
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { var l = b.getAttribute('data-lang'); try { localStorage.setItem(KEY, l); } catch (e) {} apply(l); });
+  });
+  var first = pick(); if (first !== 'en') apply(first);
+})();
+</script>
+</body>
+</html>

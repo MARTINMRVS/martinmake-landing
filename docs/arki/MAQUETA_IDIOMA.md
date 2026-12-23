@@ -36,3 +36,20 @@ Por qué, solo con lo que ya está en el sitio:
 4. Una portada **solo en español** obligaría a traducir 9 secciones, el `<title>` y `llms.txt`, y dejaría fuera lo que hoy está en inglés.
 
 Lo que esta recomendación **no** sabe: a qué público quiere llegar Martín primero (no hay un dato del sitio que lo diga) ni si prefiere una URL por idioma (`/es/`). Esas dos son su decisión.
+
+---
+
+## Actualización · orden 70-4 · una sola portada con botón ES / EN (23-12-2026)
+
+Nueva página **`maqueta-portada/bilingue/index.html`**: junta en un solo archivo las versiones en inglés y en español (`en/` y `es/` se dejan como estaban; se pueden borrar cuando Martín diga que sí). Sigue **sin enlaces** desde el sitio (verificado: ningún archivo nombra `bilingue`), **`noindex, nofollow`**, fuera de `sitemap.xml`.
+
+- **Base en inglés:** el HTML estático está en inglés (`lang="en"`, `<title>`, textos y `alt`), así que sin JavaScript y para los buscadores se ve inglés.
+- **Botón ES / EN** junto al menú, con `aria-pressed` y foco visible. Cambia textos, `alt`, `<title>` y `<html lang>`. Mecanismo igual al de `/brandcut/`: elección recordada en `localStorage` (`mm-lang`); en la primera visita, el idioma del navegador (`es…` → español; cualquier otro → inglés). **Ojo:** un Chrome de Martín en español abre la maqueta en español.
+- **Un solo título principal:** el titular «AI tools, apps and films by Martín Campos.» es el único `<h1>` (medido: 1 en inglés y 1 en español); «Martin Make» pasó a ser un párrafo.
+- **Menos movimiento:** `scroll-behavior: smooth` solo dentro de `@media (prefers-reduced-motion: no-preference)`. Medido con la preferencia emulada: `reduce` → `auto`; sin preferencia → `smooth`. Esta página no tiene otras animaciones.
+- Gris de las etiquetas pequeñas: `#8e7b65` (4,5 : 1) en vez de `#6b5d4c`, para no estrenar una página con el contraste bajo (ver `feat/gris-legible`).
+- Los 51 textos y `alt` salen de las dos páginas anteriores sin cambiarlos; el español sigue siendo traducción de Claude, por revisar.
+
+Capturas en `docs/arki/maqueta-capturas/maqueta_bilingue_{en,es}_{390,768,1440}_{primera-pantalla,completa}.jpg`. A 390 px las 4 tarjetas siguen completas en ambos idiomas (lista de 4 filas); a 1440 el titular en español pasa a 3 líneas y las tarjetas siguen a la vista.
+
+`tools/prueba_sitio.py` (de `chore/prueba-sitio`, corrido contra esta rama) → `OK`, salida 0, con 8 páginas.
