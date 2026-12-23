@@ -36,7 +36,7 @@ const TEXTS = {
     hero_name: NAME, // plain name above the title; the logo goes here later
     hero_title: 'Your brand, in a reel.',
     hero_lede: 'Paste your website or your logo. In minutes, you get a reel with your brand.',
-    hero_button: 'Request your invitation',
+    hero_button: 'Request your free reel',
     hero_video_label: `${NAME} promo «Se cayó el sistema» (“The system crashed”). Plays muted, on a loop.`,
     hero_caption: '«Se cayó el sistema» · our own promo, made with the system',
 
@@ -239,7 +239,7 @@ const TEXTS = {
     price_basic_name: `${NAME} Basic`, price_basic_amount: 'CLP 19,990', price_basic_per: 'per month',
     price_basic_what: 'The app, to make it yourself.',
     price_basic_wa: `Hola, quiero saber de ${NAME} Básico`,
-    try_button: 'Request your invitation',
+    try_button: 'Request your free reel',
     try_note: `Opens an email to ${CONTACT}.`,
     try_button_wa: 'Talk to us on WhatsApp',
     wa_message: `Hola, quiero probar ${NAME}`, // prefilled message, as Martin wrote it
@@ -276,7 +276,7 @@ const TEXTS = {
     hero_name: NAME,
     hero_title: 'Tu marca, en un reel.',
     hero_lede: 'Pega tu página web o tu logo. En minutos, tienes un reel con tu marca.',
-    hero_button: 'Pide tu invitación',
+    hero_button: 'Pide tu reel gratis',
     hero_video_label: `Promo de ${NAME} «Se cayó el sistema». Se reproduce sin sonido, en bucle.`,
     hero_caption: '«Se cayó el sistema» · nuestro propio promo, hecho con el sistema',
 
@@ -479,7 +479,7 @@ const TEXTS = {
     price_basic_name: `${NAME} Básico`, price_basic_amount: 'CLP 19.990', price_basic_per: 'al mes',
     price_basic_what: 'La app para hacerlo tú.',
     price_basic_wa: `Hola, quiero saber de ${NAME} Básico`,
-    try_button: 'Pide tu invitación',
+    try_button: 'Pide tu reel gratis',
     try_note: `Abre un correo a ${CONTACT}.`,
     try_button_wa: 'Escríbenos por WhatsApp',
     wa_message: `Hola, quiero probar ${NAME}`,
