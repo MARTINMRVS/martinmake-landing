@@ -172,3 +172,24 @@ Estado: **79-1 HECHA · 79-2 HECHA · 79-3 EN ESPERA** (23-12-2026, 19:00).
 - **79-1 HECHA** · `feat/contraste-2` (`ef54c5c`), desde `origin/claude/project-thread-oc468m` (`ac283f0`). Cuatro commits, uno por cambio: «How I work» `#8a7a66` → `#7a6b5a` (3,63 → 4,50 : 1); «AI for archaeology» mismo tono (3,63 → 4,50); «04» de Lithic `#cf6e46` → `#a65838` (3,07 → 4,51); «02» de Showrunner `#e3262b` → `#e42b2f` (4,40 → 4,50). Medido igual a 1440 y 390. Las reglas son por tipo de sección, así que cubren también las demás etiquetas sobre papel. Capturas antes y después a 390 y 1440 y `tools/prueba_sitio.py` salida 0. Informe: `docs/reportes/CONTRASTE_2_20261223.md`. Duda abierta: el fondo de Showrunner se aclara hacia la esquina superior derecha; el «02» está a la izquierda y se midió contra el fondo base.
 - **79-2 HECHA** · `~/Documents/maqueta-elixir-dos-partes/` (sin git, nada subido). Los dos archivos de `entrega-73/video` **no son las partes** (son tomas de trabajo de 21 s y 2,9 s), así que van rectángulos `[DATO: video parte 1]` y `[DATO: video parte 2]` con 2:50 y 1:59. A 390 × 844 las dos portadas entran completas (415–566 y 650–801 px), parte 1 primero; a 1440 van lado a lado. 2:50 + 1:59 = 4:49 y la página dice 4:45: no se puso total. Capturas a 390 y 1440 en `capturas/`.
 - **79-3 EN ESPERA** · depende de que la 70-6 cierre. Vigilante de la 70-6 corriendo (ventana 05:00–08:00 del 24-12) y un segundo vigilante para la retoma del 24-12 de 18:00 a 20:00 (mismas condiciones; exige además la línea «TURNO SHOWRUNNER: LIBRE»). Si la 70-6 queda SALTADA en ambas ventanas, la 79-3 queda SALTADA con ese motivo. Hasta ahora el vigilante no ha cumplido las condiciones (el 23-12 a las 18:46 había 15 procesos ajenos y carga 292; la memoria libre ronda 12–14 GiB frente a los 15 pedidos).
+
+---
+
+# ORDEN 87 · LANDING · 23-12 — **ANOTADA, CONFIRMADA POR MARTÍN, EN CURSO**
+
+Llegó por mensaje de la sesión de TORRE; **Martín la confirmó en esta ventana** (23-12, ~19:45), incluida la 87-5 en su turno de la fila. Se suma a la 70 y a la 79. Martín mezcló el PR 3: `origin/main` = `9a2d2e9` (ya no `6fc1de80`).
+
+**Reglas:** nada de merge ni push a `main`. Sin publicar, borrar, reemplazar originales ni gastar. Repo público: no subir `portada-orden`, `showrunner-page`, videos del teaser ni datos de clientes. No inventar datos. No modificar `claude/project-thread-zvngre`. Si un permiso frena, SALTADA con el motivo. Subida sin forzar solo de las ramas nombradas y `estado`.
+
+- **87-1 (liviana)** Revisar en vivo martinmake.com, `/brandcut/`, `/elixir/`, `/hire/` contra `origin/main`: versión nueva, enlaces, consola, videos que parten, botón de reel gratis, mensajes de WhatsApp y correo (sin enviar), 390 y 1440. Rama `docs/publicado-1223`. Cierre: tabla página por prueba, cada falla con captura, peso total por página. No arreglar nada.
+- **87-2 (liviana)** `ensayo/web-junta`, desde `origin/main`: unir `claude/project-thread-zvngre` (portada bilingüe), `feat/contraste-2`, `claude/project-thread-nyajpg` (SEO) y `claude/project-thread-vul87o` (huecos de moda ocultos). La portada bilingüe manda en los choques; rojo de la estación `#c4302b`. Cierre: lista de choques, `prueba_sitio.py` salida 0, un solo título principal, textos ES y EN completos, capturas a 390 y 1440 en ambos idiomas.
+- **87-3 (liviana)** Vista previa al compartir (título, descripción, imagen por página en ES y EN; imagen existe, < 1 MB, se lee recortada). Rama `docs/vista-previa`. Cierre: tabla por página y simulación WhatsApp / LinkedIn; propuestas aparte, sin aplicar.
+- **87-4 (liviana)** Ensayo del respaldo: recuperar `portada-orden` y `showrunner-page` desde los bundles de `/Volumes/Nuevo vol/RESPALDO-MAC-20261223/` en carpeta temporal; último commit y número de commits iguales a los del Mac. Sin subir nada.
+- **87-5 PASO 3 DE LA FILA (pesada)** La 70-6 como está escrita y, al terminar, la 79-3. Límite 10:00. Hora de respaldo: 24-12 a las 03:00 (Santiago), con dos revisiones separadas por 20 minutos y ningún proceso ajeno; si el paso anterior trabaja, se espera.
+- **87-6 (liviana, si la 73-3 de Showrunner cerró)** Los dos videos exportados del teaser en `~/Documents/maqueta-elixir-dos-partes/`, solo en el Mac, con portada de cada uno; deben partir y sonar a 390 y 1440. No subirlos.
+
+**Fila pesada:** solo valen las líneas «NOCHE 23-12 · PASO N: CERRADO»; las «TURNO …: LIBRE» de antes son viejas. Condiciones: carga < 8; ≥ 15 GiB libres en disco interno (`df -g /System/Volumes/Data`); Live cerrado; puerto 3000 libre; ningún ninja, clang, ffmpeg, pluginval o vitest ajeno (por nombre de programa). Al terminar, escribir y subir «NOCHE 23-12 · PASO 3: CERRADO» con la hora.
+
+**Cierre:** 87-1 a 87-6 HECHAS con evidencia o SALTADAS con motivo; `origin/main` en `9a2d2e9`; `docs/ESTADO.md` al día, sin las ramas ya publicadas, con PARA MARTÍN en 3 líneas, subido.
+
+Estado: 87-1 a 87-6 pendientes.
