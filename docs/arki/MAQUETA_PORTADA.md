@@ -20,9 +20,9 @@ Todo texto sale del sitio publicado (`<title>`, `llms.txt`, textos de cada secci
 |---|---|---|---|---|
 | 1440 × 900 | no (1440 = 1440) | 0 | 0 | **las 4 completas** (de 469 a 775 px) |
 | 768 × 1024 | no (768 = 768) | 0 | 0 | **las 4 completas** (de 394 a 633 px) |
-| 390 × 844 | no (390 = 390) | 0 | 0 | la 1.ª fila completa (hasta 657 px); la 2.ª fila, parcial (667–881 px) |
+| 390 × 844 | no (390 = 390) | 0 | 0 | **las 4 completas** (de 383 a 751 px; en teléfono pasan a una lista de 4 filas con miniatura) |
 
-A 390 px la segunda fila de tarjetas queda justo en el borde de la pantalla: la frase y el titular se leen sin scroll, la segunda fila se ve a medias. Si Martín quiere las 4 completas en teléfono, hay que achicar el titular o las imágenes de las tarjetas.
+**Cambio del 23-12 (orden 62-1):** a 390 px la tira ya no es una cuadrícula de 2 × 2 (la segunda fila quedaba cortada en el borde de la pantalla) sino una lista de 4 filas: miniatura de 84 px a la izquierda, nombre y frase a la derecha. Se ve entera sin scroll, con 93 px de margen sobre el borde inferior de una pantalla de 844 px. A 768 y 1440 px no cambia nada.
 
 ## Capturas
 
