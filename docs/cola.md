@@ -79,3 +79,25 @@ Copia de las 4 tareas completas, tal como llegaron (el `/goal` llegó después; 
 - Ramas con local = origin (comprobado con `git rev-parse` contra `origin/...`): `fix/auditoria-sitio` `b1be9e2`, `docs/peso-videos` `bbb6f3b`, `feat/maqueta-portada` `77bda06`, `estado` (ver ESTADO).
 - `origin/main` sigue en `6fc1de80`; sin merge ni push a `main`.
 - `docs/ESTADO.md` con PARA MARTÍN en 3 líneas.
+
+---
+
+# ORDEN 62 · LANDING · cola de noche — **ANOTADA, EN ESPERA DEL /goal (no empezada)**
+
+Copia de la orden, tal como llegó:
+
+Anota estas 5 tareas en docs/cola.md de la rama estado y responde «anotada». No empieces hasta el /goal.
+
+**Reglas:** sin merge ni push a main, sin publicar, sin borrar y sin reemplazar originales. No subas las ramas locales portada-orden ni showrunner-page. Si un permiso te frena, salta la tarea y anota el motivo.
+
+- **62-1** Maqueta a 390 px: que las 4 tarjetas se entiendan sin quedar cortadas a medias. En feat/maqueta-portada. Cierre: capturas a 390, 768 y 1440.
+- **62-2** Idioma: una versión de la maqueta toda en inglés y otra toda en español, noindex y sin enlaces. Cierre: capturas de ambas y una recomendación.
+- **62-3** Mensaje de Brandcut: propone un solo texto para el botón que hoy choca entre «free» e «invitación», con lo que promete hoy cada página. Cierre: archivo y línea de cada aparición. Sin aplicarlo.
+- **62-4** Accesibilidad: contraste, foco con teclado, textos alternativos y movimiento reducido en todas las páginas. Corrige en fix/accesibilidad solo lo que no cambie el diseño; lo demás va en lista. Cierre: tools/prueba_sitio.py con salida 0.
+- **62-5** Ramas locales: compara portada-orden y showrunner-page con main y resume qué traen que no esté publicado. Solo lectura. Cierre: resumen de una página, que diga también si el repo es público.
+
+Al final actualiza docs/ESTADO.md con PARA MARTÍN en 3 líneas.
+
+Estado de cada tarea: 62-1 pendiente · 62-2 pendiente · 62-3 pendiente · 62-4 pendiente · 62-5 pendiente.
+
+Nota: la «ORDEN 61 · PAD WORKS» que llegó antes **no se anotó**: la interrumpió Martín y es del repo de Pad Works, no de este.
