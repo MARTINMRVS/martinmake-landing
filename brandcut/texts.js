@@ -242,7 +242,7 @@ const TEXTS = {
     try_button: 'Request your free reel',
     try_note: `Opens an email to ${CONTACT}.`,
     try_button_wa: 'Talk to us on WhatsApp',
-    wa_message: `Hola, quiero probar ${NAME}`, // prefilled message, as Martin wrote it
+    wa_message: `Hi, I would like my free ${NAME} reel`,
     try_alt_mail: `Or write to ${CONTACT}`,
     mail_subject: `${NAME} invitation`,
     mail_body: [
@@ -482,7 +482,7 @@ const TEXTS = {
     try_button: 'Pide tu reel gratis',
     try_note: `Abre un correo a ${CONTACT}.`,
     try_button_wa: 'Escríbenos por WhatsApp',
-    wa_message: `Hola, quiero probar ${NAME}`,
+    wa_message: `Hola, quiero mi reel gratis de ${NAME}`,
     try_alt_mail: `O escribe a ${CONTACT}`,
     mail_subject: `Invitación a ${NAME}`,
     mail_body: [
