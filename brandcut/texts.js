@@ -215,10 +215,10 @@ const TEXTS = {
     sound_off: 'Mute',
 
     // 4 · invitation
-    try_title: `${NAME} works by invitation.`,
-    try_lede: 'Tell us about your brand and we will write back with your invitation.',
-    inv1_title: 'By invitation',
-    inv1_text: 'It is not an open app. Each brand gets its own invitation, by email.',
+    try_title: 'Request your free reel.',
+    try_lede: 'Tell us about your brand and we will write back.',
+    inv1_title: 'One per brand',
+    inv1_text: 'It is not an open app. You request your reel by WhatsApp or email.',
     inv2_title: 'While it is on',
     inv2_text: 'It runs only while Martin has it on.',
     inv3_title: 'Your brand',
@@ -455,10 +455,10 @@ const TEXTS = {
     sound_off: 'Silenciar',
 
     // 4 · invitation
-    try_title: `${NAME} funciona por invitación.`,
-    try_lede: 'Cuéntanos de tu marca y te respondemos con tu invitación.',
-    inv1_title: 'Por invitación',
-    inv1_text: 'No es una app abierta. Cada marca recibe su propia invitación, por correo.',
+    try_title: 'Pide tu reel gratis.',
+    try_lede: 'Cuéntanos de tu marca y te respondemos.',
+    inv1_title: 'Uno por marca',
+    inv1_text: 'No es una app abierta. Pides tu reel por WhatsApp o por correo.',
     inv2_title: 'Mientras está encendido',
     inv2_text: 'Funciona solo mientras Martín lo tiene encendido.',
     inv3_title: 'Tu marca',
