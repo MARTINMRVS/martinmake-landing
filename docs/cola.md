@@ -49,9 +49,9 @@ Sobre el sitio real (`origin/main`, `6fc1de80`) la prueba da `exit=0`. Nota: ign
 
 ---
 
-# ORDEN 59 · TORRE · 23-12 · MARTINMAKE-LANDING · Arreglos y portada para que Martín elija — **EN ESPERA DEL /goal (no empezada)**
+# ORDEN 59 · TORRE · 23-12 · MARTINMAKE-LANDING · Arreglos y portada para que Martín elija — **HECHA**
 
-Copia de las 4 tareas completas, tal como llegaron:
+Copia de las 4 tareas completas, tal como llegaron (el `/goal` llegó después; ya se hicieron):
 
 **REGLAS:** las mismas de la orden 54, salvo que aquí puedes cambiar páginas dentro de estas ramas. main publica la web: nada de merge ni push a main. No inventes datos. Pegar esto autoriza subir, sin forzar, solo las ramas nombradas aquí y estado.
 
@@ -61,3 +61,21 @@ Copia de las 4 tareas completas, tal como llegaron:
 4. Capturas antes y después de la 1 en docs/reportes/AUDITORIA_SITIO_20261223.md, dentro de fix/auditoria-sitio, y corre chore/prueba-sitio sobre esa rama.
 
 **Aceptación:** prueba del sitio verde; ramas con local = origin; origin/main sigue en 6fc1de80; ESTADO.md con PARA MARTÍN en 3 líneas.
+
+## Resultado de la orden 59
+
+1. **HECHA.** Rama `fix/auditoria-sitio` (`b1be9e2`), desde `origin/main`. De lo que salió en la auditoría, dentro de «enlaces, textos alternativos, títulos y tamaño de imágenes»:
+   - Enlaces: 0 rotos → nada que arreglar. Títulos: 0 repetidos ni ausentes → nada que arreglar.
+   - Textos alternativos: **5 fotos** de «Live photo station» ya tienen `alt` descriptivo (el logo decorativo queda con `alt=""`).
+   - Tamaño de imágenes: 10 copias livianas (640/800/600 px) de imágenes que se mostraban a 253 px o menos; originales intactos; SSIM 0,978–0,990. Imágenes descargadas: portada 1.694 → 1.252 KB (−442 KB), `/brandcut/` 2.529 → 2.079 KB (−450 KB).
+   - **SALTADA** (cambia diseño o mensaje, o espera a Martín): «free» vs «invitación», `<h1>` y primera pantalla, idioma de la portada, película de 81 MB, videos pesados, fuentes, adhesivos. Motivos en el informe.
+2. **HECHA.** Rama `feat/maqueta-portada` (`77bda06`), desde `docs/propuesta-portada`. Página `maqueta-portada/index.html` (noindex, sin enlaces desde el sitio, fuera del sitemap; verificado que ninguna otra página la nombra). Capturas a 1440, 768 y 390 (primera pantalla y página completa) en `docs/arki/maqueta-capturas/`; nota en `docs/arki/MAQUETA_PORTADA.md`. A 1440 y 768 las 4 tarjetas se ven sin scroll; a 390, la segunda fila queda a medias.
+3. **HECHA.** Rama `docs/peso-videos` (`bbb6f3b`). Una sola muestra comprimida: `tres_actitudes_martinmake_web.mp4`, 7,89 MB → 1,34 MB (−83 %), VMAF 90,0, mismas medidas y duración, con faststart; comparación de cuadros en `docs/peso-videos/comparacion_cuadros.jpg`. Propuesta para 7 videos más (estimada, no medida): de 49,3 MB a ~20,3 MB. No se reemplazó ningún video.
+4. **HECHA.** Capturas antes y después de la 1 dentro de `docs/reportes/AUDITORIA_SITIO_20261223.md` en `fix/auditoria-sitio` (4 parejas: portada a 1440 y 390, elenco de `/brandcut/` a 1440 y 390; SSIM entre antes y después 0,97–0,998). `tools/prueba_sitio.py` (`chore/prueba-sitio`, `56baede`) corrido sobre esa rama: `OK`, salida 0.
+
+## Aceptación de la orden 59
+
+- Prueba del sitio verde (`tools/prueba_sitio.py`, salida 0) en `fix/auditoria-sitio`, `docs/peso-videos`, `feat/maqueta-portada`, `docs/auditoria-sitio`, `docs/propuesta-portada` y `chore/prueba-sitio`.
+- Ramas con local = origin (comprobado con `git rev-parse` contra `origin/...`): `fix/auditoria-sitio` `b1be9e2`, `docs/peso-videos` `bbb6f3b`, `feat/maqueta-portada` `77bda06`, `estado` (ver ESTADO).
+- `origin/main` sigue en `6fc1de80`; sin merge ni push a `main`.
+- `docs/ESTADO.md` con PARA MARTÍN en 3 líneas.

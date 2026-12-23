@@ -4,9 +4,9 @@ Base: `origin/main` = `6fc1de80`. Lo que hay en `main` es lo que está publicado
 
 ## PARA MARTÍN
 
-1. **Decide dos cosas de la portada:** el botón de Brandcut (portada dice «Get your free reel», `/brandcut/` dice «Request your invitation») y el idioma de Services y About (hoy en español dentro de una página en inglés).
-2. **Nada está publicado de hoy:** `main` sigue en `6fc1de80`. Para publicar el «test 3» de Showrunner (24 s) di el sí sobre la rama `video/showrunner-test3` (`9750cb72`); es un archivo nuevo de video, un póster y una línea de `index.html`.
-3. **Dos ramas con trabajo solo en este Mac** (`portada-orden`: 18 commits, el interruptor ES/EN y el orden de la portada; `showrunner-page`: 28): si quieres conservarlas, hay que subirlas a origin; no lo hice porque no estaban en la orden.
+1. **Mira y di sí o no, rama por rama (nada está publicado):** `fix/auditoria-sitio` (fotos con texto alternativo y 450 KB menos de imágenes, se ve igual), `feat/maqueta-portada` (página `maqueta-portada/index.html`, capturas en `docs/arki/maqueta-capturas/`) y `docs/peso-videos` (un video de 7,9 MB a 1,3 MB, comparación en `docs/peso-videos/comparacion_cuadros.jpg`).
+2. **Decide el mensaje:** el botón de Brandcut («Get your free reel» en la portada vs «Request your invitation» en `/brandcut/`) y el idioma de Services y About; sin eso la maqueta no se puede cerrar.
+3. **`main` sigue en `6fc1de80`.** Para publicar el test 3 de Showrunner (`video/showrunner-test3`, `9750cb72`) hace falta tu sí; `portada-orden` (18 commits) y `showrunner-page` (28) existen solo en este Mac.
 
 ## Qué hay publicado (`main`, `6fc1de80`, 19-12)
 
@@ -28,17 +28,21 @@ Base: `origin/main` = `6fc1de80`. Lo que hay en `main` es lo que está publicado
 | `estado` | `58d08fe` + este archivo | ver abajo | esta ficha y la cola |
 | `docs/auditoria-sitio` | `71b54d8` | `71b54d8` | informe de auditoría (solo lectura) |
 | `docs/propuesta-portada` | `155e62f` | `155e62f` | propuesta de portada |
-| `chore/prueba-sitio` | `56baede` | `56baede` | `tools/prueba_sitio.py`, con control negativo (en `docs/cola.md`) |
+| `chore/prueba-sitio` | `56baede` | `56baede` | `tools/prueba_sitio.py` con control negativo |
+| `fix/auditoria-sitio` | `b1be9e2` | `b1be9e2` | **espera a Martín**: `alt` en 5 fotos + 10 imágenes livianas + capturas antes y después |
+| `feat/maqueta-portada` | `77bda06` | `77bda06` | **espera a Martín**: maqueta aparte, sin enlazar |
+| `docs/peso-videos` | `bbb6f3b` | `bbb6f3b` | **espera a Martín**: una muestra de video y la propuesta de peso |
 
 ## Qué espera a Martín
 
-- Publicar `video/showrunner-test3`, `claude/project-thread-nyajpg` y `claude/project-thread-vul87o` (cada una es un sí aparte).
+- Publicar `video/showrunner-test3`, `claude/project-thread-nyajpg`, `claude/project-thread-vul87o` y `fix/auditoria-sitio` (cada una es un sí aparte; `fix/auditoria-sitio` agrega 10 archivos de imagen nuevos, no borra ninguno).
+- Aprobar o rechazar la maqueta (`feat/maqueta-portada`) y la muestra de video (`docs/peso-videos`).
 - Decisiones de la auditoría y de la propuesta: free vs invitación, idioma de la portada, qué hacer con la película de 81 MB alojada fuera del repo, los videos de 4–6 Mbps.
 - Nada de `main` se toca sin su sí.
 
 ## Qué queda sin guardar
 
 - **Solo en este Mac (sin copia en origin):** `portada-orden` (18 commits sin equivalente en `main`; interruptor ES/EN, «Cómo se hizo» de Elixir, orden Elixir → Brandcut → Showrunner), `showrunner-page` (28 commits sin equivalente, 3 con equivalente) y `brandcut-publicar` (ya está dentro de `main`, sin valor propio). No se subieron: la orden solo autoriza las ramas nombradas.
-- **Copias de trabajo** de esta orden en `~/Documents/martinmake-landing.wt/` (`estado`, `auditoria`, `portada`, `prueba`): todo lo que importa ya está en origin; se pueden borrar con `git worktree remove` cuando Martín quiera.
+- **Copias de trabajo** de estas órdenes en `~/Documents/martinmake-landing.wt/` (`estado`, `auditoria`, `portada`, `prueba`, `fix`, `peso`, `maqueta`): todo lo que importa ya está en origin; se pueden borrar con `git worktree remove` cuando Martín quiera.
 - **Capturas y mediciones de la auditoría:** `/tmp/auditoria_sitio/` (carpeta temporal; se pierde al reiniciar). No están en ninguna rama.
 - **Fuera del repo (orden de Descargas del 20-12):** 59 duplicados ya en `~/.padworks/papelera/2026-12-20/descargas/`; siguen en `~/Downloads` 34 parches sin verificar y ~2,7 GB que esperan un disco de respaldo. Informe en `~/Documents/limpieza-descargas-20261220.md`.
