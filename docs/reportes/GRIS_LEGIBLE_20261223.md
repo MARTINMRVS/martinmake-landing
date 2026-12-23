@@ -25,8 +25,8 @@ Los 29 + 17 + 10 (390) y 39 + 17 + 10 (1440) textos grises pasan 4,5 : 1. (El in
 
 ## Lo que esta medición NO cubre (sigue pendiente, no es el gris)
 
-- Otros tonos que también fallan 4,5 : 1 (p. ej. etiquetas en `#8a7a66` sobre fondos más claros, enlaces `#b9aa90` sobre tarjetas claras, el rótulo del menú): la medición lista 32–44 en la portada, 4 en `/brandcut/`, 0 en `/elixir/` a 1440. No se tocaron: no es el gris que pedía la orden.
-- La sección «How I work» de la portada cambia de color con el scroll; en ese estado intermedio el contraste no se puede medir con una sola foto.
+- Otros textos que fallan 4,5 : 1 sin ser este gris (medición a 1440 px, después del cambio): en la portada, **4 textos azules `#0000ee` en About a 2,1 : 1** (parecen enlaces sin estilo, sin verificar a mano), **6 textos rojos `#c4302b` en «Live photo station» a 3,6 : 1** y 10 textos de color `#000` sobre fondo oscuro a 1,03 : 1 (no se identificó qué son); en `/brandcut/`, 4 textos sobre imagen o video. `/elixir/`: 0. No se tocaron: no es el gris que pedía la orden.
+- Las secciones «How I work» y «Pad Works» de la portada cambian de color con el scroll (la medición da 1 : 1 en ese estado intermedio, que no es real): no se puede medir con una sola foto.
 - Texto sobre video o imagen en Brandcut (lo que ya decía el informe de accesibilidad).
 - Contraste en Safari / iPhone real: no se probó.
 
