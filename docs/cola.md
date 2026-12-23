@@ -175,7 +175,7 @@ Estado: **79-1 HECHA · 79-2 HECHA · 79-3 EN ESPERA** (23-12-2026, 19:00).
 
 ---
 
-# ORDEN 87 · LANDING · 23-12 — **ANOTADA, CONFIRMADA POR MARTÍN, EN CURSO**
+# ORDEN 87 · LANDING · 23-12 — **87-1 a 87-4 HECHAS · 87-5 y 87-6 EN ESPERA**
 
 Llegó por mensaje de la sesión de TORRE; **Martín la confirmó en esta ventana** (23-12, ~19:45), incluida la 87-5 en su turno de la fila. Se suma a la 70 y a la 79. Martín mezcló el PR 3: `origin/main` = `9a2d2e9` (ya no `6fc1de80`).
 
@@ -192,4 +192,14 @@ Llegó por mensaje de la sesión de TORRE; **Martín la confirmó en esta ventan
 
 **Cierre:** 87-1 a 87-6 HECHAS con evidencia o SALTADAS con motivo; `origin/main` en `9a2d2e9`; `docs/ESTADO.md` al día, sin las ramas ya publicadas, con PARA MARTÍN en 3 líneas, subido.
 
-Estado: 87-1 a 87-6 pendientes.
+Estado: **87-1 HECHA · 87-2 HECHA · 87-3 HECHA · 87-4 HECHA · 87-5 EN ESPERA (vigilante, PID en el mensaje a TORRE) · 87-6 EN ESPERA** (23-12-2026, 20:15).
+
+## Resultados de la orden 87
+
+- **87-1 HECHA** · `docs/publicado-1223`: las 4 páginas en vivo son idénticas a `origin/main` (`9a2d2e9`); consola 0, solicitudes fallidas 0, 29 enlaces en 200, botón y mensajes de WhatsApp y correo correctos (sin enviar), 5 de 5 videos de la portada parten y el promo de `/brandcut/` parte al tocar. Fallas: portada sin `<h1>`. Observación: mensajes de WhatsApp de las tarjetas de precio en español en la página en inglés. Sin verificar: muro de fondo de `/brandcut/` (máquina muy lenta). Tabla, capturas y pesos en `docs/reportes/PUBLICADO_1223_20261223.md`.
+- **87-2 HECHA** · `ensayo/web-junta` (`34e4faa`): 4 ramas unidas; 9 choques (lista en `docs/reportes/WEB_JUNTA_20261223.md`); `prueba_sitio.py` salida 0 (la prueba ignora los huecos con `data-pendiente`); 1 `<h1>` por página; 149 de 149 textos de la portada con español, `/brandcut/` 244 = 244; capturas a 390 y 1440 en EN y ES. Sin resolver: posicionamiento «AI tools, apps and films» frente a «Product, design and creative direction».
+- **87-3 HECHA** · `docs/vista-previa`: tabla por página, imágenes (existen, 68–124 KB, 1200×630 salvo Elixir 1280×546 que se recorta 19 %) y simulación WhatsApp / LinkedIn. Hoy la vista previa en español no existe (los rastreadores no ejecutan JavaScript). Propuestas sin aplicar.
+- **87-4 HECHA** · ensayo del respaldo en carpeta temporal (borrada): `portada-orden` `e046dcd` con 44 commits y `showrunner-page` `25e4653` con 57; iguales a los del Mac. No se subió nada.
+- **87-5 EN ESPERA** · vigilante nuevo del paso 3 (`vigia3.sh`): parte con la línea «NOCHE 23-12 · PASO 2: CERRADO · HH:MM» en `origin/estado` de SHOWRUNNER, o desde las 03:00 con dos revisiones a 20 minutos; condiciones de la orden; límite 10:00 del 24-12. A las 20:07 la carga era 335.
+- **87-6 EN ESPERA** · la 73-3 de Showrunner no ha cerrado; los dos videos exportados no existen todavía. SALTADA si no cierra.
+
