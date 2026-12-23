@@ -4,7 +4,7 @@
   2. un video (o su póster) que no existe,
   3. una página sin título (falta <title> o está vacío).
 
-Ignora comentarios HTML y el contenido de <template> (código dormido a propósito).
+Ignora comentarios HTML, el contenido de <template> y los elementos con el atributo data-pendiente (huecos ocultos a propósito, con el archivo por llegar).
 Solo lee archivos; no abre red ni servidor. Uso:
     python3 tools/prueba_sitio.py [carpeta_raiz]      (por defecto, la raíz del repo)
 """
@@ -29,6 +29,8 @@ class Page(HTMLParser):
         if tag == 'template':
             self.plantilla += 1
         if self.plantilla:
+            return
+        if 'data-pendiente' in a:  # hueco oculto a propósito: el archivo llega cuando Martín apruebe el reel
             return
         if a.get('id'):
             self.ids.add(a['id'])
