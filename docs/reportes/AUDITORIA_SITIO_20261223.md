@@ -21,7 +21,7 @@ Páginas: `/` (index.html), `/brandcut/`, `/elixir/`, `/hire/` (aviso de 471 byt
 | Imágenes sin atributo `alt` | **0** |
 | Títulos repetidos | **0** (los 4 `<title>` y las 3 descripciones son distintos; `/hire/` repite el canonical de la portada a propósito) |
 | Desborde horizontal, imágenes rotas, errores de consola, peticiones fallidas | **0** en las 4 páginas × 3 anchos |
-| Problemas reales | 11, ordenados abajo |
+| Problemas reales | 11, ordenados abajo (los de peso y de forma, medidos en este Mac) |
 
 ## Problemas, por importancia
 
@@ -49,10 +49,11 @@ Páginas: `/` (index.html), `/brandcut/`, `/elixir/`, `/hire/` (aviso de 471 byt
 
 ### MEDIA
 
-**5. `/brandcut/` en tablet y escritorio carga 4 MB al abrir y 16,3 MB al recorrerla.**
-- A 390 px: 0,31 MB al abrir y 6,0 MB tras el scroll (el muro de fondo en teléfono es solo un póster).
-- A 768 y 1440 px: 4,18 y 3,99 MB al abrir, 16,29 MB tras el scroll. Lo explica el fondo `muro_1280x720.mp4` (3,6 MB, se descarga al abrir) más los videos de la galería, que se bajan al acercarse.
-- El muro en pantallas anchas ya está medido en la tabla de videos; reducirlo a ~1,5 MB sin tocar lo que se ve es posible, pero cambia un video: queda como propuesta, no se hizo.
+**5. `/brandcut/` en tablet y escritorio descarga 3,5 MB de video de fondo apenas abre.**
+- A 390 px el muro de fondo es solo un póster: 0,31 MB al abrir y ~3,3 MB tras recorrer la página (con caché normal).
+- A 768 px (y, por tener los mismos archivos, a 1440): ~3,7 MB al abrir, de los cuales 3,5 MB son `muro_1280x720.mp4`, y ~3,9 MB tras el scroll (caché normal, primera visita).
+- Con la caché apagada (peor caso) la misma página llegó a 16,3 MB: el muro se pidió 3 veces (3 bloques de fondo con el mismo archivo) y se bajaron más videos de la galería. Con caché normal esa repetición no debería ocurrir, pero no se midió una visita real en Safari/iPhone; el número de 16,3 MB no es lo que pagaría un visitante normal.
+- Tocar ese video (más liviano o solo póster en tablet) cambia lo que se ve: queda como propuesta de Martín, no se hizo.
 
 **6. Varios videos pesan mucho para su duración.**
 
@@ -77,7 +78,7 @@ Páginas: `/` (index.html), `/brandcut/`, `/elixir/`, `/hire/` (aviso de 471 byt
 | `brandcut/media/muro_540x960.mp4` | 0,63 | 10,0 | 0,50 | 540×960 |
 | `media/wattai-w.mp4` | 0,47 | 5,0 | 0,74 | 720×1280 |
 
-Los cuatro en negrita (4–6 Mbps) son 3 o 4 veces más pesados que sus pares de 720×1280 a ~1,5 Mbps. No se tocó ninguno.
+Los cuatro en negrita (4–6 Mbps) llevan entre 2 y 4 veces más bits por segundo que la mayoría (~1–2 Mbps); dos de ellos son 1080×1920, con 2,25 veces más píxeles. No se tocó ninguno.
 
 **7. Tipografías: la portada y `/elixir/` las piden a Google; `/brandcut/` las trae propias.**
 - Portada y `/elixir/`: 96 KB de fuentes desde `fonts.gstatic.com` en cada carga (una petición a un tercero antes de pintar el texto). `/brandcut/` usa `brandcut/fonts/*.woff2` propios (con `LICENSE.txt`).
@@ -95,8 +96,8 @@ Los cuatro en negrita (4–6 Mbps) son 3 o 4 veces más pesados que sus pares de
 ### BAJA
 
 **10. Los adhesivos fijos tapan texto en pantallas angostas.**
-- A 390 px, el adhesivo «MADE BY Martín Campos» (abajo a la izquierda) queda encima del texto «Paste your website or your logo…» de la sección Brandcut, y la columna de logos a la derecha roza el botón del menú (`arriba_home_390.png`). A 768 px, los logos laterales rozan el borde del contenido.
-- No hay desborde horizontal ni nada cortado de forma permanente; se cubre al hacer scroll.
+- A 390 px, el adhesivo fijo «MADE BY Martín Campos» (abajo a la izquierda) queda encima de una línea de texto de la sección Brandcut («Paste your website or your logo…», `arriba_home_390.png`), y la columna de logos de la derecha queda justo debajo del botón del menú. A 768 px, los logos laterales quedan pegados al borde del contenido.
+- Son elementos fijos: tapan esa franja mientras se hace scroll. No hay desborde horizontal ni nada cortado en el documento.
 
 **11. Mezcla de idiomas: no hay errores, hay decisiones.**
 - En `/brandcut/` en inglés, `texts.js` contiene a propósito: los mensajes de WhatsApp (`Hola, quiero …`, 4 claves `price_*_wa` y `cal_wa_message`) y los textos de publicaciones de ejemplo de marcas chilenas (Kazumare Sushi, Café Lumbra, Taller Nudo) en español dentro del `alt`.
@@ -113,12 +114,14 @@ Los cuatro en negrita (4–6 Mbps) son 3 o 4 veces más pesados que sus pares de
 - **`alt`:** en ejecución, todas las imágenes visibles tienen texto alternativo salvo el logo (`favicon.svg`, decorativo, con el nombre al lado) y 5 fotos del paso a paso de «Live photo station» en la portada (`alt=""`, con título y descripción al lado: aceptable, mejorable).
 - **Títulos y descripciones:** únicos. `og:image` y `canonical` presentes en `/`, `/brandcut/` y `/elixir/`.
 
-## Peso por página (Chrome, sin compresión, caché apagada)
+## Peso por página (Chrome, sin compresión)
+
+Las cifras son con la caché apagada (peor caso); para `/brandcut/` se agrega entre paréntesis la medición con caché normal. En la portada no se repitió la medición con caché normal, así que sus 4,1 MB pueden estar algo inflados por peticiones repetidas.
 
 | Página | HTML | HTML con gzip | 390: abrir / tras scroll | 768: abrir / tras scroll | 1440: abrir / tras scroll | Peticiones |
 |---|---|---|---|---|---|---|
 | `/` | 107,4 KB | 26,0 KB | 0,92 / 4,12 MB | 0,70 / 4,10 MB | 0,70 / 4,10 MB | 31–33 |
-| `/brandcut/` (+ `texts.js` 34,6 KB) | 118,4 KB | 28,7 KB | 0,31 / 6,01 MB | 4,18 / 16,29 MB | 3,99 / 16,29 MB | 46–56 |
+| `/brandcut/` (+ `texts.js` 34,6 KB) | 118,4 KB | 28,7 KB | 0,31 / 6,01 MB (caché normal: 0,31 / 3,3) | 4,18 / 16,29 MB (caché normal: 3,7 / 3,9) | 3,99 / 16,29 MB (igual que 768, no medido aparte) | 46–56 |
 | `/elixir/` | 7,4 KB | 2,7 KB | 0,29 / 0,41 MB | 0,41 / 0,41 MB | 0,24 / 0,41 MB | 22 |
 | `/hire/` | 0,5 KB | 0,3 KB | redirige a `/` | redirige a `/` | redirige a `/` | – |
 
@@ -129,8 +132,8 @@ En la portada, tras el scroll: ~1,7 MB de imágenes, ~2,2 MB de video (`padworks
 - **Portada:** sin desborde horizontal a ningún ancho; el menú pasa a botón de hamburguesa a 390 y 768; los bloques Showrunner, Wattai y Lithic se apilan bien y los videos mantienen su proporción. Altura de la página: 15.676 px a 390, 18.324 a 768, 14.349 a 1440.
 - **`/brandcut/`:** sin desborde; 390 px muestra la galería en dos columnas con los títulos completos; a 768 y 1440 el fondo es el muro de video.
 - **`/elixir/`:** sin desborde; 3.112 px de alto a 390.
-- **Texto pequeño:** `/brandcut/` tiene 61 elementos con texto de menos de 11 px (las etiquetas en mayúsculas de la galería, p. ej. «MARCA PAD WORKS», «RECETA …») y la portada 8. Se leen en pantalla, pero a 390 px quedan al límite.
-- **Zonas táctiles de menos de 24 px:** 3 a 390 px en la portada, 13 a 1440 (los adhesivos del borde); `/brandcut/` y `/elixir/`, 2–3.
+- **Texto pequeño:** `/brandcut/` tiene 61 elementos con texto de menos de 11 px (en su mayoría etiquetas en mayúsculas con fuente monoespaciada, p. ej. «MARCA PAD WORKS», «RECETA …»; no se verificó elemento por elemento) y la portada 8. Se leen en pantalla, pero a 390 px quedan al límite.
+- **Zonas táctiles de menos de 24 px:** 3 a 390 px en la portada y 13 a 1440 (no se identificó cuáles); `/brandcut/` y `/elixir/`, 2–3.
 
 ## Qué queda sin guardar (ver `docs/ESTADO.md`)
 
