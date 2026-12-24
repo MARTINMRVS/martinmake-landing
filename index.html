@@ -1119,7 +1119,7 @@
   .sr-tools li { border-left: 2px solid #3b4bff; padding: 6px 0 6px 16px; display: flex; flex-direction: column; gap: 4px; }
   .sr-tools li:nth-child(2n) { border-color: #e3262b; }
   .sr-tour { margin-top: 36px; }
-  .sr-tour[hidden] { display: none; }
+  .sr-tour .film-credit { margin-top: 10px; }
   /* same width as the video column of the grid above (1.7fr of 2.7fr); full width where the grid stacks */
   .sr-tour { max-width: calc((100% - 36px) * 1.7 / 2.7); }
   .sr-tools b { font-family: 'Archivo', sans-serif; font-size: 20px; letter-spacing: -0.02em; }
@@ -1487,13 +1487,22 @@
             <li class="mm-rv"><b>Presentations</b><span>The same engine drives live shows on LED screens.</span></li>
           </ul>
         </div>
-        <!-- Elixir walkthrough in Showrunner (made in another thread). To show it: set src and poster on the
-             video, add its aria-label text if needed, and remove hidden from this div. Until then it asks for no file and takes no space. -->
-        <div class="sr-tour mm-rv" hidden>
+        <!-- Elixir in Showrunner Editor: a re-created demo (the editor's replies in it are scripted, so the text never
+             says the agent really answered or worked). To change it: replace media/showrunner-elixir-recorrido.mp4 and its
+             poster, and update the duration in the aria-label and in the caption. -->
+        <div class="sr-tour mm-rv">
           <div class="sr-video">
-            <video aria-label="Elixir walkthrough in Showrunner Editor" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+            <video aria-label="Elixir in Showrunner Editor, re-created demo, 1:29" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/showrunner-elixir-recorrido-poster.jpg" src="media/showrunner-elixir-recorrido.mp4"></video>
           </div>
+          <p class="film-credit">Elixir in Showrunner Editor · Re-created demo · 1:29</p>
         </div>
+        <script>
+          // Showrunner section only: starting one of its two videos pauses the other.
+          (function () {
+            const vids = [...document.querySelectorAll('#showrunner .sr-video video')];
+            vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => { if (o !== v && !o.paused) o.pause(); })));
+          })();
+        </script>
       </div>
     </section>
 
