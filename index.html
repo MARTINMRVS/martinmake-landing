@@ -1098,6 +1098,10 @@
   .sr-tools { list-style: none; display: flex; flex-direction: column; gap: 12px; }
   .sr-tools li { border-left: 2px solid #3b4bff; padding: 6px 0 6px 16px; display: flex; flex-direction: column; gap: 4px; }
   .sr-tools li:nth-child(2n) { border-color: #e3262b; }
+  .sr-tour { margin-top: 36px; }
+  .sr-tour[hidden] { display: none; }
+  /* same width as the video column of the grid above (1.7fr of 2.7fr); full width where the grid stacks */
+  .sr-tour { max-width: calc((100% - 36px) * 1.7 / 2.7); }
   .sr-tools b { font-family: 'Archivo', sans-serif; font-size: 20px; letter-spacing: -0.02em; }
   .sr-tools span { font-size: 14px; color: #a9a6c4; line-height: 1.45; }
 
@@ -1174,6 +1178,7 @@
     .wf1 { width: 42vw; left: -12vw; }
     .wf2 { width: 38vw; right: -10vw; }
     .wf3 { width: 34vw; left: 70vw; }
+    .sr-tour { max-width: none; }
     .pw-layers, .pw-row, .sr-grid, .wt-grid, .lt-grid, .ec-grid, .ph-demo, .ph-pair { grid-template-columns: 1fr; }
     .pw-row .pw-phone { max-width: 260px; }
     .pw-products, .pw-facts { grid-template-columns: 1fr; }
@@ -1431,7 +1436,7 @@
         </div>
         <div class="sr-grid">
           <div class="sr-video mm-rv">
-            <video aria-label="Showrunner Editor teaser" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/showrunner-poster.jpg" src="media/showrunner-teaser.mp4"></video>
+            <video aria-label="Showrunner Editor demo, 24 seconds" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/showrunner-test3-poster.jpg" src="media/showrunner-test3.mp4"></video>
           </div>
           <ul class="sr-tools">
             <li class="mm-rv"><b>Smart editing</b><span>A timeline that understands shots, takes and rhythm.</span></li>
@@ -1439,6 +1444,13 @@
             <li class="mm-rv"><b>Storyboard &amp; brand book</b><span>From the first frame to a consistent world.</span></li>
             <li class="mm-rv"><b>Presentations</b><span>The same engine drives live shows on LED screens.</span></li>
           </ul>
+        </div>
+        <!-- Elixir walkthrough in Showrunner (made in another thread). To show it: set src and poster on the
+             video, add its aria-label text if needed, and remove hidden from this div. Until then it asks for no file and takes no space. -->
+        <div class="sr-tour mm-rv" hidden>
+          <div class="sr-video">
+            <video aria-label="Elixir walkthrough in Showrunner Editor" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+          </div>
         </div>
       </div>
     </section>
