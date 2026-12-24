@@ -1087,6 +1087,26 @@
   .pw-facts b { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terra-2); }
   .pw-facts span { font-size: 15px; color: var(--fg-2); line-height: 1.4; }
   .pw-products .actions { grid-column: 1 / -1; }
+  /* Pad Works · Mastering Kit (bloque nuevo; textos y compra en PW_KIT, al final del archivo) */
+  .pw-kit { margin-top: 80px; border-top: 1px solid var(--rule); padding-top: 56px; display: grid; grid-template-columns: 1fr 260px; gap: 40px; align-items: start; }
+  .pw-kit-copy h3 { font-family: 'Archivo', sans-serif; font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -0.03em; line-height: 1.05; font-weight: 800; margin: 14px 0 16px; max-width: 18ch; }
+  .pw-kit-copy p { color: var(--fg-2); font-size: 17px; line-height: 1.5; max-width: 52ch; }
+  .pw-kit-video { margin-top: 28px; border-radius: 14px; overflow: hidden; border: 1px solid var(--rule); background: #000; }
+  .pw-kit-video video { width: 100%; height: auto; display: block; }
+  .pw-kit-video .v-v { display: none; }
+  .pw-kit-cap { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-mute); margin-top: 10px; }
+  .pw-kit-status { margin-top: 22px; display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terra-2); border: 1px solid var(--terra); border-radius: 999px; padding: 9px 16px; }
+  .pw-kit-buy { margin-top: 22px; }
+  .pw-kit-side .pw-phone { aspect-ratio: 9/16; }
+  @media (max-width: 1024px) {
+    .pw-kit { grid-template-columns: 1fr; }
+    .pw-kit-side .pw-phone { max-width: 260px; }
+  }
+  @media (max-width: 768px) {
+    .pw-kit-video { max-width: 360px; }
+    .pw-kit-video .v-h { display: none; }
+    .pw-kit-video .v-v { display: block; }
+  }
 
   /* Showrunner (its own palette) */
   .pj--show { background: radial-gradient(120% 80% at 80% 0%, #1a0f3a 0%, #07060c 55%) , #07060c; }
@@ -1421,6 +1441,28 @@
             <div class="actions mm-rv">
               <a href="https://padworks.io" target="_blank" rel="noopener" class="cta primary">padworks.io <span class="arrow">→</span></a>
             </div>
+          </div>
+        </div>
+        <!-- MASTERING KIT: textos ES/EN y botón de compra en PW_KIT (script al final). Sin buy_url no hay botón. -->
+        <div class="pw-kit" id="mastering-kit">
+          <div class="pw-kit-copy">
+            <span class="eyebrow"><i>NEW</i><span data-kt="eyebrow">Mastering Kit · six plugins</span></span>
+            <h3 data-kt="title">Your mix is done. Six tools to finish it.</h3>
+            <p data-kt="lede">Input level, harsh notes, glue, presence, width and loudness. One window and one job each, in the order you need them. VST3 / AU for macOS.</p>
+            <div class="pw-kit-video mm-rv">
+              <video class="v-h" controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-kit-h-poster.jpg" src="media/padworks-kit-h.mp4" data-kt-aria="video_kit"></video>
+              <video class="v-v" controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-kit-v-poster.jpg" src="media/padworks-kit-v.mp4" data-kt-aria="video_kit"></video>
+            </div>
+            <p class="pw-kit-cap" data-kt="cap_kit">The six plugins, one after the other, on the same song.</p>
+            <div id="pw-kit-cta">
+              <span class="pw-kit-status" data-kt="soon">Available soon</span>
+            </div>
+          </div>
+          <div class="pw-kit-side">
+            <div class="pw-phone mm-rv">
+              <video controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-balanze-el-auto-poster.jpg" src="media/padworks-balanze-el-auto.mp4" data-kt-aria="video_auto"></video>
+            </div>
+            <p class="pw-kit-cap" data-kt="cap_auto">BALANZE 2.1 · Sounded great in the studio. Then you played it in the car.</p>
           </div>
         </div>
       </div>
@@ -2133,6 +2175,57 @@
   // discourage downloading media
   document.addEventListener('contextmenu', e => { if (e.target.closest('img, video')) e.preventDefault(); });
   document.addEventListener('dragstart', e => { if (e.target.closest('img, video')) e.preventDefault(); });
+})();
+</script>
+<script>
+// PAD WORKS · MASTERING KIT. Todo lo que cambia del bloque #mastering-kit vive aquí.
+// · buy_url: el link del producto en la tienda. Vacío = no hay botón y se ve «Available soon».
+//   Se llena solo cuando el producto exista y se pueda comprar.
+// · price: el texto del precio para el botón (ej. 'US$29'). Vacío = el botón no muestra precio.
+// · Idioma: inglés; español con ?lang=es o si la página está en español (<html lang="es">).
+const PW_KIT = {
+  buy_url: '',
+  price: '',
+  texts: {
+    en: {
+      eyebrow: 'Mastering Kit · six plugins',
+      title: 'Your mix is done. Six tools to finish it.',
+      lede: 'Input level, harsh notes, glue, presence, width and loudness. One window and one job each, in the order you need them. VST3 / AU for macOS.',
+      cap_kit: 'The six plugins, one after the other, on the same song.',
+      cap_auto: 'BALANZE 2.1 · Sounded great in the studio. Then you played it in the car.',
+      soon: 'Available soon',
+      buy: 'Get the kit',
+      video_kit: 'Mastering Kit video: the six plugins on the same song, with sound',
+      video_auto: 'BALANZE 2.1 video «El auto», with sound'
+    },
+    es: {
+      eyebrow: 'Mastering Kit · seis plugins',
+      title: 'Tu mezcla está lista. Seis herramientas para terminarla.',
+      lede: 'Nivel de entrada, notas que molestan, cohesión, presencia, ancho y volumen. Una ventana y una tarea cada uno, en el orden que los necesites. VST3 / AU para macOS.',
+      cap_kit: 'Los seis plugins, uno tras otro, sobre la misma canción.',
+      cap_auto: 'BALANZE 2.1 · Sonaba increíble en el estudio. Después la pusiste en el auto.',
+      soon: 'Muy pronto',
+      buy: 'Comprar el kit',
+      video_kit: 'Video del Mastering Kit: los seis plugins sobre la misma canción, con sonido',
+      video_auto: 'Video de BALANZE 2.1 «El auto», con sonido'
+    }
+  }
+};
+(function () {
+  const box = document.getElementById('mastering-kit');
+  if (!box) return;
+  const q = new URLSearchParams(location.search).get('lang');
+  const lang = (q || document.documentElement.lang || 'en').slice(0, 2) === 'es' ? 'es' : 'en';
+  const T = Object.assign({}, PW_KIT.texts.en, PW_KIT.texts[lang]);
+  box.lang = lang;
+  box.querySelectorAll('[data-kt]').forEach(el => { el.textContent = T[el.dataset.kt]; });
+  box.querySelectorAll('[data-kt-aria]').forEach(el => { el.setAttribute('aria-label', T[el.dataset.ktAria]); });
+  if (/^https:\/\//.test(PW_KIT.buy_url)) {
+    const a = document.createElement('a');
+    a.className = 'cta primary pw-kit-buy'; a.href = PW_KIT.buy_url; a.rel = 'noopener';
+    a.innerHTML = T.buy + (PW_KIT.price ? ' · ' + PW_KIT.price : '') + ' <span class="arrow">→</span>';
+    document.getElementById('pw-kit-cta').replaceChildren(a);
+  }
 })();
 </script>
 </body>
