@@ -227,4 +227,5 @@ Estado: **95-1 HECHA · 95-2 HECHA · 95-3 HECHA** (24-12-2026).
 
 - **70-6 HECHA:** los 7 videos livianos en `~/Documents/martinmake-videos-livianos/` (solo en el Mac; 41,0 MB → 17,6 MB, −55 %; VMAF 89,7 a 95,5); tabla en `docs/peso-videos` (`docs/reportes/VIDEOS_LIVIANOS_20261224.md`, sin videos). Primer intento solo hizo 2 (ffmpeg consumía la lista): corregido y repetido.
 - **79-3 HECHA con una reserva:** copia local del sitio con los 7 livianos en `~/Documents/martinmake-sitio-liviano/`; los 7 cargan y avanzan a 390; en la portada el teaser y el promo no arrancaron en la prueba automática sobre `file://` (sin verificar si es la prueba o los archivos). Hojas de comparación de 3 cuadros en `~/Documents/martinmake-videos-livianos/comparacion/`.
-- **87-5 HECHA.** 87-6 sigue en espera de la 73-3 de Showrunner.
+- **87-5 HECHA.**
+- **87-6 HECHA** (24-12): los dos videos del teaser (parte 1 de 170,2 s y parte 2 de 119,2 s, 1920×820) copiados sin convertir a `~/Documents/maqueta-elixir-dos-partes/video/` (solo en el Mac; sha256 iguales a los de `entrega-73`, que no se tocó); portadas sacadas del navegador; al tocar parten con sonido a 390 y 1440 (sonido comprobado por bytes decodificados, no de oído). La parte 2 es provisoria (pico −0,6 dB, se reexporta en la 94-4): se cambia el archivo cuando llegue. Nada se subió.
