@@ -203,3 +203,17 @@ Estado: **87-1 HECHA · 87-2 HECHA · 87-3 HECHA · 87-4 HECHA · 87-5 EN ESPERA
 - **87-5 EN ESPERA** · vigilante nuevo del paso 3 (`vigia3.sh`): parte con la línea «NOCHE 23-12 · PASO 2: CERRADO · HH:MM» en `origin/estado` de SHOWRUNNER, o desde las 03:00 con dos revisiones a 20 minutos; condiciones de la orden; límite 10:00 del 24-12. A las 20:07 la carga era 335.
 - **87-6 EN ESPERA** · la 73-3 de Showrunner no ha cerrado; los dos videos exportados no existen todavía. SALTADA si no cierra.
 
+
+---
+
+# ORDEN 95 · LANDING · 24-12 (liviana) — **ANOTADA, CONFIRMADA POR MARTÍN, EN CURSO**
+
+Llegó por mensaje de TORRE; **Martín la confirmó en esta ventana** (24-12). Va detrás de lo que hay: no cambia el vigilante del paso 3 ni la fila pesada; si el turno pesado llega, se deja esto y se sigue después. Solo trabajo liviano (nada que compile, exporte, renderice ni levante servidor; sin vitest, ffmpeg, ninja ni clang). Si un comando pregunta, se salta y se anota. Sin merge ni push a `main`; sin instalar, publicar, firmar, borrar, mover, gastar ni usar llaves. Subida sin forzar solo de las ramas nombradas y `estado`. No subir `portada-orden`, `showrunner-page`, videos del teaser ni datos de clientes; no modificar `zvngre` ni `ensayo/web-junta`.
+
+- **95-1** Presentación de la portada: comparar la de `ensayo/web-junta` («AI tools, apps and films») con «Creative direction with AI: film, design and tools». Para cada una, en inglés y español: titular, título de la pestaña, descripción, vista previa al compartir y datos para buscadores, coherentes. Rama `docs/titular-opciones`. Cierre: tabla, límites de largo cumplidos y lista exacta de archivos y líneas que cambiarían. No aplicar.
+- **95-2** WhatsApp de las tarjetas de precio en español en la página en inglés. Rama `fix/whatsapp-ingles` desde `origin/ensayo/web-junta`. Cierre: cada tarjeta abre el mensaje en el idioma elegido, comparado texto por texto EN y ES; `prueba_sitio.py` salida 0; sin enviar mensajes.
+- **95-3** `portada-orden` (18 commits, solo en el Mac): por commit, si la portada bilingüe ya lo cubre, si aún aporta o si choca. Informe solo en el Mac: `~/Documents/portada-orden-revision-1224.md`. Cierre: 18 filas y máximo 5 puntos a rescatar. No subirla ni copiar su contenido a otra rama.
+
+**Cierre:** 95-1 a 95-3 HECHAS con evidencia o SALTADAS con motivo; cada rama con local = origin; `origin/main` en `9a2d2e9`; `docs/ESTADO.md` con PARA MARTÍN en 3 líneas, subido.
+
+Estado: 95-1 a 95-3 pendientes.
