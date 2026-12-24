@@ -241,4 +241,9 @@ Llegó por mensaje de TORRE; Martín respondió «sí» a mi pedido de confirmar
 - **100-3** `ensayo/web-lista-1224` desde `origin/fix/whatsapp-ingles` (`c56c0b7`); titular B de `docs/titular-opciones` en un commit aparte; prueba salida 0, un `<h1>`, largos, ES y EN, ningún video nuevo.
 - **100-4** 8 capturas (portada y Brandcut × EN/ES × 390/1440) en `~/Documents/web-lista-1224/` + página local que las muestre.
 
-Estado: 100-1 a 100-4 pendientes.
+Estado: **100-1 a 100-4 HECHAS** (24-12-2026).
+
+- **100-1 HECHA:** copia liviana servida desde `127.0.0.1:8811` (servidor y Chrome cerrados por PID) y probada a 390 y 1440. Los 7 parten y avanzan: teaser de Showrunner y promo en la portada y en `/brandcut/`; «El rey», Pad Works y el promo desde la galería; reels de EventClick 1 y 2 desde el calendario; el muro 1280×720 a 1440 (a 390 la página usa el muro vertical a propósito). La duda era la prueba con `file://`: con servidor no falla. No hizo falta repetir con originales.
+- **100-2 HECHA:** `video/elixir-teaser-parte-2-pr4.mp4` copiado a la maqueta (sha256 `a3b4f63d…0fa1` igual; 119,2 s); la página lo usa; parte al tocar a 390 y 1440 con sonido (bytes de audio decodificados); la parte 2 vieja sigue en `video/` sin uso.
+- **100-3 HECHA:** `ensayo/web-lista-1224` (`5266e2c`) sobre `fix/whatsapp-ingles`; titular B en un commit aparte (`git revert 5266e2c` vuelve al A): `index.html` (6, 7, 11, 12, 24, 25, 47, 48, 120, 166, 167, 1494 y ocupaciones), `texts.js` (18, 19, 38), `llms.txt` (3, 7, 9). `prueba_sitio.py` salida 0; 1 `<h1>` en portada, Brandcut y Elixir (`/hire/` no tiene, es el aviso de redirección y `main` tampoco); largos dentro del límite (pestaña 50/54, descripción 150/156); EN y ES completos; ningún video nuevo; JSON-LD válido. Quité las ocupaciones «Product designer» y «Product manager» (opcional del informe).
+- **100-4 HECHA:** 8 capturas a página completa + `index.html` que las muestra en `~/Documents/web-lista-1224/` (solo en el Mac). La portada a 390 mide más de 16 000 px: puede que el final de la de español (16 682 px) esté cortado por el límite de Chrome (no se revisó).

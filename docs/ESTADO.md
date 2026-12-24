@@ -4,9 +4,9 @@ Base: `origin/main` = `9a2d2e9` (Martín mezcló el PR 3, `claude/project-thread
 
 ## PARA MARTÍN
 
-1. **Lo publicado funciona:** consola limpia, 0 solicitudes fallidas, enlaces en 200, botón «Request your free reel» y mensajes de WhatsApp y correo bien (sin enviar), promo parte al tocar; fallas: la portada no tiene `<h1>` y los mensajes de WhatsApp de las tarjetas de precio van en español en la página en inglés; sin verificar: el muro de fondo de `/brandcut/` (la máquina de prueba iba muy lenta). Detalle en `docs/publicado-1223`.
-2. **Tres ensayos para tu sí o no, nada aplicado:** `ensayo/web-junta` (portada bilingüe + contraste + SEO + huecos de moda en un solo árbol, con 9 choques resueltos y uno tuyo: «AI tools, apps and films» frente a «Product, design and creative direction»), `docs/vista-previa` (cómo se ve al compartir: hoy nunca sale en español y la imagen de la portada no lleva tu nombre) y `feat/contraste-2` (4 textos a 4,5 : 1). 
-3. **Orden 95 hecha:** `docs/titular-opciones` (elige A o B; el titular de hoy no cumple los largos), `fix/whatsapp-ingles` (listo para tu sí) e informe de `portada-orden` solo en el Mac (rescatar: aviso `/showrunner/` y «Cómo se hizo»). Los 7 videos livianos están hechos (−55 %, solo en el Mac; tabla en `docs/peso-videos`); falta tu sí para cambiarlos y la maqueta local de Elixir en dos partes ya tiene los dos videos del teaser (la parte 2 es provisoria; solo en el Mac). `main` sigue en `9a2d2e9`.
+1. **La web lista para ver:** `ensayo/web-lista-1224` (WhatsApp en inglés + titular B «Creative direction with AI: film, design and tools», EN y ES, un commit aparte para volver al A) y sus 8 capturas en `~/Documents/web-lista-1224/index.html`; nada publicado, `main` en `9a2d2e9`.
+2. **Videos:** los 7 livianos (−55 %) arrancan bien servidos desde un servidor local a 390 y 1440 (la duda era la prueba con `file://`); la maqueta de Elixir en dos partes usa ya la parte 2 nueva (119,2 s). Los videos solo están en el Mac.
+3. **Falta tu sí** para: cambiar los 7 videos, elegir A o B, y `ensayo/web-junta`; de lo publicado sigue sin `<h1>` en la portada.
 
 ## Publicado (`main`, `9a2d2e9`)
 
@@ -20,6 +20,7 @@ Base: `origin/main` = `9a2d2e9` (Martín mezcló el PR 3, `claude/project-thread
 |---|---|---|
 | `ensayo/web-junta` | `34e4faa` | ensayo (no publicar sin ver): `zvngre` + `contraste-2` + `nyajpg` + `vul87o`; informe `docs/reportes/WEB_JUNTA_20261223.md` |
 | `docs/vista-previa` | ver `git log` | título, descripción e imagen al compartir, ES y EN, con simulación WhatsApp / LinkedIn y propuestas sin aplicar |
+| `ensayo/web-lista-1224` | `5266e2c` | **para ver**: `fix/whatsapp-ingles` + titular B en un commit aparte (se revierte para volver al A); capturas en `~/Documents/web-lista-1224/index.html` (solo en el Mac) |
 | `docs/titular-opciones` | ver `git log` | dos titulares (A hoy, B «Creative direction with AI») en EN y ES, con largos y líneas; nada aplicado |
 | `fix/whatsapp-ingles` | ver `git log` | WhatsApp de las tarjetas de precio y del calendario en inglés (desde `ensayo/web-junta`) |
 | `docs/publicado-1223` | ver `git log` | revisión en vivo de lo publicado |
@@ -47,3 +48,9 @@ Base: `origin/main` = `9a2d2e9` (Martín mezcló el PR 3, `claude/project-thread
 - **Fuera del repo (orden de Descargas del 20-12):** 59 duplicados ya en `~/.padworks/papelera/2026-12-20/descargas/`; siguen en `~/Downloads` 34 parches sin verificar y ~2,7 GB que esperan un disco de respaldo. Informe en `~/Documents/limpieza-descargas-20261220.md`.
 
 NOCHE 23-12 · PASO 3: CERRADO · 23:12
+
+## LIMPIEZA PENDIENTE (no se borró nada; solo anotado)
+
+- `/private/tmp/claude-501/s/019581768762/scratchpad/`: perfiles `prof_*` de Chrome, `cand/`, `j/`, `live/`, registros del vigilante y servidor, `cdp.mjs` y scripts (temporales de la sesión).
+- `~/Documents/martinmake-sitio-liviano/` (copia del sitio con los 7 videos livianos) y `~/Documents/martinmake-videos-livianos/` (videos y hojas de comparación): se conservan hasta que Martín decida.
+- Worktrees en `~/Documents/martinmake-landing.wt/` (`pubv`, `vp`, `wa`, `tit`, `lista`, `junta`, `c2`, `estado`, …) y la carpeta `~/Documents/martinmake-landing.wt/pv70` no existe (no se creó).
