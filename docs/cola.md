@@ -229,3 +229,16 @@ Estado: **95-1 HECHA · 95-2 HECHA · 95-3 HECHA** (24-12-2026).
 - **79-3 HECHA con una reserva:** copia local del sitio con los 7 livianos en `~/Documents/martinmake-sitio-liviano/`; los 7 cargan y avanzan a 390; en la portada el teaser y el promo no arrancaron en la prueba automática sobre `file://` (sin verificar si es la prueba o los archivos). Hojas de comparación de 3 cuadros en `~/Documents/martinmake-videos-livianos/comparacion/`.
 - **87-5 HECHA.**
 - **87-6 HECHA** (24-12): los dos videos del teaser (parte 1 de 170,2 s y parte 2 de 119,2 s, 1920×820) copiados sin convertir a `~/Documents/maqueta-elixir-dos-partes/video/` (solo en el Mac; sha256 iguales a los de `entrega-73`, que no se tocó); portadas sacadas del navegador; al tocar parten con sonido a 390 y 1440 (sonido comprobado por bytes decodificados, no de oído). La parte 2 es provisoria (pico −0,6 dB, se reexporta en la 94-4): se cambia el archivo cuando llegue. Nada se subió.
+
+---
+
+# ORDEN 100 · LANDING · 24-12 (liviana) — **ANOTADA, CONFIRMADA POR MARTÍN («sí» en esta ventana), EN CURSO**
+
+Llegó por mensaje de TORRE; Martín respondió «sí» a mi pedido de confirmar. Repo público: sin videos, `portada-orden`, `showrunner-page` ni datos de clientes; no modificar `ensayo/web-junta` ni `zvngre`. Sin merge ni push a `main`; subida sin forzar solo de las ramas nombradas y `estado`. Puerto 3000 ocupado por Showrunner: no se usa. Temporales no se borran: van a LIMPIEZA PENDIENTE.
+
+- **100-1** servir `~/Documents/martinmake-sitio-liviano/` desde 127.0.0.1 (puerto libre ≠ 3000), Chrome headless a 390 y 1440; los 7 parten y avanzan; si falla, repetir con originales. Cerrar servidor y Chrome por PID.
+- **100-2** maqueta de Elixir: usar `elixir-teaser-parte-2-pr4.mp4` (sha256 `a3b4f63d…0fa1`), dejar la parte 2 vieja. Cierre: sha igual, parte al tocar, dura 119,2 s.
+- **100-3** `ensayo/web-lista-1224` desde `origin/fix/whatsapp-ingles` (`c56c0b7`); titular B de `docs/titular-opciones` en un commit aparte; prueba salida 0, un `<h1>`, largos, ES y EN, ningún video nuevo.
+- **100-4** 8 capturas (portada y Brandcut × EN/ES × 390/1440) en `~/Documents/web-lista-1224/` + página local que las muestre.
+
+Estado: 100-1 a 100-4 pendientes.
