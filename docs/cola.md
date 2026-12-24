@@ -216,4 +216,8 @@ Llegó por mensaje de TORRE; **Martín la confirmó en esta ventana** (24-12). V
 
 **Cierre:** 95-1 a 95-3 HECHAS con evidencia o SALTADAS con motivo; cada rama con local = origin; `origin/main` en `9a2d2e9`; `docs/ESTADO.md` con PARA MARTÍN en 3 líneas, subido.
 
-Estado: 95-1 a 95-3 pendientes.
+Estado: **95-1 HECHA · 95-2 HECHA · 95-3 HECHA** (24-12-2026).
+
+- **95-1** · `docs/titular-opciones`: tabla A / B en EN y ES (titular, pestaña, descripción, vista previa, datos para buscadores), largos revisados (lo de hoy no cumple: pestaña 73 y 85, descripción ES 176) y lista de archivos y líneas. Nada aplicado.
+- **95-2** · `fix/whatsapp-ingles` (desde `ensayo/web-junta`): 5 mensajes en inglés en `brandcut/texts.js`; los 7 botones comparados en EN y ES en el navegador; `prueba_sitio.py` salida 0; nada enviado.
+- **95-3** · informe solo en el Mac, `~/Documents/portada-orden-revision-1224.md`: 18 filas; a rescatar: aviso `/showrunner/` y bloque «Cómo se hizo»; el resto cubierto o en choque.

@@ -6,7 +6,8 @@ Base: `origin/main` = `9a2d2e9` (Martín mezcló el PR 3, `claude/project-thread
 
 1. **Lo publicado funciona:** consola limpia, 0 solicitudes fallidas, enlaces en 200, botón «Request your free reel» y mensajes de WhatsApp y correo bien (sin enviar), promo parte al tocar; fallas: la portada no tiene `<h1>` y los mensajes de WhatsApp de las tarjetas de precio van en español en la página en inglés; sin verificar: el muro de fondo de `/brandcut/` (la máquina de prueba iba muy lenta). Detalle en `docs/publicado-1223`.
 2. **Tres ensayos para tu sí o no, nada aplicado:** `ensayo/web-junta` (portada bilingüe + contraste + SEO + huecos de moda en un solo árbol, con 9 choques resueltos y uno tuyo: «AI tools, apps and films» frente a «Product, design and creative direction»), `docs/vista-previa` (cómo se ve al compartir: hoy nunca sale en español y la imagen de la portada no lleva tu nombre) y `feat/contraste-2` (4 textos a 4,5 : 1). Respaldo de `portada-orden` y `showrunner-page` probado: iguales al Mac (44 y 57 commits).
-3. **Pendiente la fila pesada** (paso 3: los 7 videos livianos y la prueba con ellos, tarea 79-3) y el paso 6 (dos videos del teaser, esperan que Showrunner cierre la 73-3); vigilante activo hasta las 10:00 del 24-12; si no se cumple, quedan SALTADAS. `main` sigue en `9a2d2e9`.
+3. **Orden 95 hecha:** `docs/titular-opciones` (elegir A o B; lo de hoy no cumple los largos), `fix/whatsapp-ingles` (listo para tu sí) e informe de `portada-orden` solo en el Mac (rescatar: aviso `/showrunner/` y «Cómo se hizo»).
+4. **Pendiente la fila pesada** (paso 3: los 7 videos livianos y la prueba con ellos, tarea 79-3) y el paso 6 (dos videos del teaser, esperan que Showrunner cierre la 73-3); vigilante activo hasta las 10:00 del 24-12; si no se cumple, quedan SALTADAS. `main` sigue en `9a2d2e9`.
 
 ## Publicado (`main`, `9a2d2e9`)
 
@@ -20,6 +21,8 @@ Base: `origin/main` = `9a2d2e9` (Martín mezcló el PR 3, `claude/project-thread
 |---|---|---|
 | `ensayo/web-junta` | `34e4faa` | ensayo (no publicar sin ver): `zvngre` + `contraste-2` + `nyajpg` + `vul87o`; informe `docs/reportes/WEB_JUNTA_20261223.md` |
 | `docs/vista-previa` | ver `git log` | título, descripción e imagen al compartir, ES y EN, con simulación WhatsApp / LinkedIn y propuestas sin aplicar |
+| `docs/titular-opciones` | ver `git log` | dos titulares (A hoy, B «Creative direction with AI») en EN y ES, con largos y líneas; nada aplicado |
+| `fix/whatsapp-ingles` | ver `git log` | WhatsApp de las tarjetas de precio y del calendario en inglés (desde `ensayo/web-junta`) |
 | `docs/publicado-1223` | ver `git log` | revisión en vivo de lo publicado |
 | `feat/contraste-2` | `ef54c5c` | 4 colores a 4,5 : 1 sobre `main` (un commit cada uno) |
 | `feat/maqueta-portada` | `0b69102` | maqueta `maqueta-portada/bilingue/` (ES / EN), no enlazada |
