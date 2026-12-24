@@ -28,8 +28,10 @@ Hoy, para comparar: pestaña EN 73 ✘ (límite 65) · ES 85 ✘ (límite 65); d
 |---|---|---|---|---|
 | Titular (`h1`) | Creative direction with AI: film, design and tools | 50 ✔ | Dirección creativa con IA: cine, diseño y herramientas | 54 ✔ |
 | Título de pestaña (`<title>`) | Creative direction with AI: film, design and tools | 50 ✔ | Dirección creativa con IA: cine, diseño y herramientas | 54 ✔ |
-| Descripción (`meta description`) | Creative direction with AI from Santiago, Chile, by Martín Campos: film, design and tools. Elixir Creator, Brandcut, Pad Works, Showrunner, Wattai and Lithic. | 158 ✔ | Dirección creativa con IA desde Santiago de Chile, por Martín Campos: cine, diseño y herramientas. Elixir Creator, Brandcut, Pad Works, Showrunner y Wattai. | 156 ✔ |
+| Descripción (`meta description`) | Creative direction with AI from Santiago, Chile, by Martín Campos: film, design and tools. Elixir Creator, Brandcut, Pad Works, Showrunner and Wattai. | 146 ✔ | Dirección creativa con IA desde Santiago de Chile, por Martín Campos: cine, diseño y herramientas. Elixir Creator, Brandcut, Pad Works, Showrunner y Wattai. | 156 ✔ |
 | Vista previa al compartir (`og:` y `twitter:`) | título = pestaña; descripción = descripción; imagen sin cambio | — | igual (misma salvedad) | — |
+
+En B la descripción nombra cinco proyectos (sin Lithic) para caber en 160 en español; Lithic sigue en la página.
 
 ## 3. Datos para buscadores (JSON-LD de la portada y `llms.txt`; solo en inglés, los buscadores no leen el español de la portada)
 
