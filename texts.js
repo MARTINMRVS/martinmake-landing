@@ -15,8 +15,8 @@
 
 const HOME_ES = {
   // <head>
-  meta_title: 'Martin Make — Herramientas de IA, apps y películas de Martín Campos | Santiago, Chile',
-  meta_description: 'Estudio de Martín Campos en Santiago de Chile: herramientas de IA, apps y películas. Elixir Creator, reels de Brandcut, plugins de audio Pad Works, Showrunner, Wattai y Lithic.',
+  meta_title: 'Dirección creativa con IA: cine, diseño y herramientas',
+  meta_description: 'Dirección creativa con IA desde Santiago de Chile, por Martín Campos: cine, diseño y herramientas. Elixir Creator, Brandcut, Pad Works, Showrunner y Wattai.',
 
   // Header
   nav_home: 'Martin Make, inicio',
@@ -35,7 +35,7 @@ const HOME_ES = {
   st_email: 'Escribir un correo',
 
   // First screen
-  intro_title: 'Herramientas de IA, apps y películas de Martín Campos',
+  intro_title: 'Dirección creativa con IA: cine, diseño y herramientas',
   intro_sub: 'Estudio en Santiago de Chile. Diseñado y construido de punta a punta.',
   intro_contact: 'Contacto',
   intro_work: 'Ver el trabajo',
