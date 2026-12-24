@@ -192,7 +192,7 @@
     html { scroll-behavior: auto; }
     * { animation: none !important; transition: none !important; }
     /* animations are off, so show the final state of every .in-view reveal */
-    .film-head, .film-player, .hero-lockup, .hero-title, .hero-sub,
+    .film-head, .film-player, .film-parts, .hero-lockup, .hero-title, .hero-sub,
     .product-text, .product-visual, .pad, .services-head, .service-card,
     .services-cta, .about-inner { opacity: 1 !important; transform: none !important; }
     .lithic-stage .scan-line { stroke-dashoffset: 0 !important; }
@@ -980,6 +980,20 @@
   /* phones: keep the Elixir heading clear of the fixed right sticker rail */
   @media (max-width: 600px) { #elixir .film-head { padding-right: 72px; } }
   .film-player video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+  /* Elixir in two parts: two cards, side by side on desktop, stacked on phones. No autoplay, nothing preloads. */
+  .film-parts { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; width: 100%; }
+  @media (max-width: 700px) { .film-parts { grid-template-columns: 1fr; gap: 26px; } }
+  .film-part .part-frame { position: relative; width: 100%; aspect-ratio: 2200 / 940; background: #000;
+    border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+  .film-part video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+  .film-part .part-tap { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; cursor: pointer; background: transparent; color: #fff; }
+  .film-part .part-tap span { position: absolute; left: 16px; bottom: 14px; width: 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center; background: rgba(14,10,7,0.62); border: 1px solid rgba(241,231,216,0.7); }
+  .film-part .part-tap:focus-visible { outline: 2px solid var(--terra-2); outline-offset: -4px; }
+  .film-part .part-tap svg { width: 20px; height: 20px; margin-left: 2px; }
+  .film-part .part-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 10px; }
+  .film-part .part-meta strong { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+  .film-part .part-meta span { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--fg-mute); }
   .film-credit { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em;
     text-transform: uppercase; color: var(--fg-mute); }
 
@@ -1288,12 +1302,38 @@
           <p class="film-sub">A sci-fi saga made with AI. Original idea, script, music and production by Martín Campos.</p>
         </div>
       </div>
-      <div class="film-player">
-        <video id="elixirVideo" aria-label="Elixir Creator, short film, 4:45" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/elixir-poster.jpg" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KwMePO098EjmQSQeNF9ziQoN4h/3f68f36e-6586-4e42-abe2-fcc43a85b643.mp4">
-          Your browser can't play this video.
-        </video>
+      <div class="film-parts">
+        <figure class="film-part">
+          <div class="part-frame">
+            <video id="elixirPart1" aria-label="Elixir Creator, part 1, 2:50" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/elixir-parte-1-poster.jpg" src="media/elixir-parte-1.mp4">
+              Your browser can't play this video.
+            </video>
+            <button class="part-tap" type="button" aria-label="Play part 1, 2:50"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+          </div>
+          <figcaption class="part-meta"><strong>Part 1</strong><span>2:50</span></figcaption>
+        </figure>
+        <figure class="film-part">
+          <div class="part-frame">
+            <video id="elixirPart2" aria-label="Elixir Creator, part 2, 1:59" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/elixir-parte-2-poster.jpg" src="media/elixir-parte-2.mp4">
+              Your browser can't play this video.
+            </video>
+            <button class="part-tap" type="button" aria-label="Play part 2, 1:59"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+          </div>
+          <figcaption class="part-meta"><strong>Part 2</strong><span>1:59</span></figcaption>
+        </figure>
       </div>
-      <div class="film-foot"><span class="film-credit">Martin Make · 2026 · 4:45</span><a class="film-more" href="elixir/">About the film &amp; stills <span>→</span></a></div>
+<script>
+  // Elixir in two parts: the cover starts the video with sound and controls; starting one pauses the other.
+  (function () {
+    const vids = [...document.querySelectorAll('.film-part video')];
+    vids.forEach(v => {
+      const tap = v.parentElement.querySelector('.part-tap');
+      tap.addEventListener('click', () => { v.controls = true; tap.hidden = true; const p = v.play(); if (p) p.catch(() => {}); });
+      v.addEventListener('play', () => vids.forEach(o => { if (o !== v && !o.paused) o.pause(); }));
+    });
+  })();
+</script>
+      <div class="film-foot"><span class="film-credit">Martin Make · 2026 · 2 parts</span><a class="film-more" href="elixir/">About the film &amp; stills <span>→</span></a></div>
     </div>
   </section>
 
@@ -1693,10 +1733,10 @@
   sections.forEach(s => { revealObs.observe(s); navObs.observe(s); });
 
   // Caption sticker (fixed, bottom-left): fade it out while it overlaps the Elixir
-  // player or credit line, so it never covers the film or "Martin Make · 2026 · 4:45".
+  // parts or credit line, so it never covers the film or "Martin Make · 2026 · 2 parts".
   (function () {
     const cap = document.querySelector('.sticker.s-cap');
-    const targets = [document.querySelector('#elixir .film-player'), document.querySelector('#elixir .film-credit')].filter(Boolean);
+    const targets = [document.querySelector('#elixir .film-parts'), document.querySelector('#elixir .film-credit')].filter(Boolean);
     if (!cap || !targets.length) return;
     const PAD = 12;
     let queued = false;
