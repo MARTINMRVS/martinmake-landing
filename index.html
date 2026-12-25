@@ -1443,7 +1443,7 @@
             </div>
           </div>
         </div>
-        <!-- MASTERING KIT: textos ES/EN y botón de compra en PW_KIT (script al final). Sin buy_url no hay botón. -->
+        <!-- MASTERING KIT: textos ES/EN y botón de compra en PW_KIT (script al final). A la venta en Lemon desde el 25-dic; sin buy_url se ve «Available soon». -->
         <div class="pw-kit" id="mastering-kit">
           <div class="pw-kit-copy">
             <span class="eyebrow"><i>NEW</i><span data-kt="eyebrow">Mastering Kit · six plugins</span></span>
@@ -1455,7 +1455,7 @@
             </div>
             <p class="pw-kit-cap" data-kt="cap_kit">The six plugins, one after the other, on the same song.</p>
             <div id="pw-kit-cta">
-              <span class="pw-kit-status" data-kt="soon">Available soon</span>
+              <a class="cta primary pw-kit-buy" href="https://padworks.lemonsqueezy.com/checkout/buy/df45a9fc-6276-4d54-aed9-322eded8c84a" rel="noopener">Get the kit · US$29 <span class="arrow">→</span></a>
             </div>
           </div>
           <div class="pw-kit-side">
@@ -2188,13 +2188,12 @@
 </script>
 <script>
 // PAD WORKS · MASTERING KIT. Todo lo que cambia del bloque #mastering-kit vive aquí.
-// · buy_url: el link del producto en la tienda. Vacío = no hay botón y se ve «Available soon».
-//   Se llena solo cuando el producto exista y se pueda comprar.
+// · buy_url: el link del producto en la tienda (Lemon, desde el 25-dic). Vacío = no hay botón y se ve «Available soon».
 // · price: el texto del precio para el botón (ej. 'US$29'). Vacío = el botón no muestra precio.
 // · Idioma: inglés; español con ?lang=es o si la página está en español (<html lang="es">).
 const PW_KIT = {
-  buy_url: '',
-  price: '',
+  buy_url: 'https://padworks.lemonsqueezy.com/checkout/buy/df45a9fc-6276-4d54-aed9-322eded8c84a',
+  price: 'US$29',
   texts: {
     en: {
       eyebrow: 'Mastering Kit · six plugins',
@@ -2234,6 +2233,10 @@ const PW_KIT = {
     a.className = 'cta primary pw-kit-buy'; a.href = PW_KIT.buy_url; a.rel = 'noopener';
     a.innerHTML = T.buy + (PW_KIT.price ? ' · ' + PW_KIT.price : '') + ' <span class="arrow">→</span>';
     document.getElementById('pw-kit-cta').replaceChildren(a);
+  } else {
+    const s = document.createElement('span');
+    s.className = 'pw-kit-status'; s.textContent = T.soon;
+    document.getElementById('pw-kit-cta').replaceChildren(s);
   }
 })();
 </script>
