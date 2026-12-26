@@ -31,8 +31,21 @@
   h1 { font-family: 'Archivo', sans-serif; font-weight: 900; font-size: clamp(56px, 10vw, 140px); letter-spacing: -0.055em; line-height: 0.9; margin: 14px 0 22px; }
   h1 .dot { color: var(--terra); }
   .lede { font-family: 'Archivo', sans-serif; font-weight: 500; font-size: clamp(19px, 2vw, 26px); line-height: 1.35; color: var(--fg-2); max-width: 38ch; }
-  .player { margin: 48px 0 14px; border-radius: 14px; overflow: hidden; border: 1px solid var(--rule); background: #000; aspect-ratio: 2200 / 940; }
-  .player video { width: 100%; height: 100%; object-fit: contain; }
+  /* Elixir in two parts: two cards, side by side on desktop, stacked on phones. No autoplay, nothing preloads. */
+  .film-parts { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; width: 100%; }
+  @media (max-width: 700px) { .film-parts { grid-template-columns: 1fr; gap: 26px; } }
+  .film-part .part-frame { position: relative; width: 100%; aspect-ratio: 2200 / 940; background: #000;
+    border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+  .film-part video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+  .film-part .part-tap { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; cursor: pointer; background: transparent; color: #fff; }
+  .film-part .part-tap span { position: absolute; left: 16px; bottom: 14px; width: 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center; background: rgba(14,10,7,0.62); border: 1px solid rgba(241,231,216,0.7); }
+  .film-part .part-tap:focus-visible { outline: 2px solid var(--terra); outline-offset: -4px; }
+  .film-part .part-tap svg { width: 20px; height: 20px; margin-left: 2px; }
+  .film-part .part-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 10px; }
+  .film-part .part-meta strong { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+  .film-part .part-meta span { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--mute); }
+  .film-parts { margin: 48px 0 14px; }
   .credit { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
   .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; margin: 90px 0 70px; }
   .about h2 { font-family: 'Archivo', sans-serif; font-size: 28px; letter-spacing: -0.02em; margin-bottom: 18px; }
@@ -59,15 +72,41 @@
 </header>
 
 <main>
-  <span class="eyebrow">Short film · 2026 · 4:45</span>
+  <span class="eyebrow">Short film · 2026 · 2 parts</span>
   <h1>Elixir Creator<span class="dot">.</span></h1>
   <p class="lede">In a world that gave its mind to the machines, one man carries the only intelligence that never connected.</p>
 
-  <div class="player">
-    <video aria-label="Elixir Creator, short film, 4:45" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="../media/elixir-poster.jpg" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KwMePO098EjmQSQeNF9ziQoN4h/3f68f36e-6586-4e42-abe2-fcc43a85b643.mp4">
-      Your browser can't play this video.
-    </video>
+  <div class="film-parts">
+    <figure class="film-part">
+      <div class="part-frame">
+        <video id="elixirPart1" aria-label="Elixir Creator, part 1, 2:50" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="../media/elixir-parte-1-poster.jpg" src="../media/elixir-parte-1.mp4?v=2">
+          Your browser can't play this video.
+        </video>
+        <button class="part-tap" type="button" aria-label="Play part 1, 2:50"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+      </div>
+      <figcaption class="part-meta"><strong>Part 1</strong><span>2:50</span></figcaption>
+    </figure>
+    <figure class="film-part">
+      <div class="part-frame">
+        <video id="elixirPart2" aria-label="Elixir Creator, part 2, 1:59" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="../media/elixir-parte-2-poster.jpg" src="../media/elixir-parte-2.mp4">
+          Your browser can't play this video.
+        </video>
+        <button class="part-tap" type="button" aria-label="Play part 2, 1:59"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+      </div>
+      <figcaption class="part-meta"><strong>Part 2</strong><span>1:59</span></figcaption>
+    </figure>
   </div>
+  <script>
+    // Elixir in two parts: the cover starts the video with sound and controls; starting one pauses the other.
+    (function () {
+      const vids = [...document.querySelectorAll('.film-part video')];
+      vids.forEach(v => {
+        const tap = v.parentElement.querySelector('.part-tap');
+        tap.addEventListener('click', () => { v.controls = true; tap.hidden = true; const p = v.play(); if (p) p.catch(() => {}); });
+        v.addEventListener('play', () => vids.forEach(o => { if (o !== v && !o.paused) o.pause(); }));
+      });
+    })();
+  </script>
   <span class="credit">Martin Make · Idea, script, music and production by Martín Campos</span>
 
   <section class="about">
@@ -79,7 +118,7 @@
     </div>
     <ul class="facts">
       <li><span>Format</span>Short film · teaser</li>
-      <li><span>Runtime</span>4:45</li>
+      <li><span>Runtime</span>Part 1 · 2:50 &nbsp; Part 2 · 1:59</li>
       <li><span>Language</span>English</li>
       <li><span>Made with</span>AI image and video models, edited in Showrunner</li>
       <li><span>Music</span>Original score</li>

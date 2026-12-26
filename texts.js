@@ -41,7 +41,7 @@ const HOME_ES = {
   intro_work: 'Ver el trabajo',
   card_elixir_alt: 'Primer plano de un rostro con un casco metálico gastado, de la película Elixir Creator',
   card_elixir: 'Una saga de ciencia ficción hecha con IA.',
-  card_elixir_tag: 'Película · 4:45',
+  card_elixir_tag: 'Película · 2 partes',
   card_wattai_alt: 'Una mano apunta la cámara de un teléfono a un refrigerador en una cocina oscura',
   card_wattai: 'En App Store y Google Play.',
   card_wattai_tag: 'App de consumo · publicada',
@@ -54,7 +54,10 @@ const HOME_ES = {
   // Elixir
   ex_lede: 'En un mundo que le entregó su mente a las máquinas, un hombre lleva la única inteligencia que nunca se conectó.',
   ex_sub: 'Una saga de ciencia ficción hecha con IA. Idea original, guion, música y producción de Martín Campos.',
-  ex_video: 'Elixir Creator, cortometraje, 4:45',
+  ex_v1: 'Elixir Creator, parte 1, 2:50', ex_v2: 'Elixir Creator, parte 2, 1:59',
+  ex_play1: 'Reproducir la parte 1, 2:50', ex_play2: 'Reproducir la parte 2, 1:59',
+  ex_part1: 'Parte 1', ex_part2: 'Parte 2',
+  ex_credit: 'Martin Make · 2026 · 2 partes',
   ex_more: 'Sobre la película y sus cuadros <span>→</span>',
 
   // Brandcut
@@ -89,7 +92,9 @@ const HOME_ES = {
   // Showrunner
   sr_eyebrow: '<i>03</i> Editor de video con IA',
   sr_lede: 'El editor detrás de Elixir y Brandcut. Hecho para aprender cómo se hace cine con IA.',
-  sr_video: 'Adelanto de Showrunner Editor',
+  sr_video: 'Demo de Showrunner Editor, 24 segundos',
+  sr_tour_video: 'Elixir en Showrunner Editor, demo recreada, 1:29',
+  sr_tour: 'Elixir en Showrunner Editor · Demo recreada · 1:29',
   sr_1: 'Edición inteligente', sr_1d: 'Una línea de tiempo que entiende planos, tomas y ritmo.',
   sr_2: 'Modelos integrados', sr_2d: 'Las herramientas de generación, conectadas directo a la edición.',
   sr_3: 'Storyboard y libro de marca', sr_3d: 'Del primer cuadro a un mundo consistente.',

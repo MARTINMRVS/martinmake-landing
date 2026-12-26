@@ -167,11 +167,12 @@
 <!-- Spanish texts, in <head> so the first paint is already in the visitor's language. -->
 <script src="texts.js"></script>
 <script>
-  // Language before anything is painted: the visitor's saved choice (shared with /brandcut/), otherwise the
+  // Language before anything is painted: ?lang=es or ?lang=en in the link, then the visitor's saved choice (shared with /brandcut/), otherwise the
   // browser's first language (Spanish if it starts with «es», English for anything else).
   (function () {
     var saved = null; try { saved = localStorage.getItem('mm-lang'); } catch (e) {}
     var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+    var link = /[?&]lang=(es|en)\b/.exec(location.search); if (link) saved = link[1];
     document.documentElement.lang = (saved === 'es' || saved === 'en') ? saved : (nav.indexOf('es') === 0 ? 'es' : 'en');
   })();
   // English is what index.html says; it is kept the first time an element is touched, to be able to go back.
@@ -226,7 +227,7 @@
     html { scroll-behavior: auto; }
     * { animation: none !important; transition: none !important; }
     /* animations are off, so show the final state of every .in-view reveal */
-    .film-head, .film-player, .hero-lockup, .hero-title, .hero-sub,
+    .film-head, .film-player, .film-parts, .hero-lockup, .hero-title, .hero-sub,
     .product-text, .product-visual, .pad, .services-head, .service-card,
     .services-cta, .about-inner { opacity: 1 !important; transform: none !important; }
     .lithic-stage .scan-line { stroke-dashoffset: 0 !important; }
@@ -1060,6 +1061,20 @@
   /* phones: keep the Elixir heading clear of the fixed right sticker rail */
   @media (max-width: 600px) { #elixir .film-head { padding-right: 72px; } }
   .film-player video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+  /* Elixir in two parts: two cards, side by side on desktop, stacked on phones. No autoplay, nothing preloads. */
+  .film-parts { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; width: 100%; }
+  @media (max-width: 700px) { .film-parts { grid-template-columns: 1fr; gap: 26px; } }
+  .film-part .part-frame { position: relative; width: 100%; aspect-ratio: 2200 / 940; background: #000;
+    border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+  .film-part video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+  .film-part .part-tap { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; cursor: pointer; background: transparent; color: #fff; }
+  .film-part .part-tap span { position: absolute; left: 16px; bottom: 14px; width: 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center; background: rgba(14,10,7,0.62); border: 1px solid rgba(241,231,216,0.7); }
+  .film-part .part-tap:focus-visible { outline: 2px solid var(--terra-2); outline-offset: -4px; }
+  .film-part .part-tap svg { width: 20px; height: 20px; margin-left: 2px; }
+  .film-part .part-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 10px; }
+  .film-part .part-meta strong { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+  .film-part .part-meta span { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--fg-mute); }
   .film-credit { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em;
     text-transform: uppercase; color: var(--fg-mute); }
 
@@ -1158,6 +1173,26 @@
   .pw-facts b { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terra-2); }
   .pw-facts span { font-size: 15px; color: var(--fg-2); line-height: 1.4; }
   .pw-products .actions { grid-column: 1 / -1; }
+  /* Pad Works · Mastering Kit (bloque nuevo; textos y compra en PW_KIT, al final del archivo) */
+  .pw-kit { margin-top: 80px; border-top: 1px solid var(--rule); padding-top: 56px; display: grid; grid-template-columns: 1fr 260px; gap: 40px; align-items: start; }
+  .pw-kit-copy h3 { font-family: 'Archivo', sans-serif; font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -0.03em; line-height: 1.05; font-weight: 800; margin: 14px 0 16px; max-width: 18ch; }
+  .pw-kit-copy p { color: var(--fg-2); font-size: 17px; line-height: 1.5; max-width: 52ch; }
+  .pw-kit-video { margin-top: 28px; border-radius: 14px; overflow: hidden; border: 1px solid var(--rule); background: #000; }
+  .pw-kit-video video { width: 100%; height: auto; display: block; }
+  .pw-kit-video .v-v { display: none; }
+  .pw-kit-cap { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-mute); margin-top: 10px; }
+  .pw-kit-status { margin-top: 22px; display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terra-2); border: 1px solid var(--terra); border-radius: 999px; padding: 9px 16px; }
+  .pw-kit-buy { margin-top: 22px; }
+  .pw-kit-side .pw-phone { aspect-ratio: 9/16; }
+  @media (max-width: 1024px) {
+    .pw-kit { grid-template-columns: 1fr; }
+    .pw-kit-side .pw-phone { max-width: 260px; }
+  }
+  @media (max-width: 768px) {
+    .pw-kit-video { max-width: 360px; }
+    .pw-kit-video .v-h { display: none; }
+    .pw-kit-video .v-v { display: block; }
+  }
 
   /* Showrunner (its own palette) */
   .pj--show { background: radial-gradient(120% 80% at 80% 0%, #1a0f3a 0%, #07060c 55%) , #07060c; }
@@ -1169,6 +1204,10 @@
   .sr-tools { list-style: none; display: flex; flex-direction: column; gap: 12px; }
   .sr-tools li { border-left: 2px solid #3b4bff; padding: 6px 0 6px 16px; display: flex; flex-direction: column; gap: 4px; }
   .sr-tools li:nth-child(2n) { border-color: #e3262b; }
+  .sr-tour { margin-top: 36px; }
+  .sr-tour .film-credit { margin-top: 10px; }
+  /* same width as the video column of the grid above (1.7fr of 2.7fr); full width where the grid stacks */
+  .sr-tour { max-width: calc((100% - 36px) * 1.7 / 2.7); }
   .sr-tools b { font-family: 'Archivo', sans-serif; font-size: 20px; letter-spacing: -0.02em; }
   .sr-tools span { font-size: 14px; color: #a9a6c4; line-height: 1.45; }
 
@@ -1245,6 +1284,7 @@
     .wf1 { width: 42vw; left: -12vw; }
     .wf2 { width: 38vw; right: -10vw; }
     .wf3 { width: 34vw; left: 70vw; }
+    .sr-tour { max-width: none; }
     .pw-layers, .pw-row, .sr-grid, .wt-grid, .lt-grid, .ec-grid, .ph-demo, .ph-pair { grid-template-columns: 1fr; }
     .pw-row .pw-phone { max-width: 260px; }
     .pw-products, .pw-facts { grid-template-columns: 1fr; }
@@ -1381,7 +1421,7 @@
       <div class="proof" id="work">
         <a class="proof-card" href="#elixir">
           <img src="media/elixir-poster.jpg" alt="Close-up of a face in a battered metal helmet, from the film Elixir Creator" data-t-alt="card_elixir_alt" width="1280" height="720">
-          <div><b>Elixir Creator</b><span data-t="card_elixir">A sci-fi saga made with AI.</span><em data-t="card_elixir_tag">Film · 4:45</em></div>
+          <div><b>Elixir Creator</b><span data-t="card_elixir">A sci-fi saga made with AI.</span><em data-t="card_elixir_tag">Film · 2 parts</em></div>
         </a>
         <a class="proof-card" href="#wattai">
           <img src="media/wattai.webp" alt="A hand pointing a phone camera at a refrigerator in a dark kitchen" data-t-alt="card_wattai_alt" width="2400" height="1350" style="object-position:32% 50%">
@@ -1410,12 +1450,38 @@
           <p class="film-sub" data-t="ex_sub">A sci-fi saga made with AI. Original idea, script, music and production by Martín Campos.</p>
         </div>
       </div>
-      <div class="film-player">
-        <video id="elixirVideo" aria-label="Elixir Creator, short film, 4:45" data-t-aria="ex_video" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/elixir-poster.jpg" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KwMePO098EjmQSQeNF9ziQoN4h/3f68f36e-6586-4e42-abe2-fcc43a85b643.mp4">
-          Your browser can't play this video.
-        </video>
+      <div class="film-parts">
+        <figure class="film-part">
+          <div class="part-frame">
+            <video id="elixirPart1" aria-label="Elixir Creator, part 1, 2:50" data-t-aria="ex_v1" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/elixir-parte-1-poster.jpg" src="media/elixir-parte-1.mp4?v=2">
+              Your browser can't play this video.
+            </video>
+            <button class="part-tap" type="button" aria-label="Play part 1, 2:50" data-t-aria="ex_play1"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+          </div>
+          <figcaption class="part-meta"><strong data-t="ex_part1">Part 1</strong><span>2:50</span></figcaption>
+        </figure>
+        <figure class="film-part">
+          <div class="part-frame">
+            <video id="elixirPart2" aria-label="Elixir Creator, part 2, 1:59" data-t-aria="ex_v2" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/elixir-parte-2-poster.jpg" src="media/elixir-parte-2.mp4">
+              Your browser can't play this video.
+            </video>
+            <button class="part-tap" type="button" aria-label="Play part 2, 1:59" data-t-aria="ex_play2"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+          </div>
+          <figcaption class="part-meta"><strong data-t="ex_part2">Part 2</strong><span>1:59</span></figcaption>
+        </figure>
       </div>
-      <div class="film-foot"><span class="film-credit">Martin Make · 2026 · 4:45</span><a class="film-more" href="elixir/" data-t-html="ex_more">About the film &amp; stills <span>→</span></a></div>
+<script>
+  // Elixir in two parts: the cover starts the video with sound and controls; starting one pauses the other.
+  (function () {
+    const vids = [...document.querySelectorAll('.film-part video')];
+    vids.forEach(v => {
+      const tap = v.parentElement.querySelector('.part-tap');
+      tap.addEventListener('click', () => { v.controls = true; tap.hidden = true; const p = v.play(); if (p) p.catch(() => {}); });
+      v.addEventListener('play', () => vids.forEach(o => { if (o !== v && !o.paused) o.pause(); }));
+    });
+  })();
+</script>
+      <div class="film-foot"><span class="film-credit" data-t="ex_credit">Martin Make · 2026 · 2 parts</span><a class="film-more" href="elixir/" data-t-html="ex_more">About the film &amp; stills <span>→</span></a></div>
     </div>
   </section>
 
@@ -1483,6 +1549,28 @@
             </div>
           </div>
         </div>
+        <!-- MASTERING KIT: textos ES/EN y botón de compra en PW_KIT (script al final). A la venta en Lemon desde el 25-dic; sin buy_url se ve «Available soon». -->
+        <div class="pw-kit" id="mastering-kit">
+          <div class="pw-kit-copy">
+            <span class="eyebrow"><i data-kt="new">NEW</i><span data-kt="eyebrow">Mastering Kit · six plugins</span></span>
+            <h3 data-kt="title">Your mix is done. Six tools to finish it.</h3>
+            <p data-kt="lede">Input level, harsh notes, glue, presence, width and loudness. One window and one job each, in the order you need them. VST3 / AU for macOS.</p>
+            <div class="pw-kit-video mm-rv">
+              <video class="v-h" controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-kit-h-poster.jpg" src="media/padworks-kit-h.mp4" data-kt-aria="video_kit"></video>
+              <video class="v-v" controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-kit-v-poster.jpg" src="media/padworks-kit-v.mp4" data-kt-aria="video_kit"></video>
+            </div>
+            <p class="pw-kit-cap" data-kt="cap_kit">The six plugins, one after the other, on the same song.</p>
+            <div id="pw-kit-cta">
+              <a class="cta primary pw-kit-buy" href="https://padworks.lemonsqueezy.com/checkout/buy/df45a9fc-6276-4d54-aed9-322eded8c84a" rel="noopener">Get the kit · US$29 <span class="arrow">→</span></a>
+            </div>
+          </div>
+          <div class="pw-kit-side">
+            <div class="pw-phone mm-rv">
+              <video controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-balanze-el-auto-poster.jpg" src="media/padworks-balanze-el-auto.mp4" data-kt-aria="video_auto"></video>
+            </div>
+            <p class="pw-kit-cap" data-kt="cap_auto">BALANZE 2.1 · Sounded great in the studio. Then you played it in the car.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1519,7 +1607,7 @@
         </div>
         <div class="sr-grid">
           <div class="sr-video mm-rv">
-            <video aria-label="Showrunner Editor teaser" data-t-aria="sr_video" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/showrunner-poster.jpg" src="media/showrunner-teaser.mp4"></video>
+            <video aria-label="Showrunner Editor demo, 24 seconds" data-t-aria="sr_video" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/showrunner-test3-poster.jpg" src="media/showrunner-test3.mp4"></video>
           </div>
           <ul class="sr-tools">
             <li class="mm-rv"><b data-t="sr_1">Smart editing</b><span data-t="sr_1d">A timeline that understands shots, takes and rhythm.</span></li>
@@ -1528,6 +1616,22 @@
             <li class="mm-rv"><b data-t="sr_4">Presentations</b><span data-t="sr_4d">The same engine drives live shows on LED screens.</span></li>
           </ul>
         </div>
+        <!-- Elixir in Showrunner Editor: a re-created demo (the editor's replies in it are scripted, so the text never
+             says the agent really answered or worked). To change it: replace media/showrunner-elixir-recorrido.mp4 and its
+             poster, and update the duration in the aria-label and in the caption. -->
+        <div class="sr-tour mm-rv">
+          <div class="sr-video">
+            <video aria-label="Elixir in Showrunner Editor, re-created demo, 1:29" data-t-aria="sr_tour_video" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/showrunner-elixir-recorrido-poster.jpg" src="media/showrunner-elixir-recorrido.mp4"></video>
+          </div>
+          <p class="film-credit" data-t="sr_tour">Elixir in Showrunner Editor · Re-created demo · 1:29</p>
+        </div>
+        <script>
+          // Showrunner section only: starting one of its two videos pauses the other.
+          (function () {
+            const vids = [...document.querySelectorAll('#showrunner .sr-video video')];
+            vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => { if (o !== v && !o.paused) o.pause(); })));
+          })();
+        </script>
       </div>
     </section>
 
@@ -1823,7 +1927,7 @@
     const all = (sel) => Array.from(document.querySelectorAll(sel));
     const intro = all('.intro-title, .intro-sub, .intro-actions, .proof');
     const items = [
-      { el: document.querySelector('.sticker.s-cap'), over: intro.concat(all('#elixir .film-player, #elixir .film-credit')) },
+      { el: document.querySelector('.sticker.s-cap'), over: intro.concat(all('#elixir .film-parts, #elixir .film-credit, #elixir .film-more')) },
       { el: document.querySelector('.sticker-rail'), over: intro }
     ].filter(i => i.el);
     const PAD = 12;
@@ -2192,6 +2296,65 @@
   // discourage downloading media
   document.addEventListener('contextmenu', e => { if (e.target.closest('img, video')) e.preventDefault(); });
   document.addEventListener('dragstart', e => { if (e.target.closest('img, video')) e.preventDefault(); });
+})();
+</script>
+<script>
+// PAD WORKS · MASTERING KIT. Todo lo que cambia del bloque #mastering-kit vive aquí.
+// · buy_url: el link del producto en la tienda (Lemon, desde el 25-dic). Vacío = no hay botón y se ve «Available soon».
+// · price: el texto del precio para el botón (ej. 'US$29'). Vacío = el botón no muestra precio.
+// · Idioma: el de la página (<html lang>), y se vuelve a escribir cuando se toca ES / EN. Un link con ?lang=es abre toda la página en español.
+const PW_KIT = {
+  buy_url: 'https://padworks.lemonsqueezy.com/checkout/buy/df45a9fc-6276-4d54-aed9-322eded8c84a',
+  price: 'US$29',
+  texts: {
+    en: {
+      new: 'NEW',
+      eyebrow: 'Mastering Kit · six plugins',
+      title: 'Your mix is done. Six tools to finish it.',
+      lede: 'Input level, harsh notes, glue, presence, width and loudness. One window and one job each, in the order you need them. VST3 / AU for macOS.',
+      cap_kit: 'The six plugins, one after the other, on the same song.',
+      cap_auto: 'BALANZE 2.1 · Sounded great in the studio. Then you played it in the car.',
+      soon: 'Available soon',
+      buy: 'Get the kit',
+      video_kit: 'Mastering Kit video: the six plugins on the same song, with sound',
+      video_auto: 'BALANZE 2.1 video «El auto», with sound'
+    },
+    es: {
+      new: 'NUEVO',
+      eyebrow: 'Mastering Kit · seis plugins',
+      title: 'Tu mezcla está lista. Seis herramientas para terminarla.',
+      lede: 'Nivel de entrada, notas que molestan, cohesión, presencia, ancho y volumen. Una ventana y una tarea cada uno, en el orden que los necesites. VST3 / AU para macOS.',
+      cap_kit: 'Los seis plugins, uno tras otro, sobre la misma canción.',
+      cap_auto: 'BALANZE 2.1 · Sonaba increíble en el estudio. Después la pusiste en el auto.',
+      soon: 'Muy pronto',
+      buy: 'Comprar el kit',
+      video_kit: 'Video del Mastering Kit: los seis plugins sobre la misma canción, con sonido',
+      video_auto: 'Video de BALANZE 2.1 «El auto», con sonido'
+    }
+  }
+};
+(function () {
+  const box = document.getElementById('mastering-kit');
+  if (!box) return;
+  function fill() {
+    const lang = document.documentElement.lang === 'es' ? 'es' : 'en';
+    const T = Object.assign({}, PW_KIT.texts.en, PW_KIT.texts[lang]);
+    box.lang = lang;
+    box.querySelectorAll('[data-kt]').forEach(el => { el.textContent = T[el.dataset.kt]; });
+    box.querySelectorAll('[data-kt-aria]').forEach(el => { el.setAttribute('aria-label', T[el.dataset.ktAria]); });
+    if (/^https:\/\//.test(PW_KIT.buy_url)) {
+      const a = document.createElement('a');
+      a.className = 'cta primary pw-kit-buy'; a.href = PW_KIT.buy_url; a.rel = 'noopener';
+      a.innerHTML = T.buy + (PW_KIT.price ? ' · ' + PW_KIT.price : '') + ' <span class="arrow">→</span>';
+      document.getElementById('pw-kit-cta').replaceChildren(a);
+    } else {
+      const s = document.createElement('span');
+      s.className = 'pw-kit-status'; s.textContent = T.soon;
+      document.getElementById('pw-kit-cta').replaceChildren(s);
+    }
+  }
+  fill();
+  document.addEventListener('langchange', fill);
 })();
 </script>
 </body>
