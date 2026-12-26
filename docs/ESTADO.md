@@ -54,3 +54,5 @@ NOCHE 23-12 · PASO 3: CERRADO · 23:12
 - `/private/tmp/claude-501/s/019581768762/scratchpad/`: perfiles `prof_*` de Chrome, `cand/`, `j/`, `live/`, registros del vigilante y servidor, `cdp.mjs` y scripts (temporales de la sesión).
 - `~/Documents/martinmake-sitio-liviano/` (copia del sitio con los 7 videos livianos) y `~/Documents/martinmake-videos-livianos/` (videos y hojas de comparación): se conservan hasta que Martín decida.
 - Worktrees en `~/Documents/martinmake-landing.wt/` (`pubv`, `vp`, `wa`, `tit`, `lista`, `junta`, `c2`, `estado`, …) y la carpeta `~/Documents/martinmake-landing.wt/pv70` no existe (no se creó).
+
+- ORDEN 112: CERRADA
