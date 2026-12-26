@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-t="meta_title">Martin Make — AI tools, apps and films by Martín Campos | Santiago, Chile</title>
-<meta name="description" data-t-content="meta_description" content="Martín Campos's studio in Santiago, Chile: AI tools, apps and films. Elixir Creator, Brandcut reels, Pad Works audio plugins, Showrunner, Wattai and Lithic.">
+<title>Martin Make — AI tools, apps and films by Martín Campos | Santiago, Chile</title>
+<meta name="description" content="Martín Campos's studio in Santiago, Chile: AI tools, apps and films. Elixir Creator, Brandcut reels, Pad Works audio plugins, Showrunner, Wattai and Lithic.">
 <meta name="author" content="Martín Campos">
 
 <!-- Open Graph -->
@@ -14,8 +14,7 @@
 <meta property="og:url" content="https://martinmake.com">
 <meta property="og:image" content="https://martinmake.com/media/og-martinmake.jpg">
 <meta property="og:site_name" content="Martin Make">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="es_CL">
+<meta property="og:locale" content="es_CL">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
@@ -164,40 +163,6 @@
 }
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<!-- Spanish texts, in <head> so the first paint is already in the visitor's language. -->
-<script src="texts.js"></script>
-<script>
-  // Language before anything is painted: ?lang=es or ?lang=en in the link, then the visitor's saved choice (shared with /brandcut/), otherwise the
-  // browser's first language (Spanish if it starts with «es», English for anything else).
-  (function () {
-    var saved = null; try { saved = localStorage.getItem('mm-lang'); } catch (e) {}
-    var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
-    var link = /[?&]lang=(es|en)\b/.exec(location.search); if (link) saved = link[1];
-    document.documentElement.lang = (saved === 'es' || saved === 'en') ? saved : (nav.indexOf('es') === 0 ? 'es' : 'en');
-  })();
-  // English is what index.html says; it is kept the first time an element is touched, to be able to go back.
-  // Runs right after the first screen and again at the end of the page.
-  window.fillTexts = (function () {
-    const en = new Map();
-    const KINDS = [
-      ['data-t', el => el.textContent, (el, v) => { el.textContent = v; }],
-      ['data-t-html', el => el.innerHTML, (el, v) => { el.innerHTML = v; }],
-      ['data-t-alt', el => el.getAttribute('alt'), (el, v) => el.setAttribute('alt', v)],
-      ['data-t-aria', el => el.getAttribute('aria-label'), (el, v) => el.setAttribute('aria-label', v)],
-      ['data-t-content', el => el.getAttribute('content'), (el, v) => el.setAttribute('content', v)]
-    ];
-    return function () {
-      const es = document.documentElement.lang === 'es' && typeof HOME_ES !== 'undefined' ? HOME_ES : {};
-      KINDS.forEach(([attr, get, set]) => document.querySelectorAll('[' + attr + ']').forEach(el => {
-        if (!en.has(el)) en.set(el, {});
-        const orig = en.get(el);
-        if (!(attr in orig)) orig[attr] = get(el);
-        const v = es[el.getAttribute(attr)] || orig[attr];
-        if (get(el) !== v) set(el, v);
-      }));
-    };
-  })();
-</script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -238,7 +203,7 @@
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     padding: 18px 40px;
     display: flex; justify-content: space-between; align-items: center;
-    background: rgba(14,10,7,0.92); /* legible over the light sections too */
+    background: rgba(14,10,7,0.55);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(42,32,24,0.5);
   }
@@ -276,14 +241,7 @@
     content:''; position:absolute; left:0; right:0; bottom:-2px;
     height:1px; background: var(--terra-2);
   }
-  .nav ul .contact { color: var(--fg); }
-  .nav-right { display: flex; align-items: center; gap: 10px; }
-  .menu-toggle { display:none; background:none; border:none; color:var(--fg); font-size: 22px; cursor:pointer; width: 44px; height: 44px; margin-right: -12px; }
-  /* ES / EN switch (same as /brandcut/) */
-  .lang { display: inline-flex; padding: 2px; border-radius: 999px; border: 1px solid var(--rule); background: rgba(14,10,7,0.6); }
-  .lang button { min-width: 40px; padding: 9px 10px; border: 0; border-radius: 999px; background: transparent; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--fg-2); cursor: pointer; }
-  .lang button[aria-pressed="true"] { background: var(--fg); color: #15110d; }
-  .lang button:focus-visible, .menu-toggle:focus-visible, .proof-card:focus-visible { outline: 2px solid var(--terra-2); outline-offset: 2px; }
+  .menu-toggle { display:none; background:none; border:none; color:var(--fg); font-size: 22px; cursor:pointer; }
 
   /* ─── Sticker column (right rail) ─── */
   .sticker-rail {
@@ -333,10 +291,8 @@
     cursor: default;
     transition: opacity 240ms ease-out;
   }
-  /* hidden while it would sit on top of the first screen or the Elixir player / credit line */
+  /* hidden while it would sit on top of the Elixir player / credit line */
   .sticker.s-cap.is-hidden { opacity: 0; pointer-events: none; }
-  .sticker-rail { transition: opacity 240ms ease-out, visibility 240ms; }
-  .sticker-rail.is-hidden { opacity: 0; visibility: hidden; }
   @media (max-width: 900px) {
     .sticker-rail { right: 10px; gap: 12px; top: 72px; }
     .sticker.s-riso { width: 40px; height: 40px; }
@@ -348,20 +304,22 @@
   @media (max-width: 600px) {
     .sticker-rail .s-glt, .sticker-rail .s-liq, .sticker-rail .s-pix { display: none; }
   }
-  @media (max-width: 900px) {
-    .nav ul { gap: 18px; letter-spacing: 0.1em; }
+  /* 10 links: tighten the inline menu so it still fits before the hamburger kicks in */
+  @media (max-width: 1100px) {
+    .nav ul { gap: 16px; letter-spacing: 0.1em; }
+  }
+  @media (max-width: 860px) {
+    .nav ul { gap: 12px; letter-spacing: 0.06em; }
   }
   @media (max-width: 768px) {
     header.nav { padding: 14px 20px; }
     .nav ul { display: none; }
     .nav ul.open {
-      display: flex; flex-direction: column; gap: 0;
+      display: flex; flex-direction: column; gap: 12px;
       position: absolute; top: 100%; left: 0; right: 0;
-      background: rgba(14,10,7,0.98); backdrop-filter: blur(14px);
-      padding: 10px 20px 16px; border-bottom: 1px solid var(--rule);
+      background: rgba(14,10,7,0.95); backdrop-filter: blur(14px);
+      padding: 20px; border-bottom: 1px solid var(--rule);
     }
-    .nav ul.open a { display: block; padding: 15px 0; font-size: 13px; }
-    .nav ul.open a.active::after { display: none; }
     .menu-toggle { display: block; }
   }
 
@@ -826,7 +784,7 @@
   /* ─── Service card click affordance ─── */
   .service-card { cursor: pointer; }
   .service-card::after {
-    content: 'See the process →';
+    content: 'Ver journey →';
     position: absolute; bottom: 18px; right: 22px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
@@ -834,7 +792,6 @@
     opacity: 0; transform: translateX(-6px);
     transition: opacity 220ms ease-out, transform 220ms ease-out;
   }
-  html[lang="es"] .service-card::after { content: 'Ver journey →'; }
   .service-card:hover::after,
   .service-card:focus-visible::after { opacity: 1; transform: translateX(0); }
   .service-card:focus-visible {
@@ -1000,44 +957,6 @@
     .jm-close:hover { transform: none; }
   }
 
-  /* ════════ FIRST SCREEN ════════ */
-  .intro { background: var(--bg); padding-top: 112px; padding-bottom: 40px; }
-  .intro-kicker { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-mute); margin-bottom: 16px; }
-  .intro-title { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(34px, 5vw, 72px); line-height: 1; letter-spacing: -0.035em; max-width: 21ch; text-wrap: balance; }
-  .intro-title .dot { color: var(--terra); }
-  .intro-sub { margin-top: 16px; font-size: clamp(16px, 1.6vw, 22px); line-height: 1.5; color: var(--fg-2); }
-  .intro-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-  .proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 32px; scroll-margin-top: 100px; }
-  .proof-card { display: block; background: var(--bg-2); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; color: inherit; text-decoration: none; transition: border-color 200ms, transform 200ms; }
-  .proof-card:hover { border-color: var(--terra); transform: translateY(-2px); }
-  .proof-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #000; }
-  .proof-card div { padding: 14px 16px 16px; }
-  .proof-card b { display: block; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
-  .proof-card span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--fg-2); }
-  .proof-card em { display: block; margin-top: 8px; font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; line-height: 1.5; text-transform: uppercase; color: var(--fg-mute); }
-  @media (min-width: 901px) and (max-height: 800px) { /* laptops: the four cards still fit */
-    .intro { padding-top: 96px; padding-bottom: 20px; }
-    .intro-title { font-size: clamp(34px, 3.8vw, 52px); }
-    .intro-sub { margin-top: 12px; font-size: 18px; }
-    .intro-actions { margin-top: 18px; }
-    .proof { margin-top: 24px; }
-  }
-  @media (max-width: 900px) { .proof { gap: 12px; } .proof-card div { padding: 12px 12px 14px; } .proof-card b { font-size: 17px; } .proof-card span { font-size: 13px; } }
-  @media (max-width: 699px) { .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 520px) {
-    .intro { padding-top: 92px; padding-bottom: 28px; }
-    .intro-kicker { margin-bottom: 10px; }
-    .intro-sub { margin-top: 10px; }
-    .intro-actions { margin-top: 16px; gap: 10px; }
-    .intro-actions .cta { padding: 12px 18px; }
-    /* the four cards as a list, so they all fit on the first screen */
-    .proof { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 18px; }
-    .proof-card { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; border-radius: 12px; }
-    .proof-card img { height: 84px; aspect-ratio: auto; }
-    .proof-card div { padding: 9px 12px; }
-    .proof-card b { font-size: 16px; } .proof-card span { font-size: 13px; margin-top: 2px; } .proof-card em { display: none; }
-  }
-
   /* ════════ ELIXIR CREATOR (film) ════════ */
   #elixir { background: #000; }
   .film { display: flex; flex-direction: column; gap: 28px; }
@@ -1115,7 +1034,6 @@
   .wf3 { width: 15vw; aspect-ratio: 3/2; left: 9vw; top: 128vh; }
   .work-inner { position: relative; z-index: 1; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 26px; will-change: transform, opacity; }
   .work-word { font-family: 'Archivo', sans-serif; font-weight: 900; font-size: clamp(84px, 16vw, 240px); letter-spacing: -0.06em; line-height: 0.85; color: #15110d; }
-  html[lang="es"] .work-word { font-size: clamp(60px, 14.5vw, 216px); }
   .work-word .dot, .pj-name .dot { color: var(--terra); }
   .work-lede { font-family: 'Archivo', sans-serif; font-weight: 500; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.35; max-width: 44ch; color: #3a2e22; }
   .work-stack { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 760px; margin-top: 8px; }
@@ -1144,10 +1062,6 @@
   .pj--paper .eyebrow { color: #8a7a66; }
   .pj-cover { padding: 0; min-height: auto; display: block; }
   .pj-cover-img { width: 100%; height: auto; display: block; }
-  .pj-cover-es { display: none; }
-  html[lang="es"] .pj-cover-img { display: none; }
-  html[lang="es"] .pj-cover-es { display: grid; place-items: center; aspect-ratio: 16 / 9; font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 12.6vw; line-height: 1; letter-spacing: -0.045em; text-transform: uppercase; color: #2f2e2e;
-    background: radial-gradient(44% 7% at 50% 60%, rgba(255,170,80,0.75), transparent 70%), radial-gradient(70% 60% at 50% 45%, #fbeed8, #e3cdb0); }
   .pj-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 56px; }
   .pj-name { font-family: 'Archivo', sans-serif; font-weight: 900; font-size: clamp(64px, 11vw, 176px); letter-spacing: -0.055em; line-height: 0.88; }
   .pj-lede { font-family: 'Archivo', sans-serif; font-weight: 500; font-size: clamp(19px, 2vw, 28px); line-height: 1.3; max-width: 34ch; color: var(--fg-2); }
@@ -1294,12 +1208,7 @@
     .pj { padding-top: 100px; padding-bottom: 80px; }
     .thread { display: none; }
   }
-  @media (max-width: 600px) {
-    .pj-head { padding-right: 64px; }
-    /* long words that ran past the edge of the phone */
-    #showrunner .pj-name, #eventclick .pj-name { font-size: clamp(48px, 14.6vw, 80px); }
-    html[lang="en"] .work-word { font-size: 20.5vw; }
-  }
+  @media (max-width: 600px) { .pj-head { padding-right: 64px; } }
   @media (prefers-reduced-motion: reduce) {
     .mm-rv { opacity: 1 !important; transform: none !important; }
     .mm-work { height: auto; }
@@ -1312,42 +1221,42 @@
 <body>
 
 <header class="nav" data-screen-label="Header">
-  <a href="#top" class="brand" aria-label="Martin Make home" data-t-aria="nav_home">
+  <a href="#elixir" class="brand" aria-label="Martin Make home">
     <img class="brand-mark" src="favicon.svg" alt="" width="38" height="38">
     <div class="brand-text">
       <span class="small">MARTIN</span>
       <span class="big">Make.</span>
     </div>
   </a>
+  <button class="menu-toggle" aria-label="Open menu" id="menuToggle">☰</button>
   <ul id="navList">
-    <li><a href="#work" data-target="work" data-t="nav_work">Work</a></li>
+    <li><a href="#elixir" data-target="elixir">Elixir</a></li>
     <li><a href="#brandcut" data-target="brandcut">Brandcut</a></li>
-    <li><a href="#services" data-target="services" data-t="nav_services">Services</a></li>
-    <li><a href="#about" data-target="about" data-t="nav_about">About</a></li>
-    <li><a href="#contact" class="contact" data-t="nav_contact">Contact →</a></li>
+    <li><a href="#work" data-target="work">Work</a></li>
+    <li><a href="#projects" data-target="projects">Projects</a></li>
+    <li><a href="#showrunner" data-target="showrunner">Showrunner</a></li>
+    <li><a href="#wattai" data-target="wattai">Wattai</a></li>
+    <li><a href="#lithic" data-target="lithic">Lithic</a></li>
+    <li><a href="#photos" data-target="photos">Photo station</a></li>
+    <li><a href="#services" data-target="services">Services</a></li>
+    <li><a href="#about" data-target="about">About</a></li>
+    <li><a href="#contact">Contact →</a></li>
   </ul>
-  <div class="nav-right">
-    <div class="lang" role="group" aria-label="Language / Idioma" data-t-aria="nav_lang">
-      <button type="button" lang="es" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
-      <button type="button" lang="en" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
-    </div>
-    <button class="menu-toggle" type="button" aria-label="Open menu" data-t-aria="nav_menu" aria-expanded="false" aria-controls="navList" id="menuToggle">☰</button>
-  </div>
 </header>
 
-<div class="sticker-rail" aria-label="Shortcuts" data-t-aria="rail">
-  <!-- B2 RISO → Elixir -->
-  <button class="sticker s-riso" data-rotation="-7deg" aria-label="Elixir Creator, the film" data-t-aria="st_elixir" onclick="location.href='elixir/'">
+<div class="sticker-rail" aria-label="Stickers de navegación">
+  <!-- B2 RISO → services -->
+  <button class="sticker s-riso" data-rotation="-7deg" aria-label="Elixir Creator — the film" onclick="location.href='elixir/'">
     <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
       <rect x="14" y="14" width="292" height="292" rx="22" fill="#f6efe2"/>
       <g style="mix-blend-mode:multiply" opacity="0.85"><text x="156" y="180" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="200" letter-spacing="-12" fill="#3aa6c7">MM</text></g>
       <g style="mix-blend-mode:multiply" opacity="0.85"><text x="166" y="186" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="200" letter-spacing="-12" fill="#cf6e46">MM</text></g>
       <text x="30" y="262" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" letter-spacing="3" fill="#15110d">ELIXIR</text>
-      <text x="30" y="282" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" letter-spacing="3" fill="#cf6e46" data-t="st_elixir_film">THE FILM →</text>
+      <text x="30" y="282" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" letter-spacing="3" fill="#cf6e46">THE FILM →</text>
     </svg>
   </button>
 
-  <!-- A3 CIRCULAR → Pad Works -->
+  <!-- A3 CIRCULAR → about -->
   <button class="sticker s-circ" data-rotation="6deg" aria-label="Pad Works" onclick="document.getElementById('padworks').scrollIntoView({behavior:'smooth'})">
     <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
       <circle cx="160" cy="160" r="150" fill="#f6efe2"/>
@@ -1359,8 +1268,8 @@
     </svg>
   </button>
 
-  <!-- B1 LIQUID → Wattai -->
-  <button class="sticker s-liq" data-rotation="-4deg" aria-label="Wattai" onclick="document.getElementById('wattai').scrollIntoView({behavior:'smooth'})">
+  <!-- B1 LIQUID → wattai -->
+  <button class="sticker s-liq" data-rotation="-4deg" aria-label="Showrunner" onclick="document.getElementById('showrunner').scrollIntoView({behavior:'smooth'})">
     <svg viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg">
       <defs><linearGradient id="lavaLand" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff7a3d"/><stop offset="55%" stop-color="#cf6e46"/><stop offset="100%" stop-color="#a85433"/></linearGradient></defs>
       <path d="M40 30 L280 30 Q300 30 300 50 L300 200 Q300 215 296 222 Q288 240 270 250 Q258 256 252 270 Q245 290 250 305 Q255 318 244 322 Q232 326 224 314 Q216 302 218 286 Q220 268 208 264 Q196 260 188 274 Q180 290 178 308 Q176 322 162 322 Q148 322 148 304 Q148 286 138 282 Q124 278 116 296 Q110 312 96 312 Q82 312 84 296 Q86 280 76 274 Q60 268 52 250 Q40 230 40 210 L40 50 Q40 30 40 30 Z" fill="url(#lavaLand)" stroke="#15110d" stroke-width="3"/>
@@ -1368,8 +1277,8 @@
     </svg>
   </button>
 
-  <!-- B5 GLITCH → Showrunner -->
-  <button class="sticker s-glt" data-rotation="3deg" aria-label="Showrunner" onclick="document.getElementById('showrunner').scrollIntoView({behavior:'smooth'})">
+  <!-- B5 GLITCH → lithic -->
+  <button class="sticker s-glt" data-rotation="3deg" aria-label="Wattai" onclick="document.getElementById('wattai').scrollIntoView({behavior:'smooth'})">
     <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
       <rect x="0" y="0" width="480" height="280" rx="16" fill="#0a0a0e"/>
       <g font-family="Archivo, sans-serif" font-weight="900" font-size="140" letter-spacing="-6" text-anchor="middle">
@@ -1380,7 +1289,7 @@
     </svg>
   </button>
 
-  <!-- B3 8-BIT → Lithic -->
+  <!-- B3 8-BIT → padworks -->
   <button class="sticker s-pix" data-rotation="-5deg" aria-label="Lithic" onclick="document.getElementById('lithic').scrollIntoView({behavior:'smooth'})">
     <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
       <rect x="0" y="0" width="320" height="320" rx="14" fill="#f6efe2"/>
@@ -1401,73 +1310,41 @@
   <svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg">
     <rect x="6" y="6" width="468" height="148" rx="22" fill="#f6efe2"/>
     <rect x="22" y="22" width="436" height="116" rx="14" fill="none" stroke="#15110d" stroke-width="2"/>
-    <text x="240" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="20" letter-spacing="3" fill="#6b5d4c" data-t="st_made">— MADE BY —</text>
+    <text x="240" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="20" letter-spacing="3" fill="#6b5d4c">— MADE BY —</text>
     <text x="240" y="108" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="36" letter-spacing="-1.5" fill="#15110d">Martín <tspan fill="#cf6e46" font-weight="800">Campos.</tspan></text>
   </svg>
 </div>
 
 <main>
 
-  <!-- ═══ FIRST SCREEN · who, what, proof, contact ═══ -->
-  <section id="top" class="intro" data-screen-label="Intro">
-    <div class="container">
-      <p class="intro-kicker">Martin Make</p>
-      <h1 class="intro-title"><span data-t="intro_title">AI tools, apps and films by Martín Campos</span><span class="dot">.</span></h1>
-      <p class="intro-sub" data-t="intro_sub">Studio in Santiago, Chile. Designed and built end to end.</p>
-      <div class="intro-actions">
-        <a class="cta primary" href="#contact"><span data-t="intro_contact">Contact</span> <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="cta" href="#work"><span data-t="intro_work">See the work</span> <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="proof" id="work">
-        <a class="proof-card" href="#elixir">
-          <img src="media/elixir-poster.jpg" alt="Close-up of a face in a battered metal helmet, from the film Elixir Creator" data-t-alt="card_elixir_alt" width="1280" height="720">
-          <div><b>Elixir Creator</b><span data-t="card_elixir">A sci-fi saga made with AI.</span><em data-t="card_elixir_tag">Film · 2 parts</em></div>
-        </a>
-        <a class="proof-card" href="#wattai">
-          <img src="media/wattai.webp" alt="A hand pointing a phone camera at a refrigerator in a dark kitchen" data-t-alt="card_wattai_alt" width="2400" height="1350" style="object-position:32% 50%">
-          <div><b>Wattai</b><span data-t="card_wattai">On the App Store and Google Play.</span><em data-t="card_wattai_tag">Consumer app · live</em></div>
-        </a>
-        <a class="proof-card" href="#padworks">
-          <img src="media/growl-3d-w800.webp" alt="The GROWL audio plugin shown as hardware, exploded into its layers" data-t-alt="card_pw_alt" width="800" height="450" style="object-position:12% 50%">
-          <div><b>Pad Works</b><span>VST3 · AU · macOS</span><em data-t="card_pw_tag">Audio software · end to end</em></div>
-        </a>
-        <a class="proof-card" href="#brandcut">
-          <img src="brandcut/media/promo/hero_brandcut_poster.jpg" alt="Frame from the Brandcut video: an old computer monitor with smoke rising from it" data-t-alt="card_bc_alt" width="720" height="1280" style="object-position:50% 38%">
-          <div><b>Brandcut</b><span data-t="card_bc">In minutes, you get a reel with your brand.</span><em data-t="card_bc_tag">Reels for your brand</em></div>
-        </a>
-      </div>
-    </div>
-  </section>
-  <script>fillTexts();</script>
-
   <!-- ═══ ELIXIR CREATOR · FILM ═══ -->
-  <section id="elixir" data-nav="work" data-screen-label="Elixir Creator">
+  <section id="elixir" data-screen-label="Elixir Creator">
     <div class="container film">
       <div class="film-head">
         <div>
           <h2>Elixir Creator<span class="dot">.</span></h2>
-          <p class="lede" data-t="ex_lede">In a world that gave its mind to the machines, one man carries the only intelligence that never connected.</p>
-          <p class="film-sub" data-t="ex_sub">A sci-fi saga made with AI. Original idea, script, music and production by Martín Campos.</p>
+          <p class="lede">In a world that gave its mind to the machines, one man carries the only intelligence that never connected.</p>
+          <p class="film-sub">A sci-fi saga made with AI. Original idea, script, music and production by Martín Campos.</p>
         </div>
       </div>
       <div class="film-parts">
         <figure class="film-part">
           <div class="part-frame">
-            <video id="elixirPart1" aria-label="Elixir Creator, part 1, 2:50" data-t-aria="ex_v1" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/elixir-parte-1-poster.jpg" src="media/elixir-parte-1.mp4?v=2">
+            <video id="elixirPart1" aria-label="Elixir Creator, part 1, 2:50" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/elixir-parte-1-poster.jpg" src="media/elixir-parte-1.mp4?v=2">
               Your browser can't play this video.
             </video>
-            <button class="part-tap" type="button" aria-label="Play part 1, 2:50" data-t-aria="ex_play1"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+            <button class="part-tap" type="button" aria-label="Play part 1, 2:50"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
           </div>
-          <figcaption class="part-meta"><strong data-t="ex_part1">Part 1</strong><span>2:50</span></figcaption>
+          <figcaption class="part-meta"><strong>Part 1</strong><span>2:50</span></figcaption>
         </figure>
         <figure class="film-part">
           <div class="part-frame">
-            <video id="elixirPart2" aria-label="Elixir Creator, part 2, 1:59" data-t-aria="ex_v2" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/elixir-parte-2-poster.jpg" src="media/elixir-parte-2.mp4">
+            <video id="elixirPart2" aria-label="Elixir Creator, part 2, 1:59" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/elixir-parte-2-poster.jpg" src="media/elixir-parte-2.mp4">
               Your browser can't play this video.
             </video>
-            <button class="part-tap" type="button" aria-label="Play part 2, 1:59" data-t-aria="ex_play2"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+            <button class="part-tap" type="button" aria-label="Play part 2, 1:59"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
           </div>
-          <figcaption class="part-meta"><strong data-t="ex_part2">Part 2</strong><span>1:59</span></figcaption>
+          <figcaption class="part-meta"><strong>Part 2</strong><span>1:59</span></figcaption>
         </figure>
       </div>
 <script>
@@ -1481,7 +1358,7 @@
     });
   })();
 </script>
-      <div class="film-foot"><span class="film-credit" data-t="ex_credit">Martin Make · 2026 · 2 parts</span><a class="film-more" href="elixir/" data-t-html="ex_more">About the film &amp; stills <span>→</span></a></div>
+      <div class="film-foot"><span class="film-credit">Martin Make · 2026 · 2 parts</span><a class="film-more" href="elixir/">About the film &amp; stills <span>→</span></a></div>
     </div>
   </section>
 
@@ -1491,15 +1368,34 @@
       <div class="bc">
         <div class="bc-copy mm-rv">
           <span class="eyebrow">Brandcut</span>
-          <h2 data-t-html="bc_title">Your brand, in a reel<span class="dot">.</span></h2>
-          <p class="lede" data-t="bc_lede">Paste your website or your logo. In minutes, you get a reel with your brand.</p>
-          <a class="cta primary" href="brandcut/" data-t-html="bc_cta">Request your free reel <span class="arrow">→</span></a>
+          <h2>Your brand, in a reel<span class="dot">.</span></h2>
+          <p class="lede">Paste your website or your logo. In minutes, you get a reel with your brand.</p>
+          <a class="cta primary" href="brandcut/">Request your free reel <span class="arrow">→</span></a>
         </div>
         <div class="bc-player mm-rv">
-          <video data-t-aria="bc_video" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture width="720" height="1280" poster="brandcut/media/promo/hero_brandcut_poster.jpg" src="brandcut/media/promo/hero_brandcut_web.mp4" aria-label="Brandcut hero video, 35.5 seconds">
+          <video aria-label="Brandcut promo reel" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture width="720" height="1280" poster="brandcut/media/promo/hero_brandcut_poster.jpg" src="brandcut/media/promo/hero_brandcut_web.mp4" aria-label="Brandcut hero video, 35.5 seconds">
             Your browser can't play this video.
           </video>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ HOW I WORK ═══ -->
+  <section id="work" class="mm-work" data-screen-label="How I work">
+    <div class="work-sticky">
+      <div class="work-float" aria-hidden="true">
+        <img class="wf wf1" data-speed="0.55" src="media/growl-3d-w800.webp" alt="" loading="lazy">
+        <img class="wf wf2" data-speed="0.85" src="media/elixir-poster.jpg" alt="" loading="lazy">
+        <img class="wf wf3" data-speed="0.7" src="media/plugin-repeat.webp" alt="" loading="lazy">
+      </div>
+      <div class="container work-inner">
+        <span class="eyebrow work-k">How I work</span>
+        <h2 class="work-word">Systems<span class="dot">.</span></h2>
+        <p class="work-lede">One person, a studio's output. Every product runs through the same system: an orchestrator that plans, an agent that builds in the terminal, and gates that nothing skips.</p>
+        <ul class="work-stack" aria-label="Stack">
+          <li>React Native · Expo</li><li>Next.js</li><li>Supabase</li><li>Vercel</li><li>JUCE · C++</li><li>WebView UI</li><li>Higgsfield</li><li>Claude</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -1508,41 +1404,39 @@
   <div class="projects" id="projectsWrap">
     <svg class="thread" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 1000"><path id="threadPath" class="thread-trail" d="M 50 0 C 50 60, 8 80, 8 140 S 92 230, 92 300 S 10 400, 10 470 S 90 560, 90 630 S 12 730, 12 800 S 50 900, 50 1000"/><path id="threadTip" class="thread-tip" d="M 50 0 C 50 60, 8 80, 8 140 S 92 230, 92 300 S 10 400, 10 470 S 90 560, 90 630 S 12 730, 12 800 S 50 900, 50 1000"/></svg>
 
-    <section id="projects" class="pj pj--paper pj-cover" data-nav="work" data-screen-label="Projects">
+    <section id="projects" class="pj pj--paper pj-cover" data-nav="projects" data-screen-label="Projects">
       <img class="pj-cover-img" src="media/projects-1.webp" alt="Projects" width="2400" height="1350">
-      <!-- The picture is lettered in English. In Spanish, this takes its place until there is a «PROYECTOS» one. -->
-      <h2 class="pj-cover-es" lang="es">Proyectos</h2>
     </section>
 
     <!-- 01 · PAD WORKS -->
-    <section id="padworks" class="pj pj--ink" data-nav="work" data-screen-label="Pad Works">
+    <section id="padworks" class="pj pj--ink" data-nav="projects" data-screen-label="Pad Works">
       <div class="container">
         <div class="pj-head">
-          <span class="eyebrow" data-t-html="pw_eyebrow"><i>01</i> Audio software · end to end</span>
+          <span class="eyebrow"><i>01</i> Audio software · end to end</span>
           <h2 class="pj-name">Pad Works<span class="dot">.</span></h2>
-          <p class="pj-lede mm-rv" data-t="pw_lede">A plugin company, built from the idea to the checkout.</p>
+          <p class="pj-lede mm-rv">A plugin company, built from the idea to the checkout.</p>
         </div>
         <div class="pw-layers">
-          <img class="pw-render mm-rv" src="media/growl-3d.webp" alt="GROWL plugin as hardware, exploded into its layers" data-t-alt="pw_alt" loading="lazy" width="2400" height="1350">
+          <img class="pw-render mm-rv" src="media/growl-3d.webp" alt="GROWL plugin as hardware, exploded into its layers" loading="lazy" width="2400" height="1350">
           <ol class="pw-list">
-            <li class="mm-rv"><i>05</i><span data-t="pw_5k">Interface &amp; UX</span><b data-t="pw_5">The plugin you play</b></li>
-            <li class="mm-rv"><i>04</i><span>DSP · C++ / JUCE</span><b data-t="pw_4">The engine that designs the sound</b></li>
-            <li class="mm-rv"><i>03</i><span data-t="pw_3k">Orchestrated agents</span><b data-t="pw_3">Idea → spec → build</b></li>
-            <li class="mm-rv"><i>02</i><span data-t="pw_2k">Automatic tests</span><b data-t="pw_2">pluginval · null tests · ear gate</b></li>
-            <li class="mm-rv"><i>01</i><span data-t="pw_1k">Release</span><b data-t="pw_1">Installer, licenses, padworks.io</b></li>
+            <li class="mm-rv"><i>05</i><span>Interface &amp; UX</span><b>The plugin you play</b></li>
+            <li class="mm-rv"><i>04</i><span>DSP · C++ / JUCE</span><b>The engine that designs the sound</b></li>
+            <li class="mm-rv"><i>03</i><span>Orchestrated agents</span><b>Idea → spec → build</b></li>
+            <li class="mm-rv"><i>02</i><span>Automatic tests</span><b>pluginval · null tests · ear gate</b></li>
+            <li class="mm-rv"><i>01</i><span>Release</span><b>Installer, licenses, padworks.io</b></li>
           </ol>
         </div>
         <div class="pw-row">
           <div class="pw-phone mm-rv">
-            <video class="autoloop" aria-label="Pad Works plugin interface, muted loop" data-t-aria="pw_video" muted loop playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-landing-poster.jpg" src="media/padworks-landing.mp4"></video>
+            <video class="autoloop" aria-label="Pad Works plugin interface, muted loop" muted loop playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-landing-poster.jpg" src="media/padworks-landing.mp4"></video>
           </div>
           <div class="pw-products">
-            <figure class="mm-rv"><img src="media/plugin-repeat.webp" alt="REPEAT plugin interface" data-t-alt="pw_repeat_alt" loading="lazy" width="1102" height="732"><figcaption data-t="pw_repeat">REPEAT · stutter &amp; freeze</figcaption></figure>
-            <figure class="mm-rv"><img src="media/plugin-growl.webp" alt="GROWL plugin interface" data-t-alt="pw_growl_alt" loading="lazy" width="1006" height="834"><figcaption data-t="pw_growl">GROWL · bass fuzz &amp; envelope filter</figcaption></figure>
+            <figure class="mm-rv"><img src="media/plugin-repeat.webp" alt="REPEAT plugin interface" loading="lazy"><figcaption>REPEAT · stutter &amp; freeze</figcaption></figure>
+            <figure class="mm-rv"><img src="media/plugin-growl.webp" alt="GROWL plugin interface" loading="lazy"><figcaption>GROWL · bass fuzz &amp; envelope filter</figcaption></figure>
             <ul class="pw-facts mm-rv">
-              <li><b data-t="pw_pay">Payments</b><span data-t="pw_pay_d">Checkout and license keys with Lemon Squeezy</span></li>
-              <li><b>Web</b><span data-t="pw_web_d">padworks.io designed and deployed in-house</span></li>
-              <li><b data-t="pw_formats">Formats</b><span>VST3 · AU · macOS</span></li>
+              <li><b>Payments</b><span>Checkout and license keys with Lemon Squeezy</span></li>
+              <li><b>Web</b><span>padworks.io designed and deployed in-house</span></li>
+              <li><b>Formats</b><span>VST3 · AU · macOS</span></li>
             </ul>
             <div class="actions mm-rv">
               <a href="https://padworks.io" target="_blank" rel="noopener" class="cta primary">padworks.io <span class="arrow">→</span></a>
@@ -1552,7 +1446,7 @@
         <!-- MASTERING KIT: textos ES/EN y botón de compra en PW_KIT (script al final). A la venta en Lemon desde el 25-dic; sin buy_url se ve «Available soon». -->
         <div class="pw-kit" id="mastering-kit">
           <div class="pw-kit-copy">
-            <span class="eyebrow"><i data-kt="new">NEW</i><span data-kt="eyebrow">Mastering Kit · six plugins</span></span>
+            <span class="eyebrow"><i>NEW</i><span data-kt="eyebrow">Mastering Kit · six plugins</span></span>
             <h3 data-kt="title">Your mix is done. Six tools to finish it.</h3>
             <p data-kt="lede">Input level, harsh notes, glue, presence, width and loudness. One window and one job each, in the order you need them. VST3 / AU for macOS.</p>
             <div class="pw-kit-video mm-rv">
@@ -1574,46 +1468,23 @@
       </div>
     </section>
 
-    <!-- 02 · WATTAI -->
-    <section id="wattai" class="pj pj--wattai" data-nav="work" data-screen-label="Wattai">
+    <!-- 02 · SHOWRUNNER -->
+    <section id="showrunner" class="pj pj--show" data-nav="showrunner" data-screen-label="Showrunner">
       <div class="container">
         <div class="pj-head">
-          <span class="eyebrow" data-t-html="wt_eyebrow"><i>02</i> Consumer app · live</span>
-          <h2 class="pj-name">Wattai<span class="dot">.</span></h2>
-          <p class="pj-lede mm-rv" data-t="wt_lede">Point your phone at any appliance. Know what it really costs.</p>
-        </div>
-        <div class="wt-grid">
-          <img class="wt-hero mm-rv" src="media/wattai.webp" alt="A phone scanning a refrigerator with Wattai" data-t-alt="wt_alt" loading="lazy" width="2400" height="1350">
-          <div class="wt-side">
-            <div class="wt-logo mm-rv">
-              <video class="autoloop" aria-label="Wattai app, muted loop" data-t-aria="wt_video" muted loop playsinline preload="none" disablepictureinpicture src="media/wattai-w.mp4"></video>
-            </div>
-            <p class="wt-body mm-rv" data-t="wt_body">The camera recognises the appliance, the app turns real Chilean tariffs into a monthly cost, and every space in your home gets its own number. On the App Store and Google Play.</p>
-            <div class="actions mm-rv">
-              <a href="https://wattai.app" target="_blank" rel="noopener" class="cta primary">wattai.app <span class="arrow">→</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 · SHOWRUNNER -->
-    <section id="showrunner" class="pj pj--show" data-nav="work" data-screen-label="Showrunner">
-      <div class="container">
-        <div class="pj-head">
-          <span class="eyebrow" data-t-html="sr_eyebrow"><i>03</i> AI video editor</span>
+          <span class="eyebrow"><i>02</i> AI video editor</span>
           <h2 class="pj-name">Showrunner Editor<span class="dot">.</span></h2>
-          <p class="pj-lede mm-rv" data-t="sr_lede">The editor behind Elixir and Brandcut. Built to learn how cinema gets made with AI.</p>
+          <p class="pj-lede mm-rv">The editor behind Elixir and Brandcut. Built to learn how cinema gets made with AI.</p>
         </div>
         <div class="sr-grid">
           <div class="sr-video mm-rv">
-            <video aria-label="Showrunner Editor demo, 24 seconds" data-t-aria="sr_video" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/showrunner-test3-poster.jpg" src="media/showrunner-test3.mp4"></video>
+            <video aria-label="Showrunner Editor demo, 24 seconds" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/showrunner-test3-poster.jpg" src="media/showrunner-test3.mp4"></video>
           </div>
           <ul class="sr-tools">
-            <li class="mm-rv"><b data-t="sr_1">Smart editing</b><span data-t="sr_1d">A timeline that understands shots, takes and rhythm.</span></li>
-            <li class="mm-rv"><b data-t="sr_2">Model integrations</b><span data-t="sr_2d">Generation tools plugged straight into the edit.</span></li>
-            <li class="mm-rv"><b data-t="sr_3">Storyboard &amp; brand book</b><span data-t="sr_3d">From the first frame to a consistent world.</span></li>
-            <li class="mm-rv"><b data-t="sr_4">Presentations</b><span data-t="sr_4d">The same engine drives live shows on LED screens.</span></li>
+            <li class="mm-rv"><b>Smart editing</b><span>A timeline that understands shots, takes and rhythm.</span></li>
+            <li class="mm-rv"><b>Model integrations</b><span>Generation tools plugged straight into the edit.</span></li>
+            <li class="mm-rv"><b>Storyboard &amp; brand book</b><span>From the first frame to a consistent world.</span></li>
+            <li class="mm-rv"><b>Presentations</b><span>The same engine drives live shows on LED screens.</span></li>
           </ul>
         </div>
         <!-- Elixir in Showrunner Editor: a re-created demo (the editor's replies in it are scripted, so the text never
@@ -1621,9 +1492,9 @@
              poster, and update the duration in the aria-label and in the caption. -->
         <div class="sr-tour mm-rv">
           <div class="sr-video">
-            <video aria-label="Elixir in Showrunner Editor, re-created demo, 1:29" data-t-aria="sr_tour_video" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/showrunner-elixir-recorrido-poster.jpg" src="media/showrunner-elixir-recorrido.mp4"></video>
+            <video aria-label="Elixir in Showrunner Editor, re-created demo, 1:29" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/showrunner-elixir-recorrido-poster.jpg" src="media/showrunner-elixir-recorrido.mp4"></video>
           </div>
-          <p class="film-credit" data-t="sr_tour">Elixir in Showrunner Editor · Re-created demo · 1:29</p>
+          <p class="film-credit">Elixir in Showrunner Editor · Re-created demo · 1:29</p>
         </div>
         <script>
           // Showrunner section only: starting one of its two videos pauses the other.
@@ -1635,13 +1506,36 @@
       </div>
     </section>
 
-    <!-- 04 · LITHIC -->
-    <section id="lithic" class="pj pj--paper" data-nav="work" data-screen-label="Lithic">
+    <!-- 03 · WATTAI -->
+    <section id="wattai" class="pj pj--wattai" data-nav="wattai" data-screen-label="Wattai">
       <div class="container">
         <div class="pj-head">
-          <span class="eyebrow" data-t-html="lt_eyebrow"><i>04</i> AI for archaeology</span>
+          <span class="eyebrow"><i>03</i> Consumer app · live</span>
+          <h2 class="pj-name">Wattai<span class="dot">.</span></h2>
+          <p class="pj-lede mm-rv">Point your phone at any appliance. Know what it really costs.</p>
+        </div>
+        <div class="wt-grid">
+          <img class="wt-hero mm-rv" src="media/wattai.webp" alt="A phone scanning a refrigerator with Wattai" loading="lazy" width="2400" height="1350">
+          <div class="wt-side">
+            <div class="wt-logo mm-rv">
+              <video class="autoloop" aria-label="Wattai app, muted loop" muted loop playsinline preload="none" disablepictureinpicture src="media/wattai-w.mp4"></video>
+            </div>
+            <p class="wt-body mm-rv">The camera recognises the appliance, the app turns real Chilean tariffs into a monthly cost, and every space in your home gets its own number. On the App Store and Google Play.</p>
+            <div class="actions mm-rv">
+              <a href="https://wattai.app" target="_blank" rel="noopener" class="cta primary">wattai.app <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · LITHIC -->
+    <section id="lithic" class="pj pj--paper" data-nav="lithic" data-screen-label="Lithic">
+      <div class="container">
+        <div class="pj-head">
+          <span class="eyebrow"><i>04</i> AI for archaeology</span>
           <h2 class="pj-name">Lithic<span class="dot">.</span></h2>
-          <p class="pj-lede mm-rv" data-t="lt_lede">Stone, metal and ceramics, classified and documented with AI.</p>
+          <p class="pj-lede mm-rv">Stone, metal and ceramics, classified and documented with AI.</p>
         </div>
         <div class="lt-grid">
           <svg class="lt-art mm-rv" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1652,9 +1546,9 @@
             <g stroke="#cf6e46" stroke-width="1.4" fill="none"><path d="M40 40 L40 70 M40 40 L70 40"/><path d="M360 40 L360 70 M360 40 L330 40"/><path d="M40 360 L40 330 M40 360 L70 360"/><path d="M360 360 L360 330 M360 360 L330 360"/></g>
           </svg>
           <div>
-            <p class="lt-body mm-rv" data-t="lt_body">A digital lab for archaeologists and consultancies: classification, documentation and cataloguing of lithic, metal and ceramic finds, with the field notes kept next to every piece.</p>
+            <p class="lt-body mm-rv">A digital lab for archaeologists and consultancies: classification, documentation and cataloguing of lithic, metal and ceramic finds, with the field notes kept next to every piece.</p>
             <div class="actions mm-rv">
-              <a href="https://lithic-ai-landing.vercel.app" target="_blank" rel="noopener" class="cta primary" data-t-html="lt_cta">Visit Lithic <span class="arrow">→</span></a>
+              <a href="https://lithic-ai-landing.vercel.app" target="_blank" rel="noopener" class="cta primary">Visit Lithic <span class="arrow">→</span></a>
             </div>
           </div>
         </div>
@@ -1662,169 +1556,150 @@
     </section>
 
     <!-- 05 · EVENTCLICK -->
-    <section id="eventclick" class="pj pj--ink" data-nav="work" data-screen-label="EventClick">
+    <section id="eventclick" class="pj pj--ink" data-nav="projects" data-screen-label="EventClick">
       <div class="container">
         <div class="pj-head">
-          <span class="eyebrow" data-t-html="ec_eyebrow"><i>05</i> Client work · marketplace</span>
+          <span class="eyebrow"><i>05</i> Client work · marketplace</span>
           <h2 class="pj-name">EventClick<span class="dot">.</span></h2>
-          <p class="pj-lede mm-rv" data-t="ec_lede">An events marketplace for Chile. Concept, product and the move to a new web platform.</p>
+          <p class="pj-lede mm-rv">An events marketplace for Chile. Concept, product and the move to a new web platform.</p>
         </div>
         <div class="ec-grid">
-          <img class="mm-rv" src="media/eventclick-hero.webp" alt="EventClick home screen" data-t-alt="ec_1_alt" loading="lazy" width="1800" height="1158">
-          <img class="mm-rv" src="media/eventclick-categorias.webp" alt="EventClick categories" data-t-alt="ec_2_alt" loading="lazy" width="1800" height="1156">
+          <img class="mm-rv" src="media/eventclick-hero.webp" alt="EventClick home screen" loading="lazy">
+          <img class="mm-rv" src="media/eventclick-categorias.webp" alt="EventClick categories" loading="lazy">
         </div>
       </div>
     </section>
   </div>
 
   <!-- ═══ CLIENTS · LIVE PHOTO STATION ═══ -->
-  <section id="photos" data-nav="work" class="ph" data-screen-label="Live photo station">
+  <section id="photos" class="ph" data-screen-label="Live photo station">
     <div class="container">
       <div class="pj-head">
-        <span class="eyebrow" data-t-html="ph_eyebrow"><i>Clients</i> Live service · built for Fashion's Park</span>
+        <span class="eyebrow"><i>Clients</i> Live service · built for Fashion's Park</span>
         <h2 class="pj-name">Live photo station<span class="dot">.</span></h2>
-        <p class="pj-lede mm-rv" data-t="ph_lede">From the shutter to a printed magazine cover, in seconds, at the event.</p>
+        <p class="pj-lede mm-rv">From the shutter to a printed magazine cover, in seconds, at the event.</p>
       </div>
 
       <ol class="ph-flow">
-        <li class="mm-rv"><img src="media/foto-shoot-w640.webp" alt="A photographer with a camera connected by a cable shooting a woman at a fashion show backstage" data-t-alt="ph_1_alt" loading="lazy"><i>01</i><b data-t="ph_1">Shoot</b><span data-t="ph_1d">The camera is tethered to the station.</span></li>
-        <li class="mm-rv"><img src="media/fotografa-w640.webp" alt="A photographer showing a guest the shot on a phone connected to her camera" data-t-alt="ph_2_alt" loading="lazy"><i>02</i><b data-t="ph_2">Pick together</b><span data-t="ph_2d">The phone is the remote: photographer and guest choose the shot.</span></li>
-        <li class="mm-rv"><img src="media/retrato-desfile-w640.webp" alt="A woman in a grey draped dress walking a runway, with the audience seated on the left" data-t-alt="ph_3_alt" loading="lazy" style="object-position:50% 20%"><i>03</i><b data-t="ph_3">Color &amp; frame</b><span data-t="ph_3d">Color tuned for the venue, cover frame for the occasion.</span></li>
-        <li class="mm-rv"><img src="media/pantalla-w640.webp" alt="Guests standing in front of a large screen in an event venue" data-t-alt="ph_4_alt" loading="lazy"><i>04</i><b data-t="ph_4">On screen</b><span data-t="ph_4d">The cover shows up with a QR and a print code.</span></li>
-        <li class="mm-rv"><img src="media/impresion-1-w640.webp" alt="Two operators at a table with a laptop and a printer handing a printed photo to a guest" data-t-alt="ph_5_alt" loading="lazy"><i>05</i><b data-t="ph_5">Print desk</b><span data-t="ph_5d">Two or more operators print and hand it out by code.</span></li>
+        <li class="mm-rv"><img src="media/foto-shoot-w640.webp" alt="A photographer with a camera connected by a cable shooting a woman at a fashion show backstage" loading="lazy"><i>01</i><b>Shoot</b><span>The camera is tethered to the station.</span></li>
+        <li class="mm-rv"><img src="media/fotografa-w640.webp" alt="A photographer showing a guest the shot on a phone connected to her camera" loading="lazy"><i>02</i><b>Pick together</b><span>The phone is the remote: photographer and guest choose the shot.</span></li>
+        <li class="mm-rv"><img src="media/retrato-desfile-w640.webp" alt="A woman in a grey draped dress walking a runway, with the audience seated on the left" loading="lazy" style="object-position:50% 20%"><i>03</i><b>Color &amp; frame</b><span>Color tuned for the venue, cover frame for the occasion.</span></li>
+        <li class="mm-rv"><img src="media/pantalla-w640.webp" alt="Guests standing in front of a large screen in an event venue" loading="lazy"><i>04</i><b>On screen</b><span>The cover shows up with a QR and a print code.</span></li>
+        <li class="mm-rv"><img src="media/impresion-1-w640.webp" alt="Two operators at a table with a laptop and a printer handing a printed photo to a guest" loading="lazy"><i>05</i><b>Print desk</b><span>Two or more operators print and hand it out by code.</span></li>
       </ol>
 
       <div class="ph-demo mm-rv" id="phDemo">
         <div class="ph-controls">
-          <span class="eyebrow" data-t="ph_try">Try it · pick the occasion</span>
-          <div class="ph-occ" role="group" aria-label="Occasion" data-t-aria="ph_occ">
-            <button type="button" data-occ="fashion" class="on" data-t="ph_fashion">Fashion show</button>
-            <button type="button" data-occ="wedding" data-t="ph_wedding">Wedding</button>
-            <button type="button" data-occ="party" data-t="ph_party">Party</button>
-            <button type="button" data-occ="concert" data-t="ph_concert">Concert</button>
+          <span class="eyebrow">Try it · pick the occasion</span>
+          <div class="ph-occ" role="group" aria-label="Occasion">
+            <button type="button" data-occ="fashion" class="on">Fashion show</button>
+            <button type="button" data-occ="wedding">Wedding</button>
+            <button type="button" data-occ="party">Party</button>
+            <button type="button" data-occ="concert">Concert</button>
           </div>
           <ol class="ph-steps" id="phSteps">
-            <li data-t="ph_s1">Received</li><li data-t="ph_s2">Straightened</li><li data-t="ph_s3">Vertical crop</li><li data-t="ph_s4">Color corrected</li><li data-t="ph_s5">Frame on</li><li data-t="ph_s6">Uploaded · QR</li>
+            <li>Received</li><li>Straightened</li><li>Vertical crop</li><li>Color corrected</li><li>Frame on</li><li>Uploaded · QR</li>
           </ol>
-          <p class="ph-code"><span data-t="ph_code">Print code</span> <b id="phCode">0010</b></p>
+          <p class="ph-code">Print code <b id="phCode">0010</b></p>
         </div>
         <div class="ph-pair">
-          <figure class="ph-raw"><img id="phRaw" src="media/retrato-desfile.webp" alt="Photo before processing" data-t-alt="ph_before_alt"><figcaption data-t="ph_before">Before</figcaption></figure>
+          <figure class="ph-raw"><img id="phRaw" src="media/retrato-desfile.webp" alt="Photo before processing"><figcaption>Before</figcaption></figure>
           <figure class="ph-cover" id="phCover">
-            <img id="phOut" src="media/retrato-desfile.webp" alt="Photo after color and cover frame" data-t-alt="ph_after_alt">
+            <img id="phOut" src="media/retrato-desfile.webp" alt="Photo after color and cover frame">
             <div class="mag" aria-hidden="true">
               <span class="mag-top">MARTIN</span>
               <span class="mag-title">MAKE</span>
-              <span class="mag-rule"><span data-t="mag_edition">EDITION Nº 01</span><em data-t="mag_live">Live photography</em><span id="magDate" data-t="mag_date">TONIGHT</span></span>
+              <span class="mag-rule"><span>EDITION Nº 01</span><em>Live photography</em><span id="magDate">TONIGHT</span></span>
               <span class="mag-l1"><small id="magK1">COVER</small><b id="magL1">THE NIGHT IS YOURS</b></span>
               <span class="mag-l2"><small id="magK2">EXCLUSIVE</small><b id="magL2">YOUR BEST ANGLE</b></span>
               <span class="mag-tag" id="magTag">SPECIAL EDITION</span>
             </div>
-            <figcaption data-t="ph_after">After</figcaption>
+            <figcaption>After</figcaption>
           </figure>
         </div>
       </div>
 
       <div class="actions ph-cta mm-rv">
-        <a href="mailto:hola@martinmake.com?subject=Live%20photo%20station" class="cta primary" data-t-html="ph_cta">Book the station for your event <span class="arrow">→</span></a>
+        <a href="mailto:hola@martinmake.com?subject=Live%20photo%20station" class="cta primary">Book the station for your event <span class="arrow">→</span></a>
       </div>
     </div>
   </section>
 
-  <!-- ═══ HOW I WORK ═══ -->
-  <section id="how" class="mm-work" data-nav="work" data-screen-label="How I work">
-    <div class="work-sticky">
-      <div class="work-float" aria-hidden="true">
-        <img class="wf wf1" data-speed="0.55" src="media/growl-3d-w800.webp" alt="" loading="lazy">
-        <img class="wf wf2" data-speed="0.85" src="media/elixir-poster.jpg" alt="" loading="lazy">
-        <img class="wf wf3" data-speed="0.7" src="media/plugin-repeat.webp" alt="" loading="lazy">
-      </div>
-      <div class="container work-inner">
-        <span class="eyebrow work-k" data-t="how_k">How I work</span>
-        <h2 class="work-word" data-t-html="how_word">Systems<span class="dot">.</span></h2>
-        <p class="work-lede" data-t="how_lede">One person, a studio's output. Every product runs through the same system: an orchestrator that plans, an agent that builds in the terminal, and gates that nothing skips.</p>
-        <ul class="work-stack" aria-label="Stack">
-          <li>React Native · Expo</li><li>Next.js</li><li>Supabase</li><li>Vercel</li><li>JUCE · C++</li><li>WebView UI</li><li>Higgsfield</li><li>Claude</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ SERVICES ═══ -->
-  <section id="services" data-screen-label="Services">
+  <!-- ═══ 05 SERVICES ═══ -->
+  <section id="services" data-screen-label="05 Services" lang="es">
     <div class="container">
       <div class="services-inner">
         <div class="services-head">
           <div>
-            <div class="label" data-t="sv_label">● Services · open for projects</div>
-            <h2 data-t-html="sv_title">Have an idea?<br><span class="accent">We make it real.</span></h2>
+            <div class="label">● Services · open for projects</div>
+            <h2>¿Tienes una idea?<br><span class="accent">La hacemos realidad.</span></h2>
           </div>
-          <p class="lead" data-t-html="sv_lead">We study your idea, design every component and build a product with a <b>clear identity</b> and <b>real consistency</b>. From the brand to the code. No templates, no shortcuts, just craft.</p>
+          <p class="lead">Analizamos tu idea, diseñamos cada componente y construimos un producto con <b>identidad clara</b> y <b>consistencia real</b>. Desde la marca hasta el código. Sin templates, sin atajos — solo craft.</p>
         </div>
 
         <div class="services-grid">
-          <article class="service-card" data-service="brand" role="button" tabindex="0" aria-label="See the process: Brand design" data-t-aria="sv_1a">
+          <article class="service-card" data-service="brand" role="button" tabindex="0" aria-label="Ver journey: Diseño de marca">
             <div class="service-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3 v18 M3 12 h18"/><circle cx="12" cy="12" r="4" fill="currentColor" opacity="0.25" stroke="none"/></svg>
             </div>
             <div class="service-body">
-              <span class="num" data-t="sv_1n">01 · BRAND</span>
-              <h3 data-t="sv_1">Brand design</h3>
-              <p data-t="sv_1d">Visual identity, logo, palette, typography, a complete brand kit and a system that scales.</p>
+              <span class="num">01 · BRAND</span>
+              <h3>Diseño de marca</h3>
+              <p>Identidad visual, logo, paleta, tipografía, brand kit completo y sistema escalable.</p>
             </div>
           </article>
 
-          <article class="service-card" data-service="web" role="button" tabindex="0" aria-label="See the process: Web design" data-t-aria="sv_2a">
+          <article class="service-card" data-service="web" role="button" tabindex="0" aria-label="Ver journey: Diseño web">
             <div class="service-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9 h18"/><circle cx="6" cy="6.5" r="0.6" fill="currentColor"/><circle cx="8.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
             </div>
             <div class="service-body">
-              <span class="num" data-t="sv_2n">02 · WEB</span>
-              <h3 data-t="sv_2">Web design</h3>
-              <p data-t="sv_2d">Landing pages, portfolios and product sites. Premium design, made to measure, no templates.</p>
+              <span class="num">02 · WEB</span>
+              <h3>Diseño web</h3>
+              <p>Landings, portafolios y sitios de producto. Diseño premium, hecho a medida — no templates.</p>
             </div>
           </article>
 
-          <article class="service-card" data-service="apps" role="button" tabindex="0" aria-label="See the process: Web apps" data-t-aria="sv_3a">
+          <article class="service-card" data-service="apps" role="button" tabindex="0" aria-label="Ver journey: Web apps">
             <div class="service-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.3"/></svg>
             </div>
             <div class="service-body">
-              <span class="num" data-t="sv_3n">03 · APPS</span>
-              <h3 data-t="sv_3">Web apps</h3>
-              <p data-t="sv_3d">Working web applications: dashboards, internal tools, SaaS platforms.</p>
+              <span class="num">03 · APPS</span>
+              <h3>Web apps</h3>
+              <p>Aplicaciones web funcionales: dashboards, herramientas internas, plataformas SaaS.</p>
             </div>
           </article>
 
-          <article class="service-card" data-service="mobile" role="button" tabindex="0" aria-label="See the process: Mobile apps" data-t-aria="sv_4a">
+          <article class="service-card" data-service="mobile" role="button" tabindex="0" aria-label="Ver journey: Apps móviles">
             <div class="service-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18 h4"/></svg>
             </div>
             <div class="service-body">
-              <span class="num" data-t="sv_4n">04 · MOBILE</span>
-              <h3 data-t="sv_4">Mobile apps &amp; software</h3>
-              <p data-t="sv_4d">iOS, Android, desktop. From the concept to the App Store, end to end.</p>
+              <span class="num">04 · MOBILE</span>
+              <h3>Apps móviles &amp; software</h3>
+              <p>iOS, Android, desktop. Del concepto al App Store, end-to-end.</p>
             </div>
           </article>
         </div>
 
-        <p class="services-social" data-t-html="sv_social"><b>Content for social media:</b> your month of reels and posts, ready to publish. <a href="brandcut/">Meet Brandcut <span class="arrow">→</span></a></p>
+        <p class="services-social"><b>Contenido para redes:</b> tu mes de reels y posts, listo para publicar. <a href="brandcut/">Conoce Brandcut <span class="arrow">→</span></a></p>
 
         <div class="services-cta">
-          <span class="ask" data-t="sv_ask">Let's talk.</span>
+          <span class="ask">Conversemos.</span>
           <a href="mailto:hola@martinmake.com" class="cta primary" id="ctaEmail">hola@martinmake.com <span class="arrow">→</span></a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══ ABOUT ═══ -->
-  <section id="about" data-screen-label="About">
+  <!-- ═══ 06 ABOUT ═══ -->
+  <section id="about" data-screen-label="06 About" lang="es">
     <div class="container">
       <div class="about-inner">
         <svg class="about-mark" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><rect width="96" height="96" rx="22" fill="#cf6e46"/><text x="48" y="48" text-anchor="middle" dominant-baseline="central" font-family="Archivo, sans-serif" font-weight="700" font-size="48" letter-spacing="-2.4" fill="#15110d">MM</text></svg>
-        <h2 data-t-html="ab_title">Built by <span class="accent">Martín.</span></h2>
-        <p class="bio" data-t-html="ab_bio">Solo indie developer from <b>Santiago, Chile</b>. I design, build and ship apps that solve real problems. <b>Musician, vibecoder, maker</b> — craft over hype.</p>
+        <h2>Built by <span class="accent">Martín.</span></h2>
+        <p class="bio">Solo indie developer desde <b>Santiago, Chile</b>. Diseño, construyo y publico apps que resuelven problemas reales. <b>Músico, vibecoder, maker</b> — craft over hype.</p>
         <div class="links" id="contact" style="scroll-margin-top:140px">
           <a href="mailto:hola@martinmake.com" class="email">hola@martinmake.com</a>
           <a href="https://wa.me/56996996927" target="_blank" rel="noopener">WhatsApp</a>
@@ -1834,7 +1709,7 @@
 
         <div class="about-stickers">
           <!-- B4 HOLO → mailto -->
-          <a class="sticker s-holo" href="mailto:hola@martinmake.com" aria-label="Write an email" data-t-aria="st_email">
+          <a class="sticker s-holo" href="mailto:hola@martinmake.com" aria-label="Escribir email">
             <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="holoBgLand" x1="0" y1="0" x2="1" y2="1">
@@ -1877,21 +1752,20 @@
 <div class="journey-modal" id="journeyModal" role="dialog" aria-modal="true" aria-labelledby="jmTitle" hidden>
   <div class="jm-backdrop" data-close></div>
   <div class="jm-content" role="document">
-    <button class="jm-close" type="button" aria-label="Close" data-t-aria="jm_close" data-close>&times;</button>
+    <button class="jm-close" type="button" aria-label="Cerrar journey" data-close>&times;</button>
     <div class="jm-head">
       <span class="jm-num" id="jmNum">01 · BRAND</span>
-      <h2 id="jmTitle">Brand design</h2>
+      <h2 id="jmTitle">Diseño de marca</h2>
     </div>
     <ol class="jm-steps" id="jmSteps"></ol>
-    <p class="jm-philosophy" data-t-html="jm_philosophy">Craft, not templates. <em>People, not users.</em> Products, not projects.</p>
+    <p class="jm-philosophy">Craft, no templates. <em>Personas, no usuarios.</em> Productos, no proyectos.</p>
     <div class="jm-cta-row">
-      <a href="mailto:hola@martinmake.com" class="cta primary jm-cta" data-t-html="jm_cta">Let's talk <span class="arrow">→</span> hola@martinmake.com</a>
+      <a href="mailto:hola@martinmake.com" class="cta primary jm-cta">Conversemos <span class="arrow">→</span> hola@martinmake.com</a>
     </div>
   </div>
 </div>
 
 <script>
-  fillTexts();
 
   // IntersectionObserver — separated concerns:
   //  · revealObs (threshold 0): triggers .in-view as soon as ANY pixel enters viewport.
@@ -1921,32 +1795,28 @@
 
   sections.forEach(s => { revealObs.observe(s); navObs.observe(s); });
 
-  // Fixed stickers (caption, bottom-left; rail, right): fade them out while they overlap the first screen's
-  // texts and cards. The caption also hides over the Elixir player and its credit line.
+  // Caption sticker (fixed, bottom-left): fade it out while it overlaps the Elixir
+  // parts or credit line, so it never covers the film or "Martin Make · 2026 · 2 parts".
   (function () {
-    const all = (sel) => Array.from(document.querySelectorAll(sel));
-    const intro = all('.intro-title, .intro-sub, .intro-actions, .proof');
-    const items = [
-      { el: document.querySelector('.sticker.s-cap'), over: intro.concat(all('#elixir .film-parts, #elixir .film-credit, #elixir .film-more')) },
-      { el: document.querySelector('.sticker-rail'), over: intro }
-    ].filter(i => i.el);
+    const cap = document.querySelector('.sticker.s-cap');
+    const targets = [document.querySelector('#elixir .film-parts'), document.querySelector('#elixir .film-credit')].filter(Boolean);
+    if (!cap || !targets.length) return;
     const PAD = 12;
     let queued = false;
     function check() {
       queued = false;
-      items.forEach(({ el, over }) => {
-        const c = el.getBoundingClientRect();
-        el.classList.toggle('is-hidden', over.some(t => {
-          const r = t.getBoundingClientRect();
-          return c.left < r.right + PAD && c.right > r.left - PAD && c.top < r.bottom + PAD && c.bottom > r.top - PAD;
-        }));
+      cap.classList.remove('is-hidden');           // measure at its real position
+      const c = cap.getBoundingClientRect();
+      const hit = targets.some(t => {
+        const r = t.getBoundingClientRect();
+        return c.left < r.right + PAD && c.right > r.left - PAD && c.top < r.bottom + PAD && c.bottom > r.top - PAD;
       });
+      cap.classList.toggle('is-hidden', hit);
     }
     function queue() { if (!queued) { queued = true; requestAnimationFrame(check); } }
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     window.addEventListener('load', queue);
-    document.addEventListener('langchange', queue);
     check();
   })();
 
@@ -1961,29 +1831,12 @@
 
 
   // Mobile menu toggle
-  (function () {
-    const btn = document.getElementById('menuToggle'), list = document.getElementById('navList');
-    const open = (on) => { list.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
-    btn.addEventListener('click', () => open(!list.classList.contains('open')));
-    list.querySelectorAll('a').forEach(a => a.addEventListener('click', () => open(false)));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && list.classList.contains('open')) { open(false); btn.focus(); } });
-  })();
-
-  // ES / EN switch: rewrites every text in place (no reload), remembers the choice (shared with /brandcut/) and
-  // tells the photo station demo, which writes its own texts, via 'langchange'.
-  (function () {
-    const btns = document.querySelectorAll('.lang [data-lang]');
-    const mark = () => btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === document.documentElement.lang)));
-    mark();
-    btns.forEach(b => b.addEventListener('click', () => {
-      const l = b.dataset.lang;
-      if (l === document.documentElement.lang) return;
-      try { localStorage.setItem('mm-lang', l); } catch (e) {}
-      document.documentElement.lang = l;
-      fillTexts(); mark();
-      document.dispatchEvent(new Event('langchange'));
-    }));
-  })();
+  document.getElementById('menuToggle').addEventListener('click', () => {
+    document.getElementById('navList').classList.toggle('open');
+  });
+  navLinks.forEach(a => a.addEventListener('click', () => {
+    document.getElementById('navList').classList.remove('open');
+  }));
 
   // ═══ Service Journey Modal ═══
   const JOURNEY_ICONS = {
@@ -1995,7 +1848,48 @@
 
   const ARROW_SVG = '<svg viewBox="0 0 22 14" aria-hidden="true"><path d="M2 7 H18 M13 2 L19 7 L13 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  // Texts of the four windows, in both languages: JOURNEY, in texts.js
+  const JOURNEY_DATA = {
+    brand: {
+      num: '01 · BRAND',
+      title: 'Diseño de marca',
+      steps: [
+        { icon: 'listen', kw: 'DISCOVERY', n: '01', t: 'Escuchamos tu idea', d: 'Entendemos tu problema, tu audiencia y tu visión. Brainstorming juntos — tu negocio + nuestra experiencia.' },
+        { icon: 'design', kw: 'DESIGN', n: '02', t: 'Diseñamos el sistema', d: 'Paleta, tipografía, logo, sistema visual completo. Cada decisión con propósito — nada genérico.' },
+        { icon: 'build',  kw: 'BUILD', n: '03', t: 'Construimos juntos', d: 'Iteración con feedback constante. Ves el progreso en cada etapa — no hay sorpresas al final.' },
+        { icon: 'launch', kw: 'LAUNCH', n: '04', t: 'Brand kit, todo tuyo', d: 'Brand kit exportable con todos los archivos editables. Tu marca, tu independencia.' }
+      ]
+    },
+    web: {
+      num: '02 · WEB',
+      title: 'Diseño web',
+      steps: [
+        { icon: 'listen', kw: 'DISCOVERY', n: '01', t: 'Escuchamos tu idea', d: 'Definimos objetivos, audiencia y mensaje. Tu visión + nuestra experiencia construyendo en la web.' },
+        { icon: 'design', kw: 'DESIGN', n: '02', t: 'Diseñamos la solución', d: 'Wireframes, diseño responsivo, SEO desde el día uno. Premium, hecho a medida — sin templates.' },
+        { icon: 'build',  kw: 'BUILD', n: '03', t: 'Construimos juntos', d: 'Desarrollo iterativo, feedback constante. Tú decides, nosotros ejecutamos.' },
+        { icon: 'launch', kw: 'LAUNCH', n: '04', t: 'Sitio live, todo tuyo', d: 'Sitio live, dominio configurado, código entregado. Listo para crecer.' }
+      ]
+    },
+    apps: {
+      num: '03 · APPS',
+      title: 'Web apps',
+      steps: [
+        { icon: 'listen', kw: 'DISCOVERY', n: '01', t: 'Escuchamos tu idea', d: 'Mapeamos flujos, casos de uso y problemas reales de quienes la van a usar todos los días.' },
+        { icon: 'design', kw: 'DESIGN', n: '02', t: 'Diseñamos la solución', d: 'Prototipos interactivos, flujos de usuario, arquitectura. La UX se prueba antes de codear.' },
+        { icon: 'build',  kw: 'BUILD', n: '03', t: 'Construimos juntos', d: 'Desarrollo iterativo con releases tempranos. Probás features mientras construimos.' },
+        { icon: 'launch', kw: 'LAUNCH', n: '04', t: 'Tu plataforma, tu equipo', d: 'Dashboard, hosting, documentación para tu equipo. Sin ataduras, lista para escalar.' }
+      ]
+    },
+    mobile: {
+      num: '04 · MOBILE',
+      title: 'Apps móviles & software',
+      steps: [
+        { icon: 'listen', kw: 'DISCOVERY', n: '01', t: 'Escuchamos tu idea', d: 'Entendemos a tu usuario móvil — contexto, fricciones, momentos clave. Tu idea en términos de gente real.' },
+        { icon: 'design', kw: 'DESIGN', n: '02', t: 'Diseñamos nativo', d: 'Diseño nativo iOS y Android, prototipo en tu teléfono desde el día uno. Se siente real, no maqueta.' },
+        { icon: 'build',  kw: 'BUILD', n: '03', t: 'Construimos juntos', d: 'Builds frecuentes en tu device, feedback continuo. Cada release es probable, no perfecta — perfectible.' },
+        { icon: 'launch', kw: 'LAUNCH', n: '04', t: 'App Store, todo tuyo', d: 'Publicación en App Store y Google Play, actualizaciones incluidas. Tu app, tus métricas.' }
+      ]
+    }
+  };
 
   (function initJourneyModal() {
     const modal = document.getElementById('journeyModal');
@@ -2006,10 +1900,10 @@
     let lastTrigger = null;
 
     function renderSteps(steps) {
-      stepsEl.innerHTML = steps.map((s, i) => `
+      stepsEl.innerHTML = steps.map(s => `
         <li class="jm-step">
           <div class="jm-icon">${JOURNEY_ICONS[s.icon] || ''}</div>
-          <span class="jm-kw"><span class="jm-n">0${i + 1}</span>${s.kw}</span>
+          <span class="jm-kw"><span class="jm-n">${s.n}</span>${s.kw}</span>
           <h3>${s.t}</h3>
           <p>${s.d}</p>
           <span class="jm-arrow">${ARROW_SVG}</span>
@@ -2018,7 +1912,7 @@
     }
 
     function openModal(serviceKey, trigger) {
-      const data = JOURNEY[document.documentElement.lang === 'es' ? 'es' : 'en'][serviceKey];
+      const data = JOURNEY_DATA[serviceKey];
       if (!data) return;
       lastTrigger = trigger || null;
       numEl.textContent = data.num;
@@ -2173,7 +2067,7 @@
 
   // parallax (How I work) + projects thread
   const floats = document.querySelectorAll('.wf[data-speed]');
-  const work = document.getElementById('how');
+  const work = document.getElementById('work');
   const inner = work && work.querySelector('.work-inner');
   const chips = work ? Array.from(work.querySelectorAll('.work-stack li')) : [];
   const wrap = document.getElementById('projectsWrap');
@@ -2240,12 +2134,12 @@
   addEventListener('resize', queue);
   frame();
 
-  // photo station demo (the cover texts, in both languages: COVERS, in texts.js)
+  // photo station demo
   const OCC = {
-    fashion: { img: 'media/retrato-desfile.webp' },
-    wedding: { img: 'media/retrato-matrimonio.webp' },
-    party:   { img: 'media/retrato-matrimonio.webp' },
-    concert: { img: 'media/retrato-desfile.webp' }
+    fashion: { img: 'media/retrato-desfile.webp', k1: 'COVER', l1: 'THE NIGHT IS YOURS', k2: 'EXCLUSIVE', l2: 'YOUR BEST ANGLE', tag: 'RUNWAY EDITION' },
+    wedding: { img: 'media/retrato-matrimonio.webp', k1: 'TODAY', l1: 'ALWAYS, FOREVER', k2: 'THE STORY', l2: 'SAY YES', tag: 'WEDDING EDITION' },
+    party:   { img: 'media/retrato-matrimonio.webp', k1: 'HEADLINE', l1: 'BEST NIGHT EVER', k2: 'TRENDING', l2: 'SHINE LIVE', tag: 'PARTY EDITION' },
+    concert: { img: 'media/retrato-desfile.webp', k1: 'LIVE', l1: 'FRONT ROW', k2: 'ON STAGE', l2: 'LOUDER', tag: 'TOUR EDITION' }
   };
   const demo = document.getElementById('phDemo');
   if (demo) {
@@ -2259,12 +2153,6 @@
     Object.values(OCC).forEach(o => { if (!cache[o.img]) cache[o.img] = new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = o.img; }); });
     [raw, out].forEach(im => im.addEventListener('error', () => { im.src = 'media/retrato-desfile.webp'; }, { once: true }));
     const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
-    function texts(occ) {
-      const c = COVERS[document.documentElement.lang === 'es' ? 'es' : 'en'][occ];
-      set('magK1', c.k1); set('magL1', c.l1); set('magK2', c.k2); set('magL2', c.l2); set('magTag', c.tag);
-    }
-    texts('fashion');
-    document.addEventListener('langchange', () => texts(current || 'fashion'));
     function run(occ) {
       current = occ;
       timers.forEach(clearTimeout); timers = [];
@@ -2276,7 +2164,7 @@
       ready.then(ok => { if (ok && occ === current) swap(o.img); });
       cover.classList.remove('framed'); cover.dataset.occ = '';
       steps.forEach(s => s.classList.remove('done'));
-      texts(occ);
+      set('magK1', o.k1); set('magL1', o.l1); set('magK2', o.k2); set('magL2', o.l2); set('magTag', o.tag);
       const d = reduce ? 0 : 420;
       steps.forEach((s, i) => timers.push(setTimeout(() => {
         s.classList.add('done');
@@ -2302,13 +2190,12 @@
 // PAD WORKS · MASTERING KIT. Todo lo que cambia del bloque #mastering-kit vive aquí.
 // · buy_url: el link del producto en la tienda (Lemon, desde el 25-dic). Vacío = no hay botón y se ve «Available soon».
 // · price: el texto del precio para el botón (ej. 'US$29'). Vacío = el botón no muestra precio.
-// · Idioma: el de la página (<html lang>), y se vuelve a escribir cuando se toca ES / EN. Un link con ?lang=es abre toda la página en español.
+// · Idioma: inglés; español con ?lang=es o si la página está en español (<html lang="es">).
 const PW_KIT = {
   buy_url: 'https://padworks.lemonsqueezy.com/checkout/buy/df45a9fc-6276-4d54-aed9-322eded8c84a',
   price: 'US$29',
   texts: {
     en: {
-      new: 'NEW',
       eyebrow: 'Mastering Kit · six plugins',
       title: 'Your mix is done. Six tools to finish it.',
       lede: 'Input level, harsh notes, glue, presence, width and loudness. One window and one job each, in the order you need them. VST3 / AU for macOS.',
@@ -2320,7 +2207,6 @@ const PW_KIT = {
       video_auto: 'BALANZE 2.1 video «El auto», with sound'
     },
     es: {
-      new: 'NUEVO',
       eyebrow: 'Mastering Kit · seis plugins',
       title: 'Tu mezcla está lista. Seis herramientas para terminarla.',
       lede: 'Nivel de entrada, notas que molestan, cohesión, presencia, ancho y volumen. Una ventana y una tarea cada uno, en el orden que los necesites. VST3 / AU para macOS.',
@@ -2336,25 +2222,22 @@ const PW_KIT = {
 (function () {
   const box = document.getElementById('mastering-kit');
   if (!box) return;
-  function fill() {
-    const lang = document.documentElement.lang === 'es' ? 'es' : 'en';
-    const T = Object.assign({}, PW_KIT.texts.en, PW_KIT.texts[lang]);
-    box.lang = lang;
-    box.querySelectorAll('[data-kt]').forEach(el => { el.textContent = T[el.dataset.kt]; });
-    box.querySelectorAll('[data-kt-aria]').forEach(el => { el.setAttribute('aria-label', T[el.dataset.ktAria]); });
-    if (/^https:\/\//.test(PW_KIT.buy_url)) {
-      const a = document.createElement('a');
-      a.className = 'cta primary pw-kit-buy'; a.href = PW_KIT.buy_url; a.rel = 'noopener';
-      a.innerHTML = T.buy + (PW_KIT.price ? ' · ' + PW_KIT.price : '') + ' <span class="arrow">→</span>';
-      document.getElementById('pw-kit-cta').replaceChildren(a);
-    } else {
-      const s = document.createElement('span');
-      s.className = 'pw-kit-status'; s.textContent = T.soon;
-      document.getElementById('pw-kit-cta').replaceChildren(s);
-    }
+  const q = new URLSearchParams(location.search).get('lang');
+  const lang = (q || document.documentElement.lang || 'en').slice(0, 2) === 'es' ? 'es' : 'en';
+  const T = Object.assign({}, PW_KIT.texts.en, PW_KIT.texts[lang]);
+  box.lang = lang;
+  box.querySelectorAll('[data-kt]').forEach(el => { el.textContent = T[el.dataset.kt]; });
+  box.querySelectorAll('[data-kt-aria]').forEach(el => { el.setAttribute('aria-label', T[el.dataset.ktAria]); });
+  if (/^https:\/\//.test(PW_KIT.buy_url)) {
+    const a = document.createElement('a');
+    a.className = 'cta primary pw-kit-buy'; a.href = PW_KIT.buy_url; a.rel = 'noopener';
+    a.innerHTML = T.buy + (PW_KIT.price ? ' · ' + PW_KIT.price : '') + ' <span class="arrow">→</span>';
+    document.getElementById('pw-kit-cta').replaceChildren(a);
+  } else {
+    const s = document.createElement('span');
+    s.className = 'pw-kit-status'; s.textContent = T.soon;
+    document.getElementById('pw-kit-cta').replaceChildren(s);
   }
-  fill();
-  document.addEventListener('langchange', fill);
 })();
 </script>
 </body>
