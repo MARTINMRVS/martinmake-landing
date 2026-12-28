@@ -249,3 +249,5 @@ Estado: **100-1 a 100-4 HECHAS** (24-12-2026).
 - **100-4 HECHA:** 8 capturas a página completa + `index.html` que las muestra en `~/Documents/web-lista-1224/` (solo en el Mac). La portada a 390 mide más de 16 000 px: puede que el final de la de español (16 682 px) esté cortado por el límite de Chrome (no se revisó).
 
 - ORDEN 112 · respaldo local
+
+- ORDEN 135 · enlace de BALANZE y revisión de la compra (Martín la confirmó en esta ventana, 28-12)

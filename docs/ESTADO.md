@@ -56,3 +56,28 @@ NOCHE 23-12 · PASO 3: CERRADO · 23:12
 - Worktrees en `~/Documents/martinmake-landing.wt/` (`pubv`, `vp`, `wa`, `tit`, `lista`, `junta`, `c2`, `estado`, …) y la carpeta `~/Documents/martinmake-landing.wt/pv70` no existe (no se creó).
 
 - ORDEN 112: CERRADA
+
+## ORDEN 135: PARCIAL · 28-12 ~01:05 (falta solo 135-2: capturas y prueba visual)
+
+- **135-1 HECHA:** rama `feat/balanze-enlace` (`3f0bab7`, desde `origin/main` `11e5baa`, subida sin forzar). Enlace secundario bajo el video de BALANZE 2.1 a `https://padworks.io/products/master-v2` (abre, 200). Texto «See BALANZE Master» / «Ver BALANZE Master» desde `PW_KIT.texts`; sin precio; el botón del kit sigue siendo el primario. 4 líneas en `index.html`. `tools/prueba_sitio.py` sale 0.
+- **135-2 SALTADA (por ahora):** Chrome sin ventana choca con el PESADO EN CURSO de Pad Works (00:46 → ~01:50). Corrí 8 capturas a las 00:51–00:52 antes de saber del turno pesado; salieron idénticas entre sí y las borré. Falta: capturas antes/después a 390 y 1440 en EN y ES, y la prueba con teclado. Se hace cuando `estado` de JUCE-DEV marque PESADO LIBRE.
+- **135-3 HECHA** (solo leyendo con curl; sin comprar ni escribir en formularios):
+
+| página | resultado |
+|---|---|
+| martinmake.com, padworks.io | 200; el kit de martinmake.com usa el mismo checkout Lemon (`df45a9fc…`) que la ficha del kit |
+| /products/mastering-kit | 200; «All six for $29, or $7 each»; VST3 / AU · macOS 10.15 o posterior |
+| seis fichas (gain, balm, glue, heat, width, loud) | 200 cada una; $7 y «All six — $29»; macOS 10.15; cada checkout Lemon abre el producto correcto (nombre y total $7.00) |
+| Lemon del kit | «MASTERING KIT», total $29.00 = precio de las páginas |
+| /products/master-v2 | 200; enlaza al checkout `f9030de5…` = «BALANZE 2.1 — Master V2 + Canal», Lemon $119.00 |
+
+**Para anotar en padworks.io (no se arregla aquí):**
+1. Master V2: la ficha dice «$59 hasta el 31-dic, luego $119» (`assets/data/launch.json`, código BALANZE59), pero el checkout directo de Lemon sin código muestra $119. Está bien solo si el botón aplica el código; no lo verifiqué con navegador.
+2. Master V2 dice «tested on macOS 14.7 (Intel)» y no da mínimo; el kit y los seis dicen «macOS 10.15 or later». Conviene decir el mínimo en Master V2.
+3. Las fichas no muestran número de versión de los seis plugins; Master V2 dice 2.1.0 (la 2.1 en el título). No pude contrastar versión entre páginas.
+4. Falta ver con navegador que el botón de la ficha de Master V2 lleve el código y el precio final; se hace con 135-2.
+
+**PARA MARTÍN:**
+1. El enlace «See BALANZE Master» está listo en `feat/balanze-enlace` (4 líneas, sin PR ni mezcla); mezclarlo publica martinmake.com y lo decides tú.
+2. La compra se ve bien: los 8 enlaces abren el producto correcto y el kit cuesta $29 en la página y en Lemon.
+3. Falta la prueba visual a 390 y 1440 (capturas y teclado); la hago cuando Pad Works termine su medición. Nada se compró ni se borró.
