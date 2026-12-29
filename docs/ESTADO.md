@@ -1,10 +1,10 @@
 # ESTADO · martinmake-landing · 23-12-2026
 
-## 164 LANDING: CERRADA · 29-12 05:40 (164-1 a 164-4 cerradas; 164-5 SALTADA)
+## 164 LANDING: CERRADA · 29-12 09:35 (164-1 a 164-4 cerradas; 164-5 SALTADA en el Mac tras reintentar hasta las 09:30)
 
 **PARA MARTÍN**
 1. **Qué cambia en la web:** enlace «See BALANZE Master» bajo el video de BALANZE; cuatro textos chicos más legibles (contraste 4,5 : 1); los mensajes de WhatsApp de Brandcut en inglés salen en inglés; la portada gana un título principal (el «Elixir Creator.» que ya se ve, mismo texto y aspecto). Nada más.
-2. **Dónde verla:** rama `ensayo/web-164` (5 commits sobre `main` 11e5baa, uno por arreglo; se mezcla sin choques). Copia local en `../martinmake-landing.wt/web-164`. Capturas antes/después: no hechas (Mac cargado).
+2. **Dónde verla:** rama `ensayo/web-164` (5 commits sobre `main` 11e5baa, uno por arreglo; se mezcla sin choques). Copia local en `../martinmake-landing.wt/web-164`. Capturas antes/después: no hechas en el Mac (Pad Works en PESADO hasta las 09:30); según el coordinador hay unas en la Biblioteca del proyecto, `landing-164-capturas`, sin verificar aquí (ver 164-5).
 3. **Qué se podría cerrar:** ramas `feat/balanze-enlace`, `feat/contraste-2`, `fix/whatsapp-ingles` (quedan dentro de web-164), `fix/auditoria-sitio`, `fix/accesibilidad`, `seo/contacto-directo` (ya publicadas). PR 1 y PR 2 esperan tu decisión. Mezclar publica: lo decides tú.
 
 ### 164-1 · Qué sigue suelto (comparado por contenido con `main` 11e5baa)
@@ -42,7 +42,9 @@ Nota: el titular que ya se ve en la portada es «Elixir Creator.» (primer bloqu
 
 ### 164-5 · Verlo: SALTADA
 
-05:32: carga 59 y PESADO EN CURSO de Pad Works (159-2). No se abrió Chrome. Queda para cuando el Mac esté tranquilo.
+05:32: carga 59 y PESADO EN CURSO de Pad Works (159-2). No se abrió Chrome.
+Reintento cada 20 minutos de 05:35 a 09:30 (12 lecturas): la carga bajó de 4 desde las 06:35 (2,0 a las 09:15), pero Pad Works mantuvo PESADO EN CURSO desde las 05:02 sin publicar LIBRE. Sin hueco: queda SALTADA en el Mac, como pide la orden.
+Dato del coordinador, vía TORRE, sin verificar desde esta sesión (no tengo acceso): habría capturas hechas en la nube, en la Biblioteca del proyecto, carpeta `landing-164-capturas`: antes y después a 390 y 1440 de portada y kit, `main` contra `ensayo/web-164`, solo los primeros 900 px de alto, no la página entera. No están en el repo (es público) y no se suben.
 
 ### Anotaciones
 
