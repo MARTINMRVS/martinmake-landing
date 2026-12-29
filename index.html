@@ -991,7 +991,8 @@
     display: grid; place-items: center; background: rgba(14,10,7,0.62); border: 1px solid rgba(241,231,216,0.7); }
   .film-part .part-tap:focus-visible { outline: 2px solid var(--terra-2); outline-offset: -4px; }
   .film-part .part-tap svg { width: 20px; height: 20px; margin-left: 2px; }
-  .film-part .part-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 10px; }
+  .film-part .part-meta { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+  .film-part .part-meta .mm-share { margin-left: auto; }
   .film-part .part-meta strong { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
   .film-part .part-meta span { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--fg-mute); }
   .film-credit { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em;
@@ -1007,7 +1008,8 @@
   .bc-copy .cta { margin-top: 28px; }
   .bc-player { position: relative; width: min(100%, 300px); aspect-ratio: 9 / 16; background: #000; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; justify-self: center; }
   .bc-player video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
-  @media (max-width: 768px) { .bc { grid-template-columns: 1fr; } .bc-player { width: min(100%, 280px); justify-self: start; } #brandcut .bc-copy { padding-right: 72px; } .bc-copy .cta { width: 100%; justify-content: center; } }
+  .bc-side { width: 300px; max-width: 100%; justify-self: center; }
+  @media (max-width: 768px) { .bc { grid-template-columns: 1fr; } .bc-side { width: 280px; justify-self: start; } #brandcut .bc-copy { padding-right: 72px; } .bc-copy .cta { width: 100%; justify-content: center; } }
 
   /* ════════ REDISEÑO 2026-11 · secciones nuevas ════════ */
   html { scroll-snap-type: none; }
@@ -1337,7 +1339,7 @@
             </video>
             <button class="part-tap" type="button" aria-label="Play part 1, 2:50"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
           </div>
-          <figcaption class="part-meta"><strong>Part 1</strong><span>2:50</span></figcaption>
+          <figcaption class="part-meta"><strong>Part 1</strong><span>2:50</span><button class="mm-share" type="button" data-share="elixir-1" hidden></button></figcaption>
         </figure>
         <figure class="film-part">
           <div class="part-frame">
@@ -1346,7 +1348,7 @@
             </video>
             <button class="part-tap" type="button" aria-label="Play part 2, 1:59"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
           </div>
-          <figcaption class="part-meta"><strong>Part 2</strong><span>1:59</span></figcaption>
+          <figcaption class="part-meta"><strong>Part 2</strong><span>1:59</span><button class="mm-share" type="button" data-share="elixir-2" hidden></button></figcaption>
         </figure>
       </div>
 <script>
@@ -1374,10 +1376,13 @@
           <p class="lede">Paste your website or your logo. In minutes, you get a reel with your brand.</p>
           <a class="cta primary" href="brandcut/">Request your free reel <span class="arrow">→</span></a>
         </div>
-        <div class="bc-player mm-rv">
+        <div class="bc-side mm-rv">
+        <div class="bc-player">
           <video aria-label="Brandcut promo reel" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture width="720" height="1280" poster="brandcut/media/promo/hero_brandcut_poster.jpg" src="brandcut/media/promo/hero_brandcut_web.mp4" aria-label="Brandcut hero video, 35.5 seconds">
             Your browser can't play this video.
           </video>
+        </div>
+        <div class="mm-share-box"><button class="mm-share" type="button" data-share="brandcut" hidden></button></div>
         </div>
       </div>
     </div>
@@ -1456,6 +1461,7 @@
               <video class="v-v" controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-kit-v-poster.jpg" src="media/padworks-kit-v.mp4" data-kt-aria="video_kit"></video>
             </div>
             <p class="pw-kit-cap" data-kt="cap_kit">The six plugins, one after the other, on the same song.</p>
+            <div class="mm-share-box"><button class="mm-share" type="button" data-share="mastering-kit" hidden></button></div>
             <div id="pw-kit-cta">
               <a class="cta primary pw-kit-buy" href="https://padworks.lemonsqueezy.com/checkout/buy/df45a9fc-6276-4d54-aed9-322eded8c84a" rel="noopener">Get the kit · US$29 <span class="arrow">→</span></a>
             </div>
@@ -1464,6 +1470,7 @@
             <div class="pw-phone mm-rv">
               <video controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-balanze-el-auto-poster.jpg" src="media/padworks-balanze-el-auto.mp4" data-kt-aria="video_auto"></video>
             </div>
+            <div class="mm-share-box"><button class="mm-share" type="button" data-share="balanze" hidden></button></div>
             <p class="pw-kit-cap" data-kt="cap_auto">BALANZE 2.1 · Sounded great in the studio. Then you played it in the car.</p>
             <a class="cta pw-kit-more" href="https://padworks.io/products/master-v2" target="_blank" rel="noopener"><span data-kt="more">See BALANZE Master</span> <span class="arrow">→</span></a>
           </div>
@@ -1480,8 +1487,11 @@
           <p class="pj-lede mm-rv">The editor behind Elixir and Brandcut. Built to learn how cinema gets made with AI.</p>
         </div>
         <div class="sr-grid">
-          <div class="sr-video mm-rv">
+          <div class="mm-rv">
+          <div class="sr-video">
             <video aria-label="Showrunner Editor demo, 24 seconds" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/showrunner-test3-poster.jpg" src="media/showrunner-test3.mp4"></video>
+          </div>
+          <div class="mm-share-box"><button class="mm-share" type="button" data-share="showrunner" hidden></button></div>
           </div>
           <ul class="sr-tools">
             <li class="mm-rv"><b>Smart editing</b><span>A timeline that understands shots, takes and rhythm.</span></li>
@@ -1498,6 +1508,7 @@
             <video aria-label="Elixir in Showrunner Editor, re-created demo, 1:29" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/showrunner-elixir-recorrido-poster.jpg" src="media/showrunner-elixir-recorrido.mp4"></video>
           </div>
           <p class="film-credit">Elixir in Showrunner Editor · Re-created demo · 1:29</p>
+          <div class="mm-share-box"><button class="mm-share" type="button" data-share="showrunner-elixir" hidden></button></div>
         </div>
         <script>
           // Showrunner section only: starting one of its two videos pauses the other.
@@ -2245,5 +2256,6 @@ const PW_KIT = {
   }
 })();
 </script>
+<script src="compartir/compartir.js"></script>
 </body>
 </html>

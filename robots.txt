@@ -14,3 +14,4 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://martinmake.com/sitemap.xml
+Sitemap: https://martinmake.com/sitemap-videos.xml
