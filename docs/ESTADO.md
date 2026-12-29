@@ -1,5 +1,54 @@
 # ESTADO · martinmake-landing · 23-12-2026
 
+## 164 LANDING: CERRADA · 29-12 05:40 (164-1 a 164-4 cerradas; 164-5 SALTADA)
+
+**PARA MARTÍN**
+1. **Qué cambia en la web:** enlace «See BALANZE Master» bajo el video de BALANZE; cuatro textos chicos más legibles (contraste 4,5 : 1); los mensajes de WhatsApp de Brandcut en inglés salen en inglés; la portada gana un título principal (el «Elixir Creator.» que ya se ve, mismo texto y aspecto). Nada más.
+2. **Dónde verla:** rama `ensayo/web-164` (5 commits sobre `main` 11e5baa, uno por arreglo; se mezcla sin choques). Copia local en `../martinmake-landing.wt/web-164`. Capturas antes/después: no hechas (Mac cargado).
+3. **Qué se podría cerrar:** ramas `feat/balanze-enlace`, `feat/contraste-2`, `fix/whatsapp-ingles` (quedan dentro de web-164), `fix/auditoria-sitio`, `fix/accesibilidad`, `seo/contacto-directo` (ya publicadas). PR 1 y PR 2 esperan tu decisión. Mezclar publica: lo decides tú.
+
+### 164-1 · Qué sigue suelto (comparado por contenido con `main` 11e5baa)
+
+| Rama | Veredicto | Prueba |
+|---|---|---|
+| `feat/balanze-enlace` (3f0bab7) | sirve todavía → entra | `index.html`: `pw-kit-more` aparece 0 veces en main |
+| `fix/whatsapp-ingles` (c56c0b7) | sirve todavía → entra solo su arreglo; el resto de la rama (portada bilingüe, SEO nyajpg, huecos de moda) quedó viejo o espera decisión | `brandcut/texts.js` bloque EN: main tiene «Hola, quiero…» en `cal_wa_message` y en los 4 `price_*_wa` (líneas 112, 232–241) |
+| `feat/contraste-2` (ef54c5c) | sirve todavía → entra | `index.html` main: `#8a7a66` en `.mm-work .eyebrow` y `.pj--paper .eyebrow`; `#e3262b` en `.pj--show .eyebrow i`; `#7a6b5a`, `#a65838`, `#e42b2f` aparecen 0 veces |
+| `fix/auditoria-sitio` (b1be9e2) | ya publicado | es ancestro de main; `brandcut/index.html` usa las 4 imágenes `-w600.jpg` y existen |
+| `fix/accesibilidad` (cec8bd5) | ya publicado | ancestro de main; `<html lang="en">`, `lang="es"` en Services/About y `scroll-behavior: auto` están; los 3 videos nuevos del kit sin `aria-label` fijo lo reciben por `data-kt-aria` |
+| `seo/contacto-directo` (292378b) | ya publicado | ancestro de main; «Hire me» aparece 0 veces; título, `og:image` y canónica al día |
+| PR 1 · `claude/project-thread-nyajpg` (8a1476e, abierto) | depende de Martín | reescribe 291 líneas de `index.html` sobre la web del 19-12 (perfil para empleadores); choca con el posicionamiento y con la portada de hoy |
+| PR 2 · `claude/project-thread-vul87o` (63d48f5, abierto) | depende de Martín | huecos ocultos para reels de moda (`data-pendiente` 0 veces en main); espera los videos |
+
+### 164-2 · La versión junta (`ensayo/web-164`)
+
+Commits: d8b6617 enlace BALANZE · ca582a6 contraste · ef7822e WhatsApp en inglés · cfeee5d h1 de la portada · 140139b sitemap y og:url. `git diff --stat origin/main`: `brandcut/texts.js` 10, `index.html` 19, `elixir/index.html` 1, `sitemap.xml` 6. `<h1>`: 1 en portada, 1 en brandcut, 1 en elixir. No entran: portada bilingüe, textos nuevos, About, titular B, videos.
+Nota: el titular que ya se ve en la portada es «Elixir Creator.» (primer bloque); ese pasó de h2 a h1. Si prefieres otro título principal, se saca el commit cfeee5d.
+
+### 164-3 · Lo que se comparte y se busca
+
+| Página | Título | Descripción | Imagen | Canónica | Sitemap |
+|---|---|---|---|---|---|
+| `/` | Martin Make — AI tools, apps and films by Martín Campos \| Santiago, Chile | ok | `media/og-martinmake.jpg` 1200×630, 98 KB | `https://martinmake.com/` (og:url sin barra final: corregido) | sí; fecha 19-12 → 26-12 |
+| `/brandcut/` | Brandcut by Martin Make — your brand, turned into a reel | ok | `brandcut/media/og-brandcut.png` 1200×630, 127 KB | ok | sí; 19-12 → 23-12 |
+| `/elixir/` | Elixir Creator — a sci-fi saga made with AI · Martin Make | ok | `media/elixir-poster.jpg` 1280×546, 70 KB | ok (faltaba og:url: agregado) | sí; 19-12 → 24-12 |
+| `/hire/` | Contact · Martin Make | — | — | redirige a `/#contact`, `noindex`, canónica a `/` | no (correcto) |
+
+`robots.txt` permite todo y apunta al sitemap; `llms.txt` coincide con lo publicado. Propuestas (cambian texto, no aplicadas): sumar EventClick a `llms.txt`; la imagen de `/elixir/` no es 1200×630 (se recorta al compartir); `/elixir/` no tiene etiquetas `twitter:`.
+
+### 164-4 · Prueba
+
+`tools/prueba_sitio.py` en la rama: OK, 4 páginas, código 0 (igual que main). Servidor local: 200 en las 4 páginas, sitemap, robots, llms, las 3 imágenes y `texts.js`. Enlaces externos con curl (solo lectura): 22 de 23 responden 200, incluidos `padworks.io/products/master-v2` y el pago del kit en Lemon. `https://app.martinmake.com` no existe (NXDOMAIN): está solo dentro de un comentario de `brandcut/index.html`, no se ve; ya estaba en main (vieja, sin efecto).
+
+### 164-5 · Verlo: SALTADA
+
+05:32: carga 59 y PESADO EN CURSO de Pad Works (159-2). No se abrió Chrome. Queda para cuando el Mac esté tranquilo.
+
+### Anotaciones
+
+- La orden pedía comandos sin «cd … &&»: en esta sesión el directorio no persiste fuera del repo principal, así que usé «cd carpeta && comando» en las copias de trabajo.
+- Un `cherry-pick` corrió por error en la copia principal (rama `main` local, 6fc1de8); se abortó al instante y quedó limpia, sin cambios.
+
 Base: `origin/main` = `9a2d2e9` (Martín mezcló el PR 3, `claude/project-thread-oc468m`, el 23-12). Lo que hay en `main` es lo publicado en martinmake.com (`CNAME`); comprobado en vivo: las 4 páginas son idénticas a `main` byte a byte (`docs/publicado-1223`). Hoy no publiqué nada.
 
 ## PARA MARTÍN
