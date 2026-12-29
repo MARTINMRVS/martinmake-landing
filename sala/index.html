@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sala de revisión</title>
+<meta name="claude:search" content="Sala privada para revisar piezas de redes hechas con Brandcut: reels e imágenes que se ven en la página, sin descarga. Cada pieza recibe una nota de una a cinco estrellas y un comentario, y abajo hay una introducción a Brandcut. Fondo casi negro cálido con acento terracota.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Geist:wght@400;500&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Plan: el mundo de la página de Brandcut (casi negro cálido, texto crema, un solo acento terracota,
+   Archivo 900 para titulares, JetBrains Mono para rótulos). Arriba, presentación centrada sobre el muro
+   de pantallas; abajo, panel alineado a la izquierda con tarjetas iguales. Un solo tema, oscuro. */
+:root{
+  color-scheme:dark;
+  --bg:#0e0a07; --t1:#150f0b; --t2:#18100c; --card:#120e0b; --rule:#2a2018; --rule-2:#3a2c21;
+  --fg:#f1e7d8; --fg-2:#b9aa90; --mute:#8e7b65;
+  --acc:#cf6e46; --acc-2:#e08a64; --acc-soft:rgba(207,110,70,.14); --star:#f0b35a;
+  --titulo:"Archivo","Arial Black",Arial,sans-serif; --texto:"Geist",system-ui,-apple-system,"Segoe UI",Arial,sans-serif; --mono:"JetBrains Mono","Courier New",monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{position:relative;margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::after{content:"";position:absolute;inset:0;z-index:50;pointer-events:none;opacity:.07;background-size:160px 160px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ancho{position:relative;max-width:1200px;margin:0 auto;padding:0 18px}
+h1,h2{font-family:var(--titulo);font-weight:900;letter-spacing:-.045em;line-height:.95;text-wrap:balance;margin:0}
+h3{font:700 17px/1.3 var(--titulo);margin:0}
+p{margin:0 0 12px}
+.rotulo{font:500 11px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0}
+.suave{color:var(--fg-2)}
+.banda{position:relative;isolation:isolate}
+
+/* ── Arriba: Brandcut ── */
+.hero{text-align:center;padding:56px 0 64px;overflow:hidden}
+.hero .muro{position:absolute;inset:0;z-index:-5;background:#0e0a07 url(marca/muro_alto.jpg) center top/cover no-repeat}
+@media (min-width:700px){.hero .muro{background-image:url(marca/muro_ancho.jpg)}}
+.hero .muro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,10,7,.55) 0%,rgba(14,10,7,.72) 55%,var(--bg) 100%)}
+.hero .brillo{position:absolute;left:50%;top:-120px;width:1300px;height:1100px;margin-left:-650px;z-index:-4;pointer-events:none;
+  background:radial-gradient(28% 26% at 38% 38%,rgba(207,110,70,.30),transparent 70%),radial-gradient(24% 22% at 64% 52%,rgba(224,138,100,.18),transparent 70%),radial-gradient(30% 22% at 50% 78%,rgba(150,62,40,.16),transparent 72%)}
+.hero .nombre{font:800 20px/1.2 var(--titulo);letter-spacing:-.02em;margin:0;text-shadow:0 1px 2px rgba(0,0,0,.6),0 0 18px rgba(14,10,7,.9)}
+.hero .nombre small{display:block;font:500 11px/1.8 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fg-2)}
+.hero h1{font-size:clamp(44px,12.5vw,112px);margin:18px auto;max-width:11ch;background:linear-gradient(180deg,#fff6ea 30%,#d9c4a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 14px rgba(14,10,7,.85))}
+.bajada{font-size:clamp(17px,4.4vw,21px);line-height:1.45;color:var(--fg-2);max-width:36ch;margin:0 auto;text-wrap:balance}
+.hero .bajada{text-shadow:0 1px 2px rgba(0,0,0,.6),0 0 18px rgba(14,10,7,.9)}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:15px 28px;border-radius:999px;background:linear-gradient(180deg,#f1e7d8,#d9c4a8);color:#1a120c;font-weight:500;font-size:16px;text-decoration:none;min-height:48px}
+.como{text-align:center;padding:30px 0 72px;background:linear-gradient(180deg,var(--bg) 0%,var(--t1) 35%,var(--t1) 70%,var(--t2) 100%)}
+.como::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(241,231,216,.085) 1px,transparent 1px),linear-gradient(90deg,rgba(241,231,216,.085) 1px,transparent 1px);background-size:56px 56px;background-position:center top;-webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000 30%,transparent 82%);mask-image:radial-gradient(70% 60% at 50% 40%,#000 30%,transparent 82%)}
+.como h2,.cierre h2{font-size:clamp(34px,8vw,68px);margin:0 auto 14px;max-width:14ch}
+.pasos{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;text-align:left}
+.pasos li{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(180deg,#17110d,var(--card));border:1px solid var(--rule);padding:20px 20px 0;display:flex;flex-direction:column;gap:6px}
+.pasos .n{font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--acc-2)}
+.pasos p{margin:0;font-size:15px;color:var(--fg-2)}
+.pasos .captura{margin:16px auto 0;width:min(100%,190px);aspect-ratio:390/620;border-radius:16px 16px 0 0;border:1px solid var(--rule-2);border-bottom:0;background:#000 top/cover no-repeat;-webkit-touch-callout:none}
+
+/* ── Abajo: el panel ── */
+#panel{background:var(--t2);padding:56px 0 0;border-top:1px solid var(--rule)}
+#panel h2{font-size:clamp(32px,7vw,60px);margin:10px 0 14px;max-width:16ch}
+#panel .bajada{margin:0;max-width:60ch;font-size:17px;text-wrap:pretty}
+.avisos{list-style:none;margin:20px 0 0;padding:14px 16px;border:1px solid var(--rule);border-radius:14px;background:var(--card);display:grid;gap:6px;max-width:66ch;font-size:15px;color:var(--fg-2)}
+.avisos li::before{content:"· ";color:var(--acc-2)}
+.quien{display:grid;gap:8px;margin:24px 0 0;max-width:420px;font-weight:500;font-size:15px}
+input,textarea,button{font:inherit;color:inherit}
+input[type=text],textarea{width:100%;min-height:48px;padding:11px 13px;border:1px solid var(--rule-2);border-radius:10px;background:#0b0806;font-size:16px}
+textarea{resize:vertical;line-height:1.4}
+::placeholder{color:var(--mute)}
+:focus-visible{outline:2px solid var(--acc-2);outline-offset:2px}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:28px 0 0}
+.cifras div{border:1px solid var(--rule);border-radius:14px;background:var(--card);padding:14px 16px}
+.cifras b{display:block;font:900 32px/1 var(--titulo);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cifras span{font:500 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+#barra{position:sticky;top:0;z-index:6;background:rgba(24,16,12,.96);border-bottom:1px solid var(--rule);margin-top:24px}
+#barra .ancho{display:flex;gap:10px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.filtro{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--rule-2);background:rgba(14,10,7,.6)}
+.filtro button{min-height:40px;padding:8px 14px;border:0;border-radius:999px;background:transparent;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg-2);cursor:pointer}
+.filtro button[aria-pressed=true]{background:var(--fg);color:#1a120c}
+#estado{color:var(--fg-2);font-size:14px}
+.grupo{padding:40px 0 0}
+.grupo>h3{font:900 clamp(24px,4vw,34px)/1 var(--titulo);letter-spacing:-.03em;margin:0 0 6px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 20px;margin-top:20px}
+article{background:linear-gradient(180deg,#17110d,var(--card));border:1px solid var(--rule);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.medio{position:relative;background:#000;aspect-ratio:4/5;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.medio.video{aspect-ratio:9/16;width:min(100%,calc(72vh*9/16));align-self:center}
+.medio .foto{position:absolute;inset:0;background:center/contain no-repeat}
+.medio video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.medio .tapa{position:absolute;inset:0;border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center;width:100%}
+.medio .tapa span{border:1px solid rgba(255,255,255,.25);background:rgba(14,10,7,.7);color:#fff;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;border-radius:999px}
+.medio.suena .tapa span{opacity:0}
+.cuerpo{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.cuerpo .clase{font:500 11px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pregunta{border-left:2px solid var(--acc);background:var(--acc-soft);border-radius:0 8px 8px 0;padding:9px 12px;font-size:15px;margin:0;color:var(--fg)}
+.estrellas{display:flex;gap:2px;margin:0;padding:0;border:0;align-items:center;flex-wrap:wrap}
+.estrellas legend{font-weight:500;font-size:15px;padding:0;margin-bottom:4px}
+.estrellas button{width:46px;height:46px;border:0;background:transparent;font-size:30px;line-height:1;color:var(--rule-2);cursor:pointer;border-radius:8px;padding:0}
+.estrellas button[aria-pressed=true]{color:var(--star)}
+.estrellas output{margin-left:8px;font-size:14px;color:var(--fg-2);font-variant-numeric:tabular-nums}
+.otras{list-style:none;margin:0;padding:10px 0 0;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:14px;color:var(--fg-2)}
+.otras b{color:var(--fg);font-weight:500}
+.otras .e{color:var(--star);letter-spacing:1px}
+.boton{min-height:48px;padding:12px 24px;border-radius:999px;border:0;background:linear-gradient(180deg,#f1e7d8,#d9c4a8);color:#1a120c;font-weight:500;cursor:pointer}
+#respuesta{display:grid;gap:12px;max-width:66ch;padding:48px 0 64px}
+#respuesta>h3{font:900 clamp(24px,4vw,34px)/1 var(--titulo);letter-spacing:-.03em}
+.cierre{text-align:center;padding:64px 0;background:linear-gradient(180deg,var(--t2),var(--bg))}
+footer{padding:0 0 56px;text-align:center}
+#nohay{padding:22vh 0;text-align:center}
+#nohay h2{font-size:clamp(30px,7vw,52px);margin-bottom:12px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.medio .tapa span{transition:opacity .2s}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="sala" hidden>
+  <section class="banda hero">
+    <div class="muro" aria-hidden="true"></div><div class="brillo" aria-hidden="true"></div>
+    <div class="ancho">
+      <p class="nombre">Brandcut<small>by Martin Make</small></p>
+      <h1>Tu marca, en un reel.</h1>
+      <p class="bajada">Brandcut toma la página web o el logo de una marca y entrega reels e imágenes con sus colores, su tipografía y su tono.</p>
+      <a class="cta" href="#panel"><span id="ir"></span><span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  <section class="banda como">
+    <div class="ancho">
+      <h2>De tu página web a tu reel.</h2>
+      <p class="bajada">Cuatro pasos, desde el enlace hasta una pieza lista para publicar.</p>
+      <ol class="pasos">
+        <li><span class="n">01</span><h3>Página web o logo</h3><p>Se parte del enlace de la página web o del logo.</p><div class="captura" role="img" aria-label="Brandcut en un teléfono, paso 1" style="background-image:url(marca/paso1.jpg)"></div></li>
+        <li><span class="n">02</span><h3>Ficha de marca</h3><p>Colores, tipografías y tono, reunidos en una ficha que se puede ajustar.</p><div class="captura" role="img" aria-label="Brandcut en un teléfono, paso 2" style="background-image:url(marca/paso2.jpg)"></div></li>
+        <li><span class="n">03</span><h3>Receta</h3><p>Se elige una receta: la historia, el ritmo y el formato.</p><div class="captura" role="img" aria-label="Brandcut en un teléfono, paso 3" style="background-image:url(marca/paso3.jpg)"></div></li>
+        <li><span class="n">04</span><h3>Resultado</h3><p>Un reel vertical con la marca, listo para publicar.</p><div class="captura" role="img" aria-label="Brandcut en un teléfono, paso 4" style="background-image:url(marca/paso4.jpg)"></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="banda" id="panel">
+    <div class="ancho">
+      <p class="rotulo" id="sobre"></p>
+      <h2 id="titulo"></h2>
+      <p class="bajada" id="bajada"></p>
+      <ul class="avisos" id="avisos"></ul>
+      <label class="quien" for="nombre">¿Quién opina? Escribe tu nombre
+        <input type="text" id="nombre" autocomplete="name" maxlength="40">
+      </label>
+      <div class="cifras" id="cifras"></div>
+    </div>
+    <div id="barra"><div class="ancho">
+      <div class="filtro" role="group" aria-label="Qué piezas mostrar" id="filtro"></div>
+      <span id="estado" role="status"></span>
+    </div></div>
+    <div class="ancho" id="grupos"></div>
+    <div class="ancho"><div id="respuesta">
+      <h3>Tu respuesta</h3>
+      <p class="suave" id="como"></p>
+      <label for="resumen" class="rotulo">Resumen de tus notas</label>
+      <textarea id="resumen" rows="9" readonly></textarea>
+      <div><button class="boton" id="copiar" type="button">Copiar mis notas</button></div>
+      <p id="copiado" role="status" class="suave"></p>
+    </div></div>
+  </section>
+
+  <section class="banda cierre">
+    <div class="ancho">
+      <h2>Cómo seguimos.</h2>
+      <p class="bajada" style="max-width:46ch">Con sus notas sabemos qué piezas sirven, cuáles necesitan cambios y cuáles no van. Nada se publica sin que ustedes lo aprueben. Lo que venga después lo conversan directamente con Martín.</p>
+    </div>
+  </section>
+  <footer><div class="ancho"><p class="rotulo">Página privada de Martin Make · se llega solo con el enlace · por favor, no lo reenvíen</p></div></footer>
+</div>
+<div id="nohay" class="ancho" hidden><h2>Este enlace no está disponible.</h2><p class="suave">Pídele a Martín el enlace completo.</p></div>
+
+<script src="config.js"></script>
+<script>
+(() => {
+'use strict';
+// Sin datos de ningún cliente en este archivo: todo el contenido llega en manifest.json.
+// config.js (opcional) define window.SALA = { api: 'https://…supabase.co', anon: 'clave pública' }.
+const CFG = window.SALA || {};
+const clave = (location.hash.match(/^#([A-Za-z0-9_-]{16,80})$/) || [])[1] || '';
+const remoto = !!(CFG.api && clave);
+const base = remoto ? `${CFG.api}/storage/v1/object/public/salas/${clave}/` : (CFG.api ? null : 'contenido/');
+const $ = id => document.getElementById(id);
+const el = (t, a = {}, ...h) => { const e = document.createElement(t); for (const k in a) k === 'text' ? e.textContent = a[k] : e.setAttribute(k, a[k]); e.append(...h); return e; };
+const guardaLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const leeLocal = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+
+let M = null, K = '', S = { yo: '', nombre: '', mias: {} }, otras = [], almacen = null, cola = new Set(), reloj = 0, ver = -1;
+
+const nuevoId = () => (crypto.randomUUID ? crypto.randomUUID() : 'a' + Date.now() + Math.random().toString(16).slice(2)).replace(/-/g, '').slice(0, 24);
+
+// ── Dónde se guardan las notas ──
+const Remoto = {
+  nombre: 'servidor',
+  async rpc(f, cuerpo) {
+    const r = await fetch(`${CFG.api}/rest/v1/rpc/${f}`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CFG.anon, Authorization: 'Bearer ' + CFG.anon }, body: JSON.stringify(cuerpo) });
+    if (!r.ok) throw new Error('servidor ' + r.status);
+    return r.status === 204 ? null : r.json().catch(() => null);
+  },
+  async leer() { return (await this.rpc('sala_leer', { p_clave: clave })) || []; },
+  async guardar(p, n) { await this.rpc('sala_guardar', { p_clave: clave, p_pieza: p, p_autor: S.yo, p_nombre: S.nombre, p_nota: n.nota || null, p_comentario: n.comentario || '' }); }
+};
+const enClaude = db => ({
+  nombre: 'claude',
+  async leer() { const s = await db.collection('notas').get(); return s.docs.map(d => d.data()).filter(d => d && d.sala === M.sala); },
+  async guardar(p, n) { await db.doc(`notas/${M.sala}_${p}_${S.yo}`).set({ sala: M.sala, pieza: p, autor: S.yo, nombre: S.nombre, nota: n.nota || null, comentario: n.comentario || '', actualizado: new Date().toISOString() }); }
+});
+
+const estado = t => { $('estado').textContent = t; };
+const pintaComo = () => {
+  $('como').textContent = almacen
+    ? 'Tus notas y comentarios se guardan solos y le llegan a Martín. No necesitas mandar nada más.'
+    : 'Tus notas quedan guardadas solo en este teléfono o computador. Para que le lleguen a Martín, copia el resumen y mándaselo.';
+};
+
+async function enviar() {
+  if (!almacen || !cola.size) return;
+  const ids = [...cola]; cola.clear(); estado('Guardando…');
+  try { for (const p of ids) await almacen.guardar(p, S.mias[p] || {}); estado('Guardado'); }
+  catch { ids.forEach(p => cola.add(p)); estado('Sin conexión. Tus notas siguen en este equipo; se reintenta al cambiar algo.'); }
+}
+const cambio = p => {
+  guardaLocal(K, S); cola.add(p); clearTimeout(reloj); reloj = setTimeout(enviar, 900);
+  if (!almacen) estado('Guardado en este equipo');
+  pinta();
+};
+
+// ── Dibujo ──
+const estrellas = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+function pinta() {
+  let con = 0;
+  for (const p of M.piezas) {
+    const n = S.mias[p.id] || {}; if (n.nota) con++;
+    const c = $('p-' + p.id);
+    c.querySelectorAll('.estrellas button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n <= (n.nota || 0))));
+    c.querySelector('output').textContent = n.nota ? `${n.nota} de 5` : 'Sin nota';
+    const ul = c.querySelector('.otras'), o = otras.filter(x => x.pieza === p.id && x.autor !== S.yo && (x.nota || x.comentario));
+    ul.replaceChildren(...o.map(x => el('li', {}, el('b', { text: (x.nombre || 'Sin nombre') + ' ' }), el('span', { class: 'e', text: x.nota ? estrellas(x.nota) + ' ' : '' }), document.createTextNode(x.comentario || ''))));
+    ul.hidden = !o.length;
+  }
+  const notas = M.piezas.map(p => (S.mias[p.id] || {}).nota || 0).filter(Boolean), prom = notas.length ? (notas.reduce((a, b) => a + b, 0) / notas.length).toFixed(1).replace('.', ',') : '–';
+  const cifra = (n, t) => el('div', {}, el('b', { text: String(n) }), el('span', { text: t }));
+  $('cifras').replaceChildren(cifra(M.piezas.length, 'Piezas'), ...M.grupos.map((g, i) => cifra(M.piezas.filter(p => p.grupo === i).length, g.nombre)), cifra(`${con}/${M.piezas.length}`, 'Con tu nota'), cifra(prom, 'Tu promedio'));
+  const L = [`Notas de ${S.nombre || 'sin nombre'} · ${M.marca}`, ''];
+  for (const p of M.piezas) { const n = S.mias[p.id] || {}; if (n.nota || n.comentario) L.push(`- ${p.titulo}: ${n.nota ? n.nota + ' de 5' : 'sin nota'}${n.comentario ? ' · ' + n.comentario.trim() : ''}`); }
+  if (L.length === 2) L.push('Todavía sin notas.');
+  $('resumen').value = L.join('\n');
+}
+
+function tarjeta(p) {
+  const medio = el('div', { class: 'medio' + (p.tipo === 'video' ? ' video' : '') });
+  if (p.tipo === 'video') {
+    const v = el('video', { playsinline: '', loop: '', preload: 'none', poster: base + p.id + '.jpg', 'aria-label': 'Reel: ' + p.titulo, disablepictureinpicture: '', controlslist: 'nodownload nofullscreen noremoteplayback', tabindex: '-1' });
+    v.muted = true; v.disableRemotePlayback = true;
+    const b = el('button', { class: 'tapa', type: 'button', 'aria-label': 'Ver el reel ' + p.titulo }, el('span', { text: 'Ver' }));
+    b.onclick = () => {
+      if (!v.src) v.src = base + p.id + '.mp4';
+      if (v.paused) { document.querySelectorAll('.medio video').forEach(o => { if (o !== v) { o.pause(); o.parentNode.classList.remove('suena'); } }); v.play().then(() => medio.classList.add('suena')).catch(() => {}); }
+      else { v.pause(); medio.classList.remove('suena'); b.firstChild.textContent = 'Seguir'; }
+    };
+    medio.append(v, b);
+  } else {
+    const f = el('div', { class: 'foto', role: 'img', 'aria-label': p.titulo });
+    f.style.backgroundImage = `url("${base}${p.id}.jpg")`;
+    medio.append(f);
+  }
+  const fs = el('fieldset', { class: 'estrellas' }, el('legend', { text: 'Tu nota (5 es la mejor)' }));
+  for (let i = 1; i <= 5; i++) { const b = el('button', { type: 'button', 'data-n': i, 'aria-label': `${i} de 5`, 'aria-pressed': 'false', text: '★' }); fs.append(b); }
+  fs.append(el('output'));
+  fs.onclick = e => { const b = e.target.closest('button'); if (!b) return; const n = S.mias[p.id] ||= {}; const v = +b.dataset.n; n.nota = n.nota === v ? 0 : v; cambio(p.id); };
+  const ta = el('textarea', { id: 'c-' + p.id, rows: '2', maxlength: '1000', placeholder: 'Comentario o cambio que pedirías', 'aria-label': 'Comentario sobre ' + p.titulo });
+  ta.value = (S.mias[p.id] || {}).comentario || '';
+  ta.oninput = () => { (S.mias[p.id] ||= {}).comentario = ta.value; cambio(p.id); };
+  const cuerpo = el('div', { class: 'cuerpo' }, el('div', {}, el('h3', { text: p.titulo }), el('span', { class: 'clase', text: p.clase })));
+  if (p.pregunta) cuerpo.append(el('p', { class: 'pregunta', text: p.pregunta }));
+  cuerpo.append(fs, ta, el('ul', { class: 'otras', hidden: '' }));
+  return el('article', { id: 'p-' + p.id }, medio, cuerpo);
+}
+
+async function refresca() {
+  if (!almacen) return;
+  try {
+    otras = await almacen.leer();
+    // Si este equipo no tiene mis notas (otro navegador las borró), se recuperan las del almacén.
+    for (const x of otras) if (x.autor === S.yo && !S.mias[x.pieza]) { S.mias[x.pieza] = { nota: x.nota || 0, comentario: x.comentario || '' }; const t = $('c-' + x.pieza); if (t) t.value = x.comentario || ''; }
+    pinta();
+  } catch {}
+}
+
+function arma() {
+  K = 'sala-' + M.sala;
+  S = { ...S, ...leeLocal(K, {}) }; if (!S.yo) S.yo = nuevoId(); S.mias ||= {};
+  document.title = 'Sala de revisión · ' + M.marca;
+  $('sobre').textContent = `Panel de ${M.marca} · sala privada`;
+  $('titulo').textContent = M.titulo; $('bajada').textContent = M.bajada;
+  $('avisos').replaceChildren(...M.avisos.map(t => el('li', { text: t })));
+  $('ir').textContent = 'Ver lo hecho para ' + M.marca;
+  $('grupos').replaceChildren(...M.grupos.map((g, i) => el('section', { class: 'grupo', 'data-g': i }, el('h3', { text: g.nombre }), el('p', { class: 'suave', text: g.detalle }), el('div', { class: 'rejilla' }, ...M.piezas.filter(p => p.grupo === i).map(tarjeta)))));
+  const fb = (t, g) => { const b = el('button', { type: 'button', 'aria-pressed': String(ver === g), text: t }); b.onclick = () => { ver = g; $('filtro').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); document.querySelectorAll('.grupo').forEach(s => { s.hidden = ver >= 0 && +s.dataset.g !== ver; }); }; return b; };
+  $('filtro').replaceChildren(fb('Todo', -1), ...M.grupos.map((g, i) => fb(g.nombre, i)));
+  $('nombre').value = S.nombre || '';
+  $('nombre').oninput = () => { S.nombre = $('nombre').value.trim(); guardaLocal(K, S); Object.keys(S.mias).forEach(p => cola.add(p)); clearTimeout(reloj); reloj = setTimeout(enviar, 1200); pinta(); };
+  $('copiar').onclick = async () => { try { await navigator.clipboard.writeText($('resumen').value); $('copiado').textContent = 'Copiado. Pégalo en WhatsApp o en un correo.'; } catch { $('resumen').focus(); $('resumen').select(); $('copiado').textContent = 'No se pudo copiar solo. El texto quedó marcado: cópialo a mano.'; } };
+  // Las piezas se ven, no se bajan: sin menú, sin arrastre. Una grabación de pantalla no se puede impedir.
+  for (const ev of ['contextmenu', 'dragstart']) $('grupos').addEventListener(ev, e => { if (e.target.closest('.medio')) e.preventDefault(); });
+  window.claude?.hot?.snapshot?.(() => S);
+  pinta(); pintaComo(); $('sala').hidden = false;
+  if (remoto) { almacen = Remoto; pintaComo(); refresca(); }
+  else if (window.claude?.use) window.claude.use('db').then(db => { if (!db) return; almacen = enClaude(db); pintaComo(); refresca(); Object.keys(S.mias).forEach(p => cola.add(p)); enviar(); }).catch(() => {});
+}
+
+(async () => {
+  try {
+    if (!base) throw 0;
+    const r = await fetch(base + 'manifest.json', { cache: 'no-store' }); if (!r.ok) throw 0;
+    M = await r.json();
+    const h = window.claude?.hot;
+    if (h?.ready) h.ready(d => { if (d && d.yo) S = { ...S, ...d }; arma(); }); else arma();
+  } catch { $('nohay').hidden = false; }
+})();
+})();
+</script>
+</body>
+</html>
