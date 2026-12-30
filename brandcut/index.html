@@ -687,6 +687,7 @@ window.__slow = function () {
         <video playsinline preload="none" disablepictureinpicture controlslist="nodownload noplaybackrate" data-t-aria="promo_label"></video>
         <button class="tap" type="button" data-t-aria="promo_play"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
       </div>
+      <div class="mm-share-box rv"><button class="mm-share" type="button" data-share="brandcut" hidden></button></div>
     </div>
   </section>
 
@@ -751,6 +752,7 @@ window.__slow = function () {
             <h3 data-t="padworks_title"></h3>
             <p class="meta"><b data-t="label_brand"></b><span data-t="padworks_brand"></span></p>
             <p class="meta"><b data-t="label_recipe"></b><span data-t="padworks_recipe"></span></p>
+            <div class="mm-share-box"><button class="mm-share" type="button" data-share="el-tropiezo" hidden></button></div>
           </figcaption>
         </figure>
         <figure class="piece rv" data-id="elixir">
@@ -769,6 +771,7 @@ window.__slow = function () {
             <p class="meta"><b data-t="label_brand"></b><span data-t="elixir_brand"></span></p>
             <p class="meta"><b data-t="label_recipe"></b><span data-t="elixir_recipe"></span></p>
             <p class="meta" data-t="elixir_music" data-if-sound hidden></p>
+            <div class="mm-share-box"><button class="mm-share" type="button" data-share="elixir-compilado" hidden></button></div>
           </figcaption>
         </figure>
         <!-- Elixir Creator reel «A la cara» (LISTA v11: «publicar · música original, correo a Suno pendiente; si Suno dice no, se retiran»),
@@ -785,6 +788,7 @@ window.__slow = function () {
             <p class="meta"><b data-t="label_brand"></b><span data-t="elixir_brand"></span></p>
             <p class="meta"><b data-t="label_recipe"></b><span data-t="elixir_recipe"></span></p>
             <p class="meta" data-t="elixir_music"></p>
+            <div class="mm-share-box"><button class="mm-share" type="button" data-share="elixir-a-la-cara" hidden></button></div>
           </figcaption>
         </figure>
         <!-- Elixir Creator reel «La pelea» (LISTA v11: «publicar · música original, correo a Suno pendiente; si Suno dice no, se retiran»),
@@ -801,6 +805,7 @@ window.__slow = function () {
             <p class="meta"><b data-t="label_brand"></b><span data-t="elixir_brand"></span></p>
             <p class="meta"><b data-t="label_recipe"></b><span data-t="elixir_recipe"></span></p>
             <p class="meta" data-t="elixir_music"></p>
+            <div class="mm-share-box"><button class="mm-share" type="button" data-share="elixir-la-pelea" hidden></button></div>
           </figcaption>
         </figure>
         <figure class="piece rv" data-id="tres">
@@ -814,6 +819,7 @@ window.__slow = function () {
           <figcaption>
             <h3 data-t="tres_title"></h3>
             <p class="meta"><b data-t="label_brand"></b><span data-t="tres_brand"></span></p>
+            <div class="mm-share-box"><button class="mm-share" type="button" data-share="tres-actitudes" hidden></button></div>
           </figcaption>
         </figure>
         <!-- Spaces for what is coming (hidden until each piece arrives):
@@ -833,6 +839,7 @@ window.__slow = function () {
           <figcaption>
             <h3 data-t="rey_title"></h3>
             <p class="meta"><b data-t="label_brand"></b><span data-t="rey_brand"></span></p>
+            <div class="mm-share-box"><button class="mm-share" type="button" data-share="el-rey" hidden></button></div>
           </figcaption>
         </figure>
         <!-- EventClick «Lista con fotos» (zip v5, approved). Sample brand shown with permission; its photos are
@@ -849,6 +856,7 @@ window.__slow = function () {
             <h3 data-t="ec4_title"></h3>
             <p class="meta"><b data-t="label_brand"></b><span data-t="ec_brand"></span></p>
             <p class="meta"><b data-t="label_recipe"></b><span data-t="ec4_recipe"></span></p>
+            <div class="mm-share-box"><button class="mm-share" type="button" data-share="lista-con-fotos" hidden></button></div>
           </figcaption>
         </figure>
         <!-- Brandcut teaser, corrected (zip v11, 27 s, 720×1280, no audio). Same files as the home page. -->
@@ -863,6 +871,7 @@ window.__slow = function () {
             <h3 data-t="teaser_title"></h3>
             <p class="meta"><b data-t="label_brand"></b><span data-t="teaser_brand"></span></p>
             <p class="meta"><b data-t="label_recipe"></b><span data-t="elixir_recipe"></span></p>
+            <div class="mm-share-box"><button class="mm-share" type="button" data-share="brandcut-teaser" hidden></button></div>
           </figcaption>
         </figure>
         <!-- 09 · the Brandcut promo (same zip as the hero promo). To show it: copy a piece above (the
@@ -1409,5 +1418,6 @@ window.__slow = function () {
   document.addEventListener('contextmenu', e => { if (e.target.closest('img, video')) e.preventDefault(); });
   document.addEventListener('dragstart', e => { if (e.target.closest('img, video')) e.preventDefault(); });
 </script>
+<script src="../compartir/compartir.js"></script>
 </body>
 </html>

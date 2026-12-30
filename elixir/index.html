@@ -7,6 +7,7 @@
 <meta name="description" content="Elixir Creator: a sci-fi short made with AI. Original idea, script, music and production by Martín Campos.">
 <meta property="og:title" content="Elixir Creator · Martin Make">
 <meta property="og:description" content="A sci-fi saga made with AI. Original idea, script, music and production by Martín Campos.">
+<meta property="og:url" content="https://martinmake.com/elixir/">
 <meta property="og:image" content="https://martinmake.com/media/elixir-poster.jpg">
 <link rel="canonical" href="https://martinmake.com/elixir/">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -42,7 +43,8 @@
     display: grid; place-items: center; background: rgba(14,10,7,0.62); border: 1px solid rgba(241,231,216,0.7); }
   .film-part .part-tap:focus-visible { outline: 2px solid var(--terra); outline-offset: -4px; }
   .film-part .part-tap svg { width: 20px; height: 20px; margin-left: 2px; }
-  .film-part .part-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 10px; }
+  .film-part .part-meta { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+  .film-part .part-meta .mm-share { margin-left: auto; }
   .film-part .part-meta strong { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
   .film-part .part-meta span { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--mute); }
   .film-parts { margin: 48px 0 14px; }
@@ -84,7 +86,7 @@
         </video>
         <button class="part-tap" type="button" aria-label="Play part 1, 2:50"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
       </div>
-      <figcaption class="part-meta"><strong>Part 1</strong><span>2:50</span></figcaption>
+      <figcaption class="part-meta"><strong>Part 1</strong><span>2:50</span><button class="mm-share" type="button" data-share="elixir-1" hidden></button></figcaption>
     </figure>
     <figure class="film-part">
       <div class="part-frame">
@@ -93,7 +95,7 @@
         </video>
         <button class="part-tap" type="button" aria-label="Play part 2, 1:59"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
       </div>
-      <figcaption class="part-meta"><strong>Part 2</strong><span>1:59</span></figcaption>
+      <figcaption class="part-meta"><strong>Part 2</strong><span>1:59</span><button class="mm-share" type="button" data-share="elixir-2" hidden></button></figcaption>
     </figure>
   </div>
   <script>
@@ -145,5 +147,6 @@
   document.addEventListener('contextmenu', e => { if (e.target.closest('img, video')) e.preventDefault(); });
   document.addEventListener('dragstart', e => { if (e.target.closest('img, video')) e.preventDefault(); });
 </script>
+<script src="../compartir/compartir.js"></script>
 </body>
 </html>
