@@ -1123,7 +1123,8 @@
   .sr-tools li { border-left: 2px solid #3b4bff; padding: 6px 0 6px 16px; display: flex; flex-direction: column; gap: 4px; }
   .sr-tools li:nth-child(2n) { border-color: #e3262b; }
   .sr-tour { margin-top: 36px; }
-  .sr-tour .film-credit { margin-top: 10px; }
+  .sr-tour .film-credit, .sr-pair .film-credit { margin-top: 10px; }
+  .sr-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 36px; }
   /* same width as the video column of the grid above (1.7fr of 2.7fr); full width where the grid stacks */
   .sr-tour { max-width: calc((100% - 36px) * 1.7 / 2.7); }
   .sr-tools b { font-family: 'Archivo', sans-serif; font-size: 20px; letter-spacing: -0.02em; }
@@ -1203,7 +1204,7 @@
     .wf2 { width: 38vw; right: -10vw; }
     .wf3 { width: 34vw; left: 70vw; }
     .sr-tour { max-width: none; }
-    .pw-layers, .pw-row, .sr-grid, .wt-grid, .lt-grid, .ec-grid, .ph-demo, .ph-pair { grid-template-columns: 1fr; }
+    .pw-layers, .pw-row, .sr-grid, .sr-pair, .wt-grid, .lt-grid, .ec-grid, .ph-demo, .ph-pair { grid-template-columns: 1fr; }
     .pw-row .pw-phone { max-width: 260px; }
     .pw-products, .pw-facts { grid-template-columns: 1fr; }
     .ec-grid img:nth-child(2) { margin-top: 0; }
@@ -1510,8 +1511,26 @@
           <p class="film-credit">Elixir in Showrunner Editor · Re-created demo · 1:29</p>
           <div class="mm-share-box"><button class="mm-share" type="button" data-share="showrunner-elixir" hidden></button></div>
         </div>
+        <!-- Two feature walkthroughs (Dec 30). The Spanish versions play in /ver/. In the live-show one the remote and the
+             screen are the real app; the room and the phone frame are drawn, and the caption says so. -->
+        <div class="sr-pair mm-rv">
+          <div>
+            <div class="sr-video">
+              <video aria-label="What the editor does: cutting, titles, color, sound and export, 58 seconds" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/showrunner-editor-en-poster.jpg" src="media/showrunner-editor-en.mp4"></video>
+            </div>
+            <p class="film-credit">What the editor does · 0:58</p>
+            <div class="mm-share-box"><button class="mm-share" type="button" data-share="showrunner-funciones" hidden></button></div>
+          </div>
+          <div>
+            <div class="sr-video">
+              <video aria-label="Live shows run from a phone, simulated venue, 54 seconds" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/showrunner-show-en-poster.jpg" src="media/showrunner-show-en.mp4"></video>
+            </div>
+            <p class="film-credit">Live shows from your phone · Simulated venue · 0:54</p>
+            <div class="mm-share-box"><button class="mm-share" type="button" data-share="showrunner-en-vivo" hidden></button></div>
+          </div>
+        </div>
         <script>
-          // Showrunner section only: starting one of its two videos pauses the other.
+          // Showrunner section only: starting one of its videos pauses the others.
           (function () {
             const vids = [...document.querySelectorAll('#showrunner .sr-video video')];
             vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => { if (o !== v && !o.paused) o.pause(); })));
