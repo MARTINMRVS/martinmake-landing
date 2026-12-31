@@ -963,9 +963,9 @@
   .film-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px;
     opacity: 0; transform: translateY(16px); }
   .in-view .film-head { animation: fadeUp 600ms ease-out forwards; }
-  .film-head h1 { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 88px);
+  .film-head h2 { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 88px);
     letter-spacing: -0.045em; line-height: 0.96; margin-top: 14px; }
-  .film-head h1 .dot { color: var(--terra-2); }
+  .film-head h2 .dot { color: var(--terra-2); }
   .film-head .lede { font-family: 'Archivo', sans-serif; font-weight: 500; font-size: clamp(18px, 1.8vw, 24px);
     line-height: 1.3; color: var(--fg-2); max-width: 46ch; margin-top: 10px; }
   .film-player { position: relative; width: 100%; aspect-ratio: 2200 / 940; background: #000;
@@ -1220,12 +1220,111 @@
     .wf { display: none; }
     .work-inner, .work-stack li { transform: none !important; opacity: 1 !important; filter: none !important; }
   }
+  /* ════════ PORTADA · intro film that ends on the studio; its three screens are the way in ════════ */
+  #intro { display: block; min-height: 0; padding: 0; height: 100vh; height: 100svh; background: #040302; overflow: hidden; }
+  .in-stage { position: absolute; top: 0; left: 50%; transform: translateX(-50%); aspect-ratio: 16 / 9;
+    width: max(min(100vw, 210vh), 177.78vh); width: max(min(100vw, 210svh), 177.78svh); }
+  .in-stage video, .in-stage picture, .in-stage picture img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+  .in-stage picture { opacity: 0; transition: opacity 500ms ease-out; }
+  #intro[data-s="end"] .in-stage picture { opacity: 1; }
+  #intro[data-s="end"] .in-stage video { visibility: hidden; transition: visibility 0s 520ms; }
+  #intro::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+  .in-scr { position: absolute; z-index: 2; border-radius: 3px; opacity: 0; pointer-events: none; text-decoration: none;
+    box-shadow: inset 0 0 0 2px rgba(255,214,170,0.0); transition: box-shadow 220ms ease-out, background 220ms ease-out; }
+  .in-scr:nth-of-type(1) { left: 17.0%; top: 40.3%; width: 21.2%; height: 25.9%; }
+  .in-scr:nth-of-type(2) { left: 38.7%; top: 40.8%; width: 22.5%; height: 24.3%; }
+  .in-scr:nth-of-type(3) { left: 61.7%; top: 40.1%; width: 21.2%; height: 26.0%; }
+  #intro[data-s="end"] .in-scr { opacity: 1; pointer-events: auto; animation: inPulse 1100ms ease-out both; }
+  #intro[data-s="end"] .in-scr:nth-of-type(2) { animation-delay: 260ms; }
+  #intro[data-s="end"] .in-scr:nth-of-type(3) { animation-delay: 520ms; }
+  .in-scr:hover, .in-scr:focus-visible { background: rgba(255,214,170,0.10); box-shadow: inset 0 0 0 2px #ffd6aa, 0 0 46px rgba(255,150,80,0.38); outline: none; }
+  @keyframes inPulse { 0%,100% { background: rgba(255,214,170,0); } 35% { background: rgba(255,214,170,0.20); } }
+  .in-bar { position: absolute; z-index: 4; left: 0; right: 0; bottom: 30px; padding: 0 40px; display: flex; justify-content: center; gap: 12px; }
+  .in-bar button { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(241,231,216,0.38); background: rgba(8,6,4,0.62);
+    color: var(--fg); font: 500 14px/1 'Geist', sans-serif; cursor: pointer; transition: border-color 200ms, color 200ms; }
+  .in-bar button:hover { border-color: var(--terra-2); color: var(--terra-2); }
+  .in-bar button:focus-visible, .in-go a:focus-visible { outline: 2px solid var(--terra-2); outline-offset: 2px; }
+  .in-bar button[hidden] { display: none; }
+  .in-go { display: none; }
+  .in-h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* the stickers stay off the film; they come in with the first project */
+  .sticker-rail, .sticker.s-cap { transition: opacity 240ms ease-out; }
+  body.on-intro .sticker-rail, body.on-intro .sticker.s-cap { opacity: 0; visibility: hidden; }
+
+  /* phones and upright tablets: square cut of the film, and the same three doors as large rows under it */
+  @media (max-aspect-ratio: 5/4) {
+    #intro { height: auto; padding: 66px 0 26px; }
+    #intro::after { display: none; }
+    .in-stage { position: relative; left: 0; transform: none; aspect-ratio: 1; width: min(100vw, 72svh); margin: 0 auto; }
+    .in-scr:nth-of-type(1) { left: 1.9%; top: 42.0%; width: 31.2%; height: 21.6%; }
+    .in-scr:nth-of-type(2) { left: 33.5%; top: 42.4%; width: 33.1%; height: 20.4%; }
+    .in-scr:nth-of-type(3) { left: 67.1%; top: 41.8%; width: 31.2%; height: 21.8%; }
+    .in-bar { position: absolute; bottom: auto; top: calc(66px + min(100vw, 72svh) - 54px); padding: 0 14px; }
+    .in-go { display: block; list-style: none; padding: 0 18px; max-width: 720px; margin: 0 auto; }
+    .in-go a { display: flex; align-items: center; justify-content: space-between; min-height: 58px; border-bottom: 1px solid var(--rule);
+      font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 25px; letter-spacing: -0.035em; color: var(--fg); text-decoration: none; }
+    .in-go a span { color: var(--terra-2); font-size: 20px; }
+    .in-go a:active { color: var(--terra-2); }
+  }
+  @media (max-width: 768px) { [id] { scroll-margin-top: 60px; } }
+  /* Elixir and Brandcut now live inside the projects block */
+  .film, .bc { position: relative; z-index: 3; }
+  /* the menu has eleven links: fold it earlier so it never runs over the logo */
+  @media (max-width: 1000px) {
+    header.nav { padding: 14px 20px; }
+    .menu-toggle { display: block; min-width: 44px; min-height: 44px; }
+    .nav ul { display: none; }
+    .nav ul.open { display: flex; flex-direction: column; gap: 12px; position: absolute; top: 100%; left: 0; right: 0;
+      background: rgba(14,10,7,0.95); padding: 20px; border-bottom: 1px solid var(--rule); }
+  }
+  /* phone lying down: the film starts under the menu, so the title stays readable */
+  @media (min-aspect-ratio: 5/4) and (max-height: 500px) {
+    .in-stage { top: 56px; width: calc((100svh - 56px) * 16 / 9); }
+    .in-bar { bottom: 8px; }
+  }
+  /* Wattai: the two stores, with their logos */
+  .wt-store { padding: 12px 18px; min-height: 48px; }
+  .wt-store svg { width: 22px; height: 22px; flex: none; }
+  /* Pad Works: two upright videos side by side. Wide: next to the plugins. Medium: they fill the row. Phone: swipe, so each stays readable. */
+  .pw-row { grid-template-columns: minmax(0, 500px) minmax(0, 1fr); }
+  .pw-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .pw-duo:focus-visible { outline: 2px solid var(--terra-2); outline-offset: 6px; }
+  @media (max-width: 1180px) {
+    .pw-row { grid-template-columns: minmax(0, 1fr); }
+    .pw-duo { max-width: min(720px, 100% - 62px); gap: 24px; } /* leaves room for the stickers */
+    .pw-row .pw-phone { max-width: none; }
+  }
+  @media (max-width: 560px) {
+    .pw-duo { max-width: none; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -18px; padding: 0 18px; scroll-padding: 18px; scrollbar-width: none; }
+    .pw-duo::-webkit-scrollbar { display: none; }
+    .pw-duo .pw-phone { flex: 0 0 70%; scroll-snap-align: start; }
+  }
+  /* Mastering Kit: below 1024px its two upright videos also go side by side, same size, each with its own text and button. Phone: one under the other, same width. */
+  @media (max-width: 1024px) {
+    .pw-kit { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; max-width: min(720px, 100% - 62px); }
+    .pw-kit-copy { display: contents; }
+    .pw-kit-copy > * { grid-column: 1 / -1; }
+    .pw-kit-copy > .pw-kit-main { grid-column: 1; margin-top: 28px; }
+    .pw-kit-side { grid-column: 2; margin-top: 28px; display: flex; flex-direction: column; align-items: flex-start; }
+    .pw-kit-side .pw-phone { max-width: none; width: 100%; border-radius: 26px; }
+    .pw-kit-side .pw-kit-cap { order: 1; } .pw-kit-side .mm-share-box { order: 2; } .pw-kit-side .pw-kit-more { order: 3; margin-top: 22px; }
+    .pw-kit-main .pw-kit-cap, .pw-kit-side .pw-kit-cap { font-size: 11px; line-height: 1.5; min-height: 3em; color: var(--fg-mute); }
+    .pw-kit-video { margin-top: 0; max-width: none; border-radius: 26px; aspect-ratio: 9/16; }
+    .pw-kit-video video { height: 100%; object-fit: cover; }
+    .pw-kit-video .v-h { display: none; }
+    .pw-kit-video .v-v { display: block; }
+  }
+  @media (max-width: 560px) {
+    .pw-kit { grid-template-columns: minmax(0, 1fr); max-width: 360px; }
+    .pw-kit-side { grid-column: 1; margin-top: 48px; }
+    .pw-kit-main .pw-kit-cap, .pw-kit-side .pw-kit-cap { min-height: 0; }
+  }
 </style>
 </head>
 <body>
 
 <header class="nav" data-screen-label="Header">
-  <a href="#elixir" class="brand" aria-label="Martin Make home">
+  <a href="#intro" class="brand" aria-label="Martin Make home">
     <img class="brand-mark" src="favicon.svg" alt="" width="38" height="38">
     <div class="brand-text">
       <span class="small">MARTIN</span>
@@ -1234,14 +1333,14 @@
   </a>
   <button class="menu-toggle" aria-label="Open menu" id="menuToggle">☰</button>
   <ul id="navList">
+    <li><a href="#padworks" data-target="padworks">Pad Works</a></li>
+    <li><a href="#showrunner" data-target="showrunner">Showrunner</a></li>
     <li><a href="#elixir" data-target="elixir">Elixir</a></li>
     <li><a href="#brandcut" data-target="brandcut">Brandcut</a></li>
-    <li><a href="#work" data-target="work">Work</a></li>
-    <li><a href="#projects" data-target="projects">Projects</a></li>
-    <li><a href="#showrunner" data-target="showrunner">Showrunner</a></li>
     <li><a href="#wattai" data-target="wattai">Wattai</a></li>
     <li><a href="#lithic" data-target="lithic">Lithic</a></li>
     <li><a href="#photos" data-target="photos">Photo station</a></li>
+    <li><a href="#work" data-target="work">Work</a></li>
     <li><a href="#services" data-target="services">Services</a></li>
     <li><a href="#about" data-target="about">About</a></li>
     <li><a href="#contact">Contact →</a></li>
@@ -1321,102 +1420,79 @@
 
 <main>
 
-  <!-- ═══ ELIXIR CREATOR · FILM ═══ -->
-  <section id="elixir" data-screen-label="Elixir Creator">
-    <div class="container film">
-      <div class="film-head">
-        <div>
-          <h1>Elixir Creator<span class="dot">.</span></h1>
-          <p class="lede">In a world that gave its mind to the machines, one man carries the only intelligence that never connected.</p>
-          <p class="film-sub">A sci-fi saga made with AI. Original idea, script, music and production by Martín Campos.</p>
-        </div>
-      </div>
-      <div class="film-parts">
-        <figure class="film-part">
-          <div class="part-frame">
-            <video id="elixirPart1" aria-label="Elixir Creator, part 1, 2:50" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/elixir-parte-1-poster.jpg" src="media/elixir-parte-1.mp4?v=2">
-              Your browser can't play this video.
-            </video>
-            <button class="part-tap" type="button" aria-label="Play part 1, 2:50"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
-          </div>
-          <figcaption class="part-meta"><strong>Part 1</strong><span>2:50</span><button class="mm-share" type="button" data-share="elixir-1" hidden></button></figcaption>
-        </figure>
-        <figure class="film-part">
-          <div class="part-frame">
-            <video id="elixirPart2" aria-label="Elixir Creator, part 2, 1:59" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/elixir-parte-2-poster.jpg" src="media/elixir-parte-2.mp4">
-              Your browser can't play this video.
-            </video>
-            <button class="part-tap" type="button" aria-label="Play part 2, 1:59"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
-          </div>
-          <figcaption class="part-meta"><strong>Part 2</strong><span>1:59</span><button class="mm-share" type="button" data-share="elixir-2" hidden></button></figcaption>
-        </figure>
-      </div>
-<script>
-  // Elixir in two parts: the cover starts the video with sound and controls; starting one pauses the other.
-  (function () {
-    const vids = [...document.querySelectorAll('.film-part video')];
-    vids.forEach(v => {
-      const tap = v.parentElement.querySelector('.part-tap');
-      tap.addEventListener('click', () => { v.controls = true; tap.hidden = true; const p = v.play(); if (p) p.catch(() => {}); });
-      v.addEventListener('play', () => vids.forEach(o => { if (o !== v && !o.paused) o.pause(); }));
-    });
-  })();
-</script>
-      <div class="film-foot"><span class="film-credit">Martin Make · 2026 · 2 parts</span><a class="film-more" href="elixir/">About the film &amp; stills <span>→</span></a></div>
+  <!-- ═══ PORTADA · intro film ═══ plays muted on load, ends on the studio still; the three screens are links.
+       Two cuts of the same film: 16:9 for wide windows, square for phones. -->
+  <section id="intro" data-s="load" data-screen-label="Intro">
+    <h1 class="in-h1">Martin Make</h1>
+    <div class="in-stage">
+      <video id="introFilm" muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="Martin Make intro film, 44 seconds"></video>
+      <picture>
+        <source media="(max-aspect-ratio: 5/4)" srcset="media/intro-final-v.jpg">
+        <img src="media/intro-final-h.jpg" alt="A music studio at night with three screens: Pad Works, Showrunner and Elixir">
+      </picture>
+      <a class="in-scr" href="#padworks" aria-label="Go to Pad Works" title="Pad Works"></a>
+      <a class="in-scr" href="#showrunner" aria-label="Go to Showrunner" title="Showrunner"></a>
+      <a class="in-scr" href="#elixir" aria-label="Go to Elixir" title="Elixir"></a>
     </div>
-  </section>
-
-  <!-- ═══ BRANDCUT ═══ (the promo and its poster are the files already published under brandcut/media/) -->
-  <section id="brandcut" data-screen-label="Brandcut">
-    <div class="container">
-      <div class="bc">
-        <div class="bc-copy mm-rv">
-          <span class="eyebrow">Brandcut</span>
-          <h2>Your brand, in a reel<span class="dot">.</span></h2>
-          <p class="lede">Paste your website or your logo. In minutes, you get a reel with your brand.</p>
-          <a class="cta primary" href="brandcut/">Request your free reel <span class="arrow">→</span></a>
-        </div>
-        <div class="bc-side mm-rv">
-        <div class="bc-player">
-          <video aria-label="Brandcut promo reel" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture width="720" height="1280" poster="brandcut/media/promo/hero_brandcut_poster.jpg" src="brandcut/media/promo/hero_brandcut_web.mp4" aria-label="Brandcut hero video, 35.5 seconds">
-            Your browser can't play this video.
-          </video>
-        </div>
-        <div class="mm-share-box"><button class="mm-share" type="button" data-share="brandcut" hidden></button></div>
-        </div>
-      </div>
+    <div class="in-bar">
+      <button type="button" id="introSound" hidden>Play with sound</button>
+      <button type="button" id="introSkip" hidden>Skip</button>
+      <button type="button" id="introAgain" hidden>Watch the film</button>
     </div>
-  </section>
-
-  <!-- ═══ HOW I WORK ═══ -->
-  <section id="work" class="mm-work" data-screen-label="How I work">
-    <div class="work-sticky">
-      <div class="work-float" aria-hidden="true">
-        <img class="wf wf1" data-speed="0.55" src="media/growl-3d-w800.webp" alt="" loading="lazy">
-        <img class="wf wf2" data-speed="0.85" src="media/elixir-poster.jpg" alt="" loading="lazy">
-        <img class="wf wf3" data-speed="0.7" src="media/plugin-repeat.webp" alt="" loading="lazy">
-      </div>
-      <div class="container work-inner">
-        <span class="eyebrow work-k">How I work</span>
-        <h2 class="work-word">Systems<span class="dot">.</span></h2>
-        <p class="work-lede">One person, a studio's output. Every product runs through the same system: an orchestrator that plans, an agent that builds in the terminal, and gates that nothing skips.</p>
-        <ul class="work-stack" aria-label="Stack">
-          <li>React Native · Expo</li><li>Next.js</li><li>Supabase</li><li>Vercel</li><li>JUCE · C++</li><li>WebView UI</li><li>Higgsfield</li><li>Claude</li>
-        </ul>
-      </div>
-    </div>
+    <ul class="in-go">
+      <li><a href="#padworks">Pad Works <span aria-hidden="true">↓</span></a></li>
+      <li><a href="#showrunner">Showrunner <span aria-hidden="true">↓</span></a></li>
+      <li><a href="#elixir">Elixir <span aria-hidden="true">↓</span></a></li>
+    </ul>
+    <script>
+      (function () {
+        const box = document.getElementById('intro'), v = document.getElementById('introFilm');
+        const snd = document.getElementById('introSound'), skip = document.getElementById('introSkip'), again = document.getElementById('introAgain');
+        const upright = matchMedia('(max-aspect-ratio: 5/4)');
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+        let wait = 0, cut = '';
+        function load() {                       // the cut that fits this window
+          const c = upright.matches ? 'v' : 'h';
+          if (c === cut) return;
+          cut = c; v.poster = 'media/intro-inicio-' + c + '.jpg'; v.src = 'media/intro-' + c + '.mp4'; v.preload = 'auto';
+        }
+        function state(s) {
+          box.dataset.s = s;
+          skip.hidden = s !== 'play'; snd.hidden = s !== 'play' || !v.muted; again.hidden = s !== 'end';
+        }
+        function end() { clearTimeout(wait); v.pause(); state('end'); }
+        // If the phone refuses to autoplay (low power mode, data saver) or the film never starts, the studio and its screens show anyway.
+        function play(sound) {
+          load(); v.muted = !sound; clearTimeout(wait);
+          wait = setTimeout(() => { if (v.currentTime < 0.1) end(); }, 9000);
+          const p = v.play(); if (p) p.catch(e => { if (e.name !== 'AbortError') end(); });
+        }
+        v.addEventListener('playing', () => state('play'));
+        v.addEventListener('ended', end);
+        v.addEventListener('error', end);
+        snd.addEventListener('click', () => { v.currentTime = 0; play(true); });
+        skip.addEventListener('click', end);
+        again.addEventListener('click', () => { load(); v.currentTime = 0; play(true); });
+        // turning the phone after the film started keeps the cut it began with; before, it takes the right one
+        let seen = true, held = false;
+        new IntersectionObserver(es => {
+          seen = es[es.length - 1].isIntersecting;
+          document.body.classList.toggle('on-intro', seen);
+          if (!seen && !v.paused) { held = true; v.pause(); }
+          else if (seen && held) { held = false; if (box.dataset.s === 'play') play(!v.muted); }
+        }, { threshold: 0.25 }).observe(box);
+        document.body.classList.add('on-intro');
+        if (calm || (location.hash && location.hash !== '#intro')) end(); else play(false);
+      })();
+    </script>
   </section>
 
   <!-- ═══ PROJECTS ═══ -->
   <div class="projects" id="projectsWrap">
     <svg class="thread" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 1000"><path id="threadPath" class="thread-trail" d="M 50 0 C 50 60, 8 80, 8 140 S 92 230, 92 300 S 10 400, 10 470 S 90 560, 90 630 S 12 730, 12 800 S 50 900, 50 1000"/><path id="threadTip" class="thread-tip" d="M 50 0 C 50 60, 8 80, 8 140 S 92 230, 92 300 S 10 400, 10 470 S 90 560, 90 630 S 12 730, 12 800 S 50 900, 50 1000"/></svg>
 
-    <section id="projects" class="pj pj--paper pj-cover" data-nav="projects" data-screen-label="Projects">
-      <img class="pj-cover-img" src="media/projects-1.webp" alt="Projects" width="2400" height="1350">
-    </section>
-
     <!-- 01 · PAD WORKS -->
-    <section id="padworks" class="pj pj--ink" data-nav="projects" data-screen-label="Pad Works">
+    <section id="padworks" class="pj pj--ink" data-nav="padworks" data-screen-label="Pad Works">
       <div class="container">
         <div class="pj-head">
           <span class="eyebrow"><i>01</i> Audio software · end to end</span>
@@ -1434,8 +1510,13 @@
           </ol>
         </div>
         <div class="pw-row">
+          <div class="pw-duo" tabindex="0" role="group" aria-label="Pad Works videos">
           <div class="pw-phone mm-rv">
             <video class="autoloop" aria-label="Pad Works plugin interface, muted loop" muted loop playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-landing-poster.jpg" src="media/padworks-landing.mp4"></video>
+          </div>
+          <div class="pw-phone mm-rv">
+            <video class="autoloop" aria-label="BALANZE 2.1: a channel strip on every track and a master that hears the whole mix. Muted loop" muted loop playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-balanze-que-es-poster.jpg" src="media/padworks-balanze-que-es.mp4"></video>
+          </div>
           </div>
           <div class="pw-products">
             <figure class="mm-rv"><img src="media/plugin-repeat.webp" alt="REPEAT plugin interface" loading="lazy"><figcaption>REPEAT · stutter &amp; freeze</figcaption></figure>
@@ -1456,6 +1537,7 @@
             <span class="eyebrow"><i>NEW</i><span data-kt="eyebrow">Mastering Kit · six plugins</span></span>
             <h3 data-kt="title">Your mix is done. Six tools to finish it.</h3>
             <p data-kt="lede">Input level, harsh notes, glue, presence, width and loudness. One window and one job each, in the order you need them. VST3 / AU for macOS.</p>
+            <div class="pw-kit-main">
             <div class="pw-kit-video mm-rv">
               <video class="v-h" controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-kit-h-poster.jpg" src="media/padworks-kit-h.mp4" data-kt-aria="video_kit"></video>
               <video class="v-v" controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-kit-v-poster.jpg" src="media/padworks-kit-v.mp4" data-kt-aria="video_kit"></video>
@@ -1464,6 +1546,7 @@
             <div class="mm-share-box"><button class="mm-share" type="button" data-share="mastering-kit" hidden></button></div>
             <div id="pw-kit-cta">
               <a class="cta primary pw-kit-buy" href="https://padworks.lemonsqueezy.com/checkout/buy/df45a9fc-6276-4d54-aed9-322eded8c84a" rel="noopener">Get the kit · US$29 <span class="arrow">→</span></a>
+            </div>
             </div>
           </div>
           <div class="pw-kit-side">
@@ -1520,11 +1603,83 @@
       </div>
     </section>
 
-    <!-- 03 · WATTAI -->
+  <!-- ═══ ELIXIR CREATOR · FILM ═══ -->
+  <section id="elixir" data-screen-label="Elixir Creator">
+    <div class="container film">
+      <div class="film-head">
+        <div>
+          <span class="eyebrow"><i>03</i> AI film · two parts</span>
+          <h2>Elixir Creator<span class="dot">.</span></h2>
+          <p class="lede">In a world that gave its mind to the machines, one man carries the only intelligence that never connected.</p>
+          <p class="film-sub">A sci-fi saga made with AI. Original idea, script, music and production by Martín Campos.</p>
+        </div>
+      </div>
+      <div class="film-parts">
+        <figure class="film-part">
+          <div class="part-frame">
+            <video id="elixirPart1" aria-label="Elixir Creator, part 1, 2:50" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/elixir-parte-1-poster.jpg" src="media/elixir-parte-1.mp4?v=2">
+              Your browser can't play this video.
+            </video>
+            <button class="part-tap" type="button" aria-label="Play part 1, 2:50"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+          </div>
+          <figcaption class="part-meta"><strong>Part 1</strong><span>2:50</span><button class="mm-share" type="button" data-share="elixir-1" hidden></button></figcaption>
+        </figure>
+        <figure class="film-part">
+          <div class="part-frame">
+            <video id="elixirPart2" aria-label="Elixir Creator, part 2, 1:59" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="media/elixir-parte-2-poster.jpg" src="media/elixir-parte-2.mp4">
+              Your browser can't play this video.
+            </video>
+            <button class="part-tap" type="button" aria-label="Play part 2, 1:59"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+          </div>
+          <figcaption class="part-meta"><strong>Part 2</strong><span>1:59</span><button class="mm-share" type="button" data-share="elixir-2" hidden></button></figcaption>
+        </figure>
+      </div>
+<script>
+  // Elixir in two parts: the cover starts the video with sound and controls; starting one pauses the other.
+  (function () {
+    const vids = [...document.querySelectorAll('.film-part video')];
+    vids.forEach(v => {
+      const tap = v.parentElement.querySelector('.part-tap');
+      tap.addEventListener('click', () => { v.controls = true; tap.hidden = true; const p = v.play(); if (p) p.catch(() => {}); });
+      v.addEventListener('play', () => vids.forEach(o => { if (o !== v && !o.paused) o.pause(); }));
+    });
+  })();
+</script>
+      <div class="film-foot"><span class="film-credit">Martin Make · 2026 · 2 parts</span><a class="film-more" href="elixir/">About the film &amp; stills <span>→</span></a></div>
+    </div>
+  </section>
+
+    <section id="projects" class="pj pj--paper pj-cover" data-nav="projects" data-screen-label="Projects">
+      <img class="pj-cover-img" src="media/projects-1.webp" alt="Projects" width="2400" height="1350">
+    </section>
+
+  <!-- ═══ BRANDCUT ═══ (the promo and its poster are the files already published under brandcut/media/) -->
+  <section id="brandcut" data-screen-label="Brandcut">
+    <div class="container">
+      <div class="bc">
+        <div class="bc-copy mm-rv">
+          <span class="eyebrow"><i>04</i> Brandcut</span>
+          <h2>Your brand, in a reel<span class="dot">.</span></h2>
+          <p class="lede">Paste your website or your logo. In minutes, you get a reel with your brand.</p>
+          <a class="cta primary" href="brandcut/">Request your free reel <span class="arrow">→</span></a>
+        </div>
+        <div class="bc-side mm-rv">
+        <div class="bc-player">
+          <video aria-label="Brandcut promo reel" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture width="720" height="1280" poster="brandcut/media/promo/hero_brandcut_poster.jpg" src="brandcut/media/promo/hero_brandcut_web.mp4" aria-label="Brandcut hero video, 35.5 seconds">
+            Your browser can't play this video.
+          </video>
+        </div>
+        <div class="mm-share-box"><button class="mm-share" type="button" data-share="brandcut" hidden></button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- 05 · WATTAI -->
     <section id="wattai" class="pj pj--wattai" data-nav="wattai" data-screen-label="Wattai">
       <div class="container">
         <div class="pj-head">
-          <span class="eyebrow"><i>03</i> Consumer app · live</span>
+          <span class="eyebrow"><i>05</i> Consumer app · live</span>
           <h2 class="pj-name">Wattai<span class="dot">.</span></h2>
           <p class="pj-lede mm-rv">Point your phone at any appliance. Know what it really costs.</p>
         </div>
@@ -1537,17 +1692,19 @@
             <p class="wt-body mm-rv">The camera recognises the appliance, the app turns real Chilean tariffs into a monthly cost, and every space in your home gets its own number. On the App Store and Google Play.</p>
             <div class="actions mm-rv">
               <a href="https://wattai.app" target="_blank" rel="noopener" class="cta primary">wattai.app <span class="arrow">→</span></a>
+              <a href="https://apps.apple.com/app/id6761498514" target="_blank" rel="noopener" class="cta wt-store" aria-label="Wattai on the App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>App Store</span></a>
+              <a href="https://play.google.com/store/apps/details?id=com.wattai.app" target="_blank" rel="noopener" class="cta wt-store" aria-label="Wattai on Google Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg><span>Google Play</span></a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 04 · LITHIC -->
+    <!-- 06 · LITHIC -->
     <section id="lithic" class="pj pj--paper" data-nav="lithic" data-screen-label="Lithic">
       <div class="container">
         <div class="pj-head">
-          <span class="eyebrow"><i>04</i> AI for archaeology</span>
+          <span class="eyebrow"><i>06</i> AI for archaeology</span>
           <h2 class="pj-name">Lithic<span class="dot">.</span></h2>
           <p class="pj-lede mm-rv">Stone, metal and ceramics, classified and documented with AI.</p>
         </div>
@@ -1569,11 +1726,11 @@
       </div>
     </section>
 
-    <!-- 05 · EVENTCLICK -->
+    <!-- 07 · EVENTCLICK -->
     <section id="eventclick" class="pj pj--ink" data-nav="projects" data-screen-label="EventClick">
       <div class="container">
         <div class="pj-head">
-          <span class="eyebrow"><i>05</i> Client work · marketplace</span>
+          <span class="eyebrow"><i>07</i> Client work · marketplace</span>
           <h2 class="pj-name">EventClick<span class="dot">.</span></h2>
           <p class="pj-lede mm-rv">An events marketplace for Chile. Concept, product and the move to a new web platform.</p>
         </div>
@@ -1635,6 +1792,25 @@
 
       <div class="actions ph-cta mm-rv">
         <a href="mailto:hola@martinmake.com?subject=Live%20photo%20station" class="cta primary">Book the station for your event <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ HOW I WORK ═══ -->
+  <section id="work" class="mm-work" data-screen-label="How I work">
+    <div class="work-sticky">
+      <div class="work-float" aria-hidden="true">
+        <img class="wf wf1" data-speed="0.55" src="media/growl-3d-w800.webp" alt="" loading="lazy">
+        <img class="wf wf2" data-speed="0.85" src="media/elixir-poster.jpg" alt="" loading="lazy">
+        <img class="wf wf3" data-speed="0.7" src="media/plugin-repeat.webp" alt="" loading="lazy">
+      </div>
+      <div class="container work-inner">
+        <span class="eyebrow work-k">How I work</span>
+        <h2 class="work-word">Systems<span class="dot">.</span></h2>
+        <p class="work-lede">One person, a studio's output. Every product runs through the same system: an orchestrator that plans, an agent that builds in the terminal, and gates that nothing skips.</p>
+        <ul class="work-stack" aria-label="Stack">
+          <li>React Native · Expo</li><li>Next.js</li><li>Supabase</li><li>Vercel</li><li>JUCE · C++</li><li>WebView UI</li><li>Higgsfield</li><li>Claude</li>
+        </ul>
       </div>
     </div>
   </section>
