@@ -1450,7 +1450,8 @@
         const snd = document.getElementById('introSound'), skip = document.getElementById('introSkip'), again = document.getElementById('introAgain');
         const upright = matchMedia('(max-aspect-ratio: 5/4)');
         const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
-        let wait = 0, cut = '';
+        // want: the film still has to play by itself. It stays true until it ends or the visitor skips it.
+        let wait = 0, cut = '', want = false, seen = !location.hash || location.hash === '#intro';
         function load() {                       // the cut that fits this window
           const c = upright.matches ? 'v' : 'h';
           if (c === cut) return;
@@ -1460,29 +1461,36 @@
           box.dataset.s = s;
           skip.hidden = s !== 'play'; snd.hidden = s !== 'play' || !v.muted; again.hidden = s !== 'end';
         }
-        function end() { clearTimeout(wait); v.pause(); state('end'); }
-        // If the phone refuses to autoplay (low power mode, data saver) or the film never starts, the studio and its screens show anyway.
-        function play(sound) {
-          load(); v.muted = !sound; clearTimeout(wait);
-          wait = setTimeout(() => { if (v.currentTime < 0.1) end(); }, 9000);
-          const p = v.play(); if (p) p.catch(e => { if (e.name !== 'AbortError') end(); });
+        function end() { want = false; clearTimeout(wait); v.pause(); state('end'); }
+        // Meanwhile show the studio and its screens, but keep waiting for the film.
+        function still() { if (want && v.currentTime < 0.1) state('end'); }
+        function go() {
+          if (!want || !seen || document.hidden || !v.paused) return;
+          load();
+          clearTimeout(wait); wait = setTimeout(still, 9000);   // slow connection: the film starts when it arrives
+          const p = v.play(); if (p) p.catch(e => { if (e.name !== 'AbortError') still(); });
         }
-        v.addEventListener('playing', () => state('play'));
+        function play(sound) { v.muted = !sound; want = true; go(); }
+        v.addEventListener('playing', () => { clearTimeout(wait); state('play'); });
         v.addEventListener('ended', end);
         v.addEventListener('error', end);
         snd.addEventListener('click', () => { v.currentTime = 0; play(true); });
         skip.addEventListener('click', end);
         again.addEventListener('click', () => { load(); v.currentTime = 0; play(true); });
-        // turning the phone after the film started keeps the cut it began with; before, it takes the right one
-        let seen = true, held = false;
+        // Try again whenever something changes: the tab comes to the front, the page returns from the back button,
+        // or, if the browser blocked autoplay (low power mode), the first tap, click or key anywhere on the intro.
+        document.addEventListener('visibilitychange', () => { if (document.hidden) v.pause(); else go(); });
+        window.addEventListener('pageshow', go);
+        ['touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, e => {
+          if (!(e.target.closest && e.target.closest('a, button'))) go();
+        }, { passive: true }));
         new IntersectionObserver(es => {
           seen = es[es.length - 1].isIntersecting;
           document.body.classList.toggle('on-intro', seen);
-          if (!seen && !v.paused) { held = true; v.pause(); }
-          else if (seen && held) { held = false; if (box.dataset.s === 'play') play(!v.muted); }
+          if (seen) go(); else v.pause();
         }, { threshold: 0.25 }).observe(box);
         document.body.classList.add('on-intro');
-        if (calm || (location.hash && location.hash !== '#intro')) end(); else play(false);
+        if (calm) end(); else play(false);   // with a #section link the film waits until the visitor comes up
       })();
     </script>
   </section>
