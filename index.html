@@ -1232,10 +1232,11 @@
   #intro { display: block; min-height: 0; padding: 0; height: 100vh; height: 100svh; background: #040302; overflow: hidden; }
   .in-stage { position: absolute; top: 0; left: 50%; transform: translateX(-50%); aspect-ratio: 16 / 9;
     width: max(min(100vw, 210vh), 177.78vh); width: max(min(100vw, 210svh), 177.78svh); }
-  .in-stage video, .in-stage picture, .in-stage picture img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+  .in-stage video, .in-stage canvas, .in-stage picture, .in-stage picture img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
   .in-stage picture { opacity: 0; transition: opacity 500ms ease-out; }
   #intro[data-s="end"] .in-stage picture { opacity: 1; }
-  #intro[data-s="end"] .in-stage video { visibility: hidden; transition: visibility 0s 520ms; }
+  .in-stage canvas:not(.on) { visibility: hidden; }
+  #intro[data-s="end"] .in-stage video, #intro[data-s="end"] .in-stage canvas { visibility: hidden; transition: visibility 0s 520ms; }
   #intro::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
   .in-scr { position: absolute; z-index: 2; border-radius: 3px; opacity: 0; pointer-events: none; text-decoration: none;
     box-shadow: inset 0 0 0 2px rgba(255,214,170,0.0); transition: box-shadow 220ms ease-out, background 220ms ease-out; }
@@ -1434,6 +1435,7 @@
     <h1 class="in-h1">Martin Make</h1>
     <div class="in-stage">
       <video id="introFilm" muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="Martin Make intro film, 44 seconds"></video>
+      <canvas id="introCanvas" aria-hidden="true"></canvas>
       <picture>
         <source media="(max-aspect-ratio: 5/4)" srcset="media/intro-final-v.jpg">
         <img src="media/intro-final-h.jpg" alt="A music studio at night with three screens: Pad Works, Showrunner and Elixir">
@@ -1458,6 +1460,107 @@
         const snd = document.getElementById('introSound'), skip = document.getElementById('introSkip'), again = document.getElementById('introAgain');
         const upright = matchMedia('(max-aspect-ratio: 5/4)');
         const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+        // Low power mode: the iPhone refuses to start any <video> by itself. Then the page decodes the same file
+        // and paints it on a canvas, without sound. "Play with sound" goes back to the real <video>.
+        function painter(url, canvas, on) {
+          const ctx = canvas.getContext('2d'), stopper = new AbortController();
+          let buf = null, got = 0, S = null, dec = null, fed = 0, frames = [], t = 0, last = 0, run = false, raf = 0, dead = false, flushed = false;
+          const fail = e => { if (!dead) { kill(); on.fail(e); } };
+          function kill() { dead = true; run = false; cancelAnimationFrame(raf); stopper.abort(); frames.forEach(f => f.close()); frames = []; try { if (dec && dec.state !== 'closed') dec.close(); } catch (e) {} }
+          function index(b) {                   // the sample table of the video track (mp4 with its index at the front)
+            const d = new DataView(b.buffer, b.byteOffset, b.byteLength), u = o => d.getUint32(o);
+            const kids = (o, e) => { const m = []; while (o + 8 <= e) { const n = u(o); if (n < 8) break; m.push([String.fromCharCode(b[o+4], b[o+5], b[o+6], b[o+7]), o + 8, o + n]); o += n; } return m; };
+            const get = (box, name) => kids(box[1], box[2]).find(x => x[0] === name);
+            const top = kids(0, b.length), moov = top.find(x => x[0] === 'moov');
+            if (!moov || moov[2] > b.length) return null;
+            for (const trak of kids(moov[1], moov[2]).filter(x => x[0] === 'trak')) {
+              const mdia = get(trak, 'mdia'), minf = get(mdia, 'minf');
+              if (!get(minf, 'vmhd')) continue;
+              const scale = u(get(mdia, 'mdhd')[1] + 12), st = get(minf, 'stbl'), at = n => { const x = get(st, n); return x && x[1]; };
+              const entry = at('stsd') + 8, w = d.getUint16(entry + 32), h = d.getUint16(entry + 34);
+              const avcC = kids(entry + 86, entry + u(entry)).find(x => x[0] === 'avcC'), conf = b.slice(avcC[1], avcC[2]);
+              const sz = at('stsz'), n = u(sz + 8), co = at('stco'), sc = at('stsc'), tt = at('stts'), ct = at('ctts'), ss = at('stss');
+              const key = new Set(); if (ss) for (let i = 0; i < u(ss + 4); i++) key.add(u(ss + 8 + i * 4) - 1);
+              const out = []; let k = 0, dts = 0, ti = 0, tl = u(tt + 8), ci = 0, cl = ct ? u(ct + 8) : 0;
+              for (let c = 0, r = 0; c < u(co + 4) && k < n; c++) {
+                while (r + 1 < u(sc + 4) && u(sc + 8 + (r + 1) * 12) <= c + 1) r++;
+                let pos = u(co + 8 + c * 4);
+                for (let j = 0; j < u(sc + 12 + r * 12) && k < n; j++, k++) {
+                  const size = u(sz + 4) || u(sz + 12 + k * 4), dur = u(tt + 12 + ti * 8);
+                  out.push({ pos, size, key: !ss || key.has(k), pts: dts + (ct ? d.getInt32(ct + 12 + ci * 8) : 0) });
+                  pos += size; dts += dur;
+                  if (!--tl && ++ti < u(tt + 4)) tl = u(tt + 8 + ti * 8);
+                  if (ct && !--cl && ++ci < u(ct + 4)) cl = u(ct + 8 + ci * 8);
+                }
+              }
+              const first = out.reduce((m, x) => Math.min(m, x.pts), Infinity);
+              out.forEach(x => { x.us = Math.round((x.pts - first) / scale * 1e6); });
+              return { w, h, conf, out, dur: dts / scale };
+            }
+            throw new Error('no video track');
+          }
+          function feed() {
+            if (dead || !S || !dec) return;
+            while (fed < S.out.length && frames.length + dec.decodeQueueSize < 8) {
+              const x = S.out[fed]; if (x.pos + x.size > got) return;
+              dec.decode(new EncodedVideoChunk({ type: x.key ? 'key' : 'delta', timestamp: x.us, data: buf.subarray(x.pos, x.pos + x.size) })); fed++;
+            }
+            if (fed === S.out.length && !flushed) { flushed = true; dec.flush().catch(() => {}); }
+          }
+          function open() {
+            dec = new VideoDecoder({ output: f => { if (dead) f.close(); else frames.push(f); }, error: fail });
+            dec.configure({ codec: 'avc1.' + [1, 2, 3].map(i => S.conf[i].toString(16).padStart(2, '0')).join(''), codedWidth: S.w, codedHeight: S.h, description: S.conf });
+            fed = 0; flushed = false; frames.forEach(f => f.close()); frames = [];
+          }
+          function tick(now) {
+            if (!run || dead) return;
+            raf = requestAnimationFrame(tick);
+            try {
+              feed();
+              // the clock only moves while there are pictures to show
+              if (frames.length && last) t += Math.min(0.1, (now - last) / 1000);
+              last = now;
+              let show = null;
+              while (frames.length && frames[0].timestamp <= t * 1e6 + 2000) { if (show) show.close(); show = frames.shift(); }
+              if (show) {
+                if (!canvas.classList.contains('on') || canvas.width !== S.w) { canvas.width = S.w; canvas.height = S.h; canvas.classList.add('on'); }
+                ctx.drawImage(show, 0, 0, S.w, S.h); show.close(); on.playing();
+              }
+              if (S && flushed && !frames.length && !dec.decodeQueueSize && t > S.dur - 0.5) { run = false; on.ended(); }
+            } catch (e) { fail(e); }
+          }
+          (async () => {
+            const res = await fetch(url, { signal: stopper.signal }); if (!res.ok) throw new Error(res.status);
+            const rd = res.body.getReader(); buf = new Uint8Array(+res.headers.get('content-length') || 1 << 22);
+            for (;;) {
+              const { done, value } = await rd.read(); if (done || dead) break;
+              if (got + value.length > buf.length) { const b = new Uint8Array(Math.max(buf.length * 2, got + value.length)); b.set(buf.subarray(0, got)); buf = b; }
+              buf.set(value, got); got += value.length;
+              if (!S && (S = index(buf.subarray(0, got)))) open();
+              feed();
+            }
+          })().catch(fail);
+          return {
+            play() { if (!run && !dead) { run = true; last = 0; raf = requestAnimationFrame(tick); } },
+            pause() { run = false; cancelAnimationFrame(raf); },
+            rewind() { t = 0; last = 0; if (dec) { if (dec.state !== 'closed') dec.close(); open(); } },
+            get time() { return t; }, get paused() { return !run; }, kill() { kill(); canvas.classList.remove('on'); }
+          };
+        }
+        let paint = null, canPaint = 'VideoDecoder' in window && 'EncodedVideoChunk' in window && !!window.ReadableStream;
+        const time = () => paint ? paint.time : v.currentTime;
+        const pause = () => { v.pause(); if (paint) paint.pause(); };
+        const rewind = () => { if (paint) paint.rewind(); else if (cut) v.currentTime = 0; };
+        const unpaint = () => { if (paint) { paint.kill(); paint = null; } };
+        function usePaint() {
+          const c = upright.matches ? 'v' : 'h';
+          v.removeAttribute('src'); v.load(); cut = '';
+          paint = painter('media/intro-' + c + '.mp4', document.getElementById('introCanvas'), {
+            playing() { clearTimeout(wait); if (box.dataset.s !== 'play') state('play'); }, ended: end,
+            fail() { unpaint(); canPaint = false; load(); still(); }   // back to waiting for a tap
+          });
+          go();
+        }
         // want: the film still has to play by itself. It stays true until it ends or the visitor skips it.
         let wait = 0, cut = '', want = false, seen = !location.hash || location.hash === '#intro';
         function load() {                       // the cut that fits this window
@@ -1469,26 +1572,30 @@
           box.dataset.s = s;
           skip.hidden = s !== 'play'; snd.hidden = s !== 'play' || !v.muted; again.hidden = s !== 'end';
         }
-        function end() { want = false; clearTimeout(wait); v.pause(); state('end'); }
+        function end() { want = false; clearTimeout(wait); pause(); state('end'); }
         // Meanwhile show the studio and its screens, but keep waiting for the film.
-        function still() { if (want && v.currentTime < 0.1) state('end'); }
+        function still() { if (want && time() < 0.1) state('end'); }
         function go() {
-          if (!want || !seen || document.hidden || !v.paused) return;
-          load();
+          if (!want || !seen || document.hidden || !(paint ? paint.paused : v.paused)) return;
+          if (!paint) load();
           clearTimeout(wait); wait = setTimeout(still, 9000);   // slow connection: the film starts when it arrives
-          const p = v.play(); if (p) p.catch(e => { if (e.name !== 'AbortError') still(); });
+          if (paint) { paint.play(); return; }
+          const p = v.play(); if (p) p.catch(e => {
+            if (e.name === 'AbortError' || paint) return;
+            if (e.name === 'NotAllowedError' && canPaint && v.muted) usePaint(); else still();
+          });
         }
         function play(sound) { v.muted = !sound; want = true; go(); }
         v.addEventListener('playing', () => { clearTimeout(wait); state('play'); });
         v.addEventListener('ended', end);
-        v.addEventListener('error', end);
-        snd.addEventListener('click', () => { v.currentTime = 0; play(true); });
+        v.addEventListener('error', () => { if (v.getAttribute('src')) end(); });
+        snd.addEventListener('click', () => { unpaint(); load(); v.currentTime = 0; play(true); });
         skip.addEventListener('click', end);
-        again.addEventListener('click', () => { load(); v.currentTime = 0; play(true); });
+        again.addEventListener('click', () => { unpaint(); load(); v.currentTime = 0; play(true); });
         // Try again whenever something changes: the tab comes to the front, the page returns from the back button,
         // or, if the browser blocked autoplay (low power mode), the first tap, click or key anywhere on the intro.
         document.addEventListener('visibilitychange', () => { 
-          if (document.hidden) { v.pause(); gone = Date.now(); return; }
+          if (document.hidden) { pause(); gone = Date.now(); return; }
           const long = gone && !out && Date.now() - gone > 30000; out = false; gone = 0;
           if (long) fresh(); else go();
         });
@@ -1496,7 +1603,7 @@
         function fresh() {
           scrollTo({ top: 0, left: 0, behavior: 'instant' });
           if (calm) return;
-          if (cut) v.currentTime = 0;
+          rewind();
           seen = true; state('load'); play(false);
         }
         window.addEventListener('pageshow', e => { if (e.persisted) fresh(); else go(); });
@@ -1516,7 +1623,7 @@
           seen = es[es.length - 1].isIntersecting;
           document.body.classList.toggle('on-intro', seen);
           if (seen) go();
-          else { v.pause(); if (want && cut && v.currentTime < 3) v.currentTime = 0; }   // it had barely begun: start over
+          else { pause(); if (want && time() > 0 && time() < 3) rewind(); }   // it had barely begun: start over
         }, { threshold: 0.25 }).observe(box);
         document.body.classList.add('on-intro');
         if (calm) end(); else play(false);   // with a #section link the film waits until the visitor comes up
