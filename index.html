@@ -1285,6 +1285,40 @@
   /* Wattai: the two stores, with their logos */
   .wt-store { padding: 12px 18px; min-height: 48px; }
   .wt-store svg { width: 22px; height: 22px; flex: none; }
+  /* Pad Works: two upright videos side by side. Wide: next to the plugins. Medium: they fill the row. Phone: swipe, so each stays readable. */
+  .pw-row { grid-template-columns: minmax(0, 500px) minmax(0, 1fr); }
+  .pw-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .pw-duo:focus-visible { outline: 2px solid var(--terra-2); outline-offset: 6px; }
+  @media (max-width: 1180px) {
+    .pw-row { grid-template-columns: minmax(0, 1fr); }
+    .pw-duo { max-width: min(720px, 100% - 62px); gap: 24px; } /* leaves room for the stickers */
+    .pw-row .pw-phone { max-width: none; }
+  }
+  @media (max-width: 560px) {
+    .pw-duo { max-width: none; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -18px; padding: 0 18px; scroll-padding: 18px; scrollbar-width: none; }
+    .pw-duo::-webkit-scrollbar { display: none; }
+    .pw-duo .pw-phone { flex: 0 0 70%; scroll-snap-align: start; }
+  }
+  /* Mastering Kit: below 1024px its two upright videos also go side by side, same size, each with its own text and button. Phone: one under the other, same width. */
+  @media (max-width: 1024px) {
+    .pw-kit { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; max-width: min(720px, 100% - 62px); }
+    .pw-kit-copy { display: contents; }
+    .pw-kit-copy > * { grid-column: 1 / -1; }
+    .pw-kit-copy > .pw-kit-main { grid-column: 1; margin-top: 28px; }
+    .pw-kit-side { grid-column: 2; margin-top: 28px; display: flex; flex-direction: column; align-items: flex-start; }
+    .pw-kit-side .pw-phone { max-width: none; width: 100%; border-radius: 26px; }
+    .pw-kit-side .pw-kit-cap { order: 1; } .pw-kit-side .mm-share-box { order: 2; } .pw-kit-side .pw-kit-more { order: 3; margin-top: 22px; }
+    .pw-kit-main .pw-kit-cap, .pw-kit-side .pw-kit-cap { font-size: 11px; line-height: 1.5; min-height: 3em; color: var(--fg-mute); }
+    .pw-kit-video { margin-top: 0; max-width: none; border-radius: 26px; aspect-ratio: 9/16; }
+    .pw-kit-video video { height: 100%; object-fit: cover; }
+    .pw-kit-video .v-h { display: none; }
+    .pw-kit-video .v-v { display: block; }
+  }
+  @media (max-width: 560px) {
+    .pw-kit { grid-template-columns: minmax(0, 1fr); max-width: 360px; }
+    .pw-kit-side { grid-column: 1; margin-top: 48px; }
+    .pw-kit-main .pw-kit-cap, .pw-kit-side .pw-kit-cap { min-height: 0; }
+  }
 </style>
 </head>
 <body>
@@ -1476,8 +1510,13 @@
           </ol>
         </div>
         <div class="pw-row">
+          <div class="pw-duo" tabindex="0" role="group" aria-label="Pad Works videos">
           <div class="pw-phone mm-rv">
-            <video class="autoloop" aria-label="Pad Works plugin interface, muted loop" muted loop playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-landing-poster.jpg" poster="media/padworks-landing-poster.jpg" src="media/padworks-landing.mp4"></video>
+            <video class="autoloop" aria-label="Pad Works plugin interface, muted loop" muted loop playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-landing-poster.jpg" src="media/padworks-landing.mp4"></video>
+          </div>
+          <div class="pw-phone mm-rv">
+            <video class="autoloop" aria-label="BALANZE 2.1: a channel strip on every track and a master that hears the whole mix. Muted loop" muted loop playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-balanze-que-es-poster.jpg" src="media/padworks-balanze-que-es.mp4"></video>
+          </div>
           </div>
           <div class="pw-products">
             <figure class="mm-rv"><img src="media/plugin-repeat.webp" alt="REPEAT plugin interface" loading="lazy"><figcaption>REPEAT · stutter &amp; freeze</figcaption></figure>
@@ -1498,6 +1537,7 @@
             <span class="eyebrow"><i>NEW</i><span data-kt="eyebrow">Mastering Kit · six plugins</span></span>
             <h3 data-kt="title">Your mix is done. Six tools to finish it.</h3>
             <p data-kt="lede">Input level, harsh notes, glue, presence, width and loudness. One window and one job each, in the order you need them. VST3 / AU for macOS.</p>
+            <div class="pw-kit-main">
             <div class="pw-kit-video mm-rv">
               <video class="v-h" controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-kit-h-poster.jpg" src="media/padworks-kit-h.mp4" data-kt-aria="video_kit"></video>
               <video class="v-v" controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="media/padworks-kit-v-poster.jpg" src="media/padworks-kit-v.mp4" data-kt-aria="video_kit"></video>
@@ -1506,6 +1546,7 @@
             <div class="mm-share-box"><button class="mm-share" type="button" data-share="mastering-kit" hidden></button></div>
             <div id="pw-kit-cta">
               <a class="cta primary pw-kit-buy" href="https://padworks.lemonsqueezy.com/checkout/buy/df45a9fc-6276-4d54-aed9-322eded8c84a" rel="noopener">Get the kit · US$29 <span class="arrow">→</span></a>
+            </div>
             </div>
           </div>
           <div class="pw-kit-side">
