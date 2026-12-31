@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+  // Every visit opens at the top. A shared #section link still works; reloading or coming back to one does not reopen there.
+  (function () {
+    try { history.scrollRestoration = 'manual'; } catch (e) {}
+    const n = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (location.hash && n && n.type !== 'navigate') history.replaceState(null, '', location.pathname + location.search);
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Martin Make — AI tools, apps and films by Martín Campos | Santiago, Chile</title>
 <meta name="description" content="Martín Campos's studio in Santiago, Chile: AI tools, apps and films. Elixir Creator, Brandcut reels, Pad Works audio plugins, Showrunner, Wattai and Lithic.">
@@ -1479,15 +1487,36 @@
         again.addEventListener('click', () => { load(); v.currentTime = 0; play(true); });
         // Try again whenever something changes: the tab comes to the front, the page returns from the back button,
         // or, if the browser blocked autoplay (low power mode), the first tap, click or key anywhere on the intro.
-        document.addEventListener('visibilitychange', () => { if (document.hidden) v.pause(); else go(); });
-        window.addEventListener('pageshow', go);
+        document.addEventListener('visibilitychange', () => { 
+          if (document.hidden) { v.pause(); gone = Date.now(); return; }
+          const long = gone && !out && Date.now() - gone > 30000; out = false; gone = 0;
+          if (long) fresh(); else go();
+        });
+        // A new visit: top of the page, film from the first frame. Also when the phone brings back the page it had kept.
+        function fresh() {
+          scrollTo({ top: 0, left: 0, behavior: 'instant' });
+          if (calm) return;
+          if (cut) v.currentTime = 0;
+          seen = true; state('load'); play(false);
+        }
+        window.addEventListener('pageshow', e => { if (e.persisted) fresh(); else go(); });
+        // Back after half a minute away counts as a new visit, unless they left through a link that opened its own tab.
+        let gone = 0, out = false;
+        document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[target="_blank"]')) { out = true; setTimeout(() => { if (!document.hidden) out = false; }, 3000); } }, true);
+        // Jumping to a section leaves the address clean, so the page never reopens there.
+        document.addEventListener('click', e => {
+          const a = e.target.closest && e.target.closest('a[href^="#"]');
+          if (!a || a.hash.length < 2 || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || !document.getElementById(a.hash.slice(1))) return;
+          e.preventDefault(); location.replace(a.hash); history.replaceState(null, '', location.pathname + location.search);
+        });
         ['touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, e => {
           if (!(e.target.closest && e.target.closest('a, button'))) go();
         }, { passive: true }));
         new IntersectionObserver(es => {
           seen = es[es.length - 1].isIntersecting;
           document.body.classList.toggle('on-intro', seen);
-          if (seen) go(); else v.pause();
+          if (seen) go();
+          else { v.pause(); if (want && cut && v.currentTime < 3) v.currentTime = 0; }   // it had barely begun: start over
         }, { threshold: 0.25 }).observe(box);
         document.body.classList.add('on-intro');
         if (calm) end(); else play(false);   // with a #section link the film waits until the visitor comes up
