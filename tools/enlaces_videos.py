@@ -19,7 +19,7 @@ import html, os, sys
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SITIO = 'https://martinmake.com'
-FECHA = '2026-12-29'  # lastmod del sitemap: cámbiala cuando cambien los textos o los videos
+FECHA = '2026-12-30'  # lastmod del sitemap: cámbiala cuando cambien los textos o los videos
 
 ELIXIR_ES = 'En un mundo que le entregó su mente a las máquinas, un hombre lleva la única inteligencia que nunca se conectó.'
 ELIXIR_EN = 'In a world that gave its mind to the machines, one man carries the only intelligence that never connected.'
@@ -32,7 +32,7 @@ P_SHOWRUNNER = ('/#showrunner', 'Conoce Showrunner', 'See Showrunner')
 BM = '/brandcut/media/'
 
 # nombre · grupo · título (es, en) · texto (es, en) · video · portada · (ancho, alto) · duración · proyecto
-# opcionales: tel = versión para teléfono (video, portada, ancho, alto) · aviso (es, en), siempre visible · mudo
+# opcionales: es = otro video para la página en español (video, portada; misma medida y duración) · tel = versión para teléfono (video, portada, ancho, alto) · aviso (es, en), siempre visible · mudo
 VIDEOS = [
     dict(id='elixir-1', g='elixir', t=('Elixir Creator · Parte 1', 'Elixir Creator · Part 1'), d=(ELIXIR_ES, ELIXIR_EN),
          v='/media/elixir-parte-1.mp4?v=2', p='/media/elixir-parte-1-poster.jpg', s=(1920, 820), dur='2:50', pr=P_ELIXIR),
@@ -46,6 +46,15 @@ VIDEOS = [
          d=('Un recorrido por la película dentro del editor.', 'A tour of the film inside the editor.'),
          aviso=('Demo recreada', 'Re-created demo'),
          v='/media/showrunner-elixir-recorrido.mp4', p='/media/showrunner-elixir-recorrido-poster.jpg', s=(1920, 1080), dur='1:29', pr=P_SHOWRUNNER),
+    dict(id='showrunner-funciones', g='showrunner', t=('Lo que hace Showrunner Editor', 'What Showrunner Editor does'),
+         d=('Cortar, títulos, color, sonido y exportar, sobre el teaser de Elixir.', 'Cutting, titles, color, sound and export, on the Elixir teaser.'),
+         v='/media/showrunner-editor-en.mp4', p='/media/showrunner-editor-en-poster.jpg', s=(1920, 1080), dur='0:58', pr=P_SHOWRUNNER,
+         es=('/media/showrunner-editor-es.mp4', '/media/showrunner-editor-es-poster.jpg')),
+    dict(id='showrunner-en-vivo', g='showrunner', t=('Un show en vivo desde el celular', 'A live show from your phone'),
+         d=('Showrunner lleva la pantalla grande y tu celular la controla.', 'Showrunner runs the big screen and your phone controls it.'),
+         aviso=('Sala simulada', 'Simulated venue'),
+         v='/media/showrunner-show-en.mp4', p='/media/showrunner-show-en-poster.jpg', s=(1920, 1080), dur='0:54', pr=P_SHOWRUNNER,
+         es=('/media/showrunner-show-es.mp4', '/media/showrunner-show-es-poster.jpg')),
     dict(id='mastering-kit', g='padworks', t=('Pad Works · Mastering Kit', 'Pad Works · Mastering Kit'),
          d=('Los seis plugins, uno tras otro, sobre la misma canción.', 'The six plugins, one after the other, on the same song.'),
          v='/media/padworks-kit-h.mp4', p='/media/padworks-kit-h-poster.jpg', s=(1280, 720), dur='1:15', pr=P_PADWORKS,
@@ -166,7 +175,7 @@ def de_video(x, lang):
     if 'tel' in x:
         cuadros = cuadro(x, T, x['v'], x['p'], w, h, ' solo-ancho') + '\n  ' + cuadro(x, T, *x['tel'], ' solo-tel')
     else:
-        cuadros = cuadro(x, T, x['v'], x['p'], w, h)
+        cuadros = cuadro(x, T, *(x['es'] if lang == 'es' and 'es' in x else (x['v'], x['p'])), w, h)
     # Los otros videos: primero los del mismo proyecto, después el resto en el orden de VIDEOS.
     otros = sorted((o for o in VIDEOS if o is not x), key=lambda o: o['g'] != x['g'])[:6]
     datos = x['dur'] + (f' · {T["mudo"]}' if x.get('mudo') else '')
@@ -235,7 +244,7 @@ def escribir(ruta, txt):
 
 def main():
     for x in VIDEOS:
-        for a in [x['v'], x['p'], *x.get('tel', ())[:2]]:
+        for a in [x['v'], x['p'], *x.get('tel', ())[:2], *x.get('es', ())]:
             if not os.path.isfile(RAIZ + a.split('?')[0]):
                 sys.exit(f'FALTA {a} (video «{x["id"]}»)')
         if '--portadas' in sys.argv or not os.path.isfile(f'{RAIZ}/compartir/img/{x["id"]}.jpg'):
